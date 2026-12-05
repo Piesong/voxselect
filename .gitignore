@@ -1,0 +1,41 @@
+# Build output
+.tools/
+dist/
+**/bin/
+**/obj/
+TestResults/
+*.nupkg
+
+# IDE / user state
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.DotSettings.user
+
+# Local app data
+data/
+settings.json
+*.log
+*.tmp
+
+# Secrets and signing
+*.pfx
+*.p12
+*.snk
+*.cer
+*.key
+secrets/
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Unrelated scratch files that may exist in the local workspace
+/capitalize.py
+/dump.py
+/scan.py
+/suffix_scan.py
+/t.txt

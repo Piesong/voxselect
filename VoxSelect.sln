@@ -1,0 +1,36 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{63153C18-CEA0-473F-A3CC-0D25234BAD53}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VoxSelect", "src\VoxSelect\VoxSelect.csproj", "{BEDC2BEE-28F6-4632-A1F6-559EB41E5373}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{D6E8C5EC-12FE-4D7B-BC54-E75C1E5C6E65}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VoxSelect.Tests", "tests\VoxSelect.Tests\VoxSelect.Tests.csproj", "{B05D0ABE-41C5-440E-9703-4CFF1181A4F1}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{BEDC2BEE-28F6-4632-A1F6-559EB41E5373}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BEDC2BEE-28F6-4632-A1F6-559EB41E5373}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BEDC2BEE-28F6-4632-A1F6-559EB41E5373}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BEDC2BEE-28F6-4632-A1F6-559EB41E5373}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B05D0ABE-41C5-440E-9703-4CFF1181A4F1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B05D0ABE-41C5-440E-9703-4CFF1181A4F1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B05D0ABE-41C5-440E-9703-4CFF1181A4F1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B05D0ABE-41C5-440E-9703-4CFF1181A4F1}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{BEDC2BEE-28F6-4632-A1F6-559EB41E5373} = {63153C18-CEA0-473F-A3CC-0D25234BAD53}
+		{B05D0ABE-41C5-440E-9703-4CFF1181A4F1} = {D6E8C5EC-12FE-4D7B-BC54-E75C1E5C6E65}
+	EndGlobalSection
+EndGlobal

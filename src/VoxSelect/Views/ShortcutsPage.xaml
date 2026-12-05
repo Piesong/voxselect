@@ -1,0 +1,60 @@
+<UserControl x:Class="VoxSelect.Views.ShortcutsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:VoxSelect.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32,24,32,32" MaxWidth="760" HorizontalAlignment="Left">
+            <TextBlock Style="{StaticResource PageTitleStyle}" Text="{DynamicResource L.Shortcuts.Title}" />
+            <TextBlock Style="{StaticResource PageSubtitleStyle}" Text="{DynamicResource L.Shortcuts.Subtitle}" />
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource CardTitleStyle}" Text="{DynamicResource L.Shortcuts.Global.Title}" />
+                    <Border Style="{StaticResource Divider}" />
+
+                    <Grid Margin="0,0,0,18">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource SettingTitleStyle}" Text="{DynamicResource L.Shortcuts.Read.Title}" />
+                            <TextBlock Style="{StaticResource SettingDescriptionStyle}" Text="{DynamicResource L.Shortcuts.Read.Desc}" />
+                        </StackPanel>
+                        <controls:HotkeyBox Grid.Column="1"
+                                            Width="240"
+                                            Margin="20,0,0,0"
+                                            VerticalAlignment="Center"
+                                            Hotkey="{Binding ReadHotkey, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                            CaptureStarted="HotkeyBox_CaptureStarted"
+                                            CaptureEnded="HotkeyBox_CaptureEnded"
+                                            AutomationProperties.Name="{DynamicResource L.Shortcuts.Read.Title}" />
+                    </Grid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource SettingTitleStyle}" Text="{DynamicResource L.Shortcuts.Stop.Title}" />
+                            <TextBlock Style="{StaticResource SettingDescriptionStyle}" Text="{DynamicResource L.Shortcuts.Stop.Desc}" />
+                        </StackPanel>
+                        <controls:HotkeyBox Grid.Column="1"
+                                            Width="240"
+                                            Margin="20,0,0,0"
+                                            VerticalAlignment="Center"
+                                            Hotkey="{Binding StopHotkey, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                            CaptureStarted="HotkeyBox_CaptureStarted"
+                                            CaptureEnded="HotkeyBox_CaptureEnded"
+                                            AutomationProperties.Name="{DynamicResource L.Shortcuts.Stop.Title}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <TextBlock Style="{StaticResource SettingDescriptionStyle}" Text="{DynamicResource L.Shortcuts.Hint}" />
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,151 @@
+<UserControl x:Class="VoxSelect.Views.ReadingPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32,24,32,32" MaxWidth="760" HorizontalAlignment="Left">
+            <TextBlock Style="{StaticResource PageTitleStyle}" Text="{DynamicResource L.Reading.Title}" />
+            <TextBlock Style="{StaticResource PageSubtitleStyle}" Text="{DynamicResource L.Reading.Subtitle}" />
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource CardTitleStyle}" Text="{DynamicResource L.Reading.Voice.Title}" />
+                    <TextBlock Style="{StaticResource SettingDescriptionStyle}" Text="{DynamicResource L.Reading.Voice.Desc}" />
+
+                    <Grid Margin="0,14,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <ComboBox Style="{StaticResource FluentComboBoxStyle}"
+                                  ItemsSource="{Binding Voices}"
+                                  SelectedItem="{Binding SelectedVoice}"
+                                  DisplayMemberPath="Label"
+                                  IsEnabled="{Binding HasVoices}"
+                                  AutomationProperties.Name="{DynamicResource L.Reading.Voice.Title}" />
+                        <Button Grid.Column="1"
+                                Margin="10,0,0,0"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                Content="{DynamicResource L.Reading.Voice.Refresh}"
+                                Command="{Binding RefreshVoicesCommand}" />
+                    </Grid>
+
+                    <StackPanel Margin="0,12,0,0" Orientation="Horizontal">
+                        <Button Style="{StaticResource PrimaryButtonStyle}"
+                                Content="{DynamicResource L.Reading.Test}"
+                                Command="{Binding TestVoiceCommand}" />
+                    </StackPanel>
+
+                    <TextBlock Margin="0,12,0,0"
+                               Style="{StaticResource CaptionStyle}"
+                               Text="{DynamicResource L.Reading.Voice.Empty}"
+                               Visibility="{Binding HasVoices, Converter={StaticResource InverseBoolToVisibility}}" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource CardTitleStyle}" Text="{DynamicResource L.Reading.Tuning.Title}" />
+                    <Border Style="{StaticResource Divider}" />
+
+                    <Grid Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="120" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="54" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource SettingTitleStyle}" Text="{DynamicResource L.Reading.Rate.Title}" />
+                            <TextBlock Style="{StaticResource CaptionStyle}" Text="{DynamicResource L.Reading.Rate.Desc}" />
+                        </StackPanel>
+                        <Slider Grid.Column="1"
+                                Margin="8,0"
+                                Style="{StaticResource FluentSliderStyle}"
+                                Minimum="-10"
+                                Maximum="10"
+                                TickFrequency="1"
+                                IsSnapToTickEnabled="True"
+                                Value="{Binding Rate}" />
+                        <TextBlock Grid.Column="2"
+                                   VerticalAlignment="Center"
+                                   HorizontalAlignment="Right"
+                                   FontWeight="SemiBold"
+                                   Text="{Binding Rate, StringFormat={}{0:0}}" />
+                    </Grid>
+
+                    <Grid Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="120" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="54" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource SettingTitleStyle}" Text="{DynamicResource L.Reading.Pitch.Title}" />
+                            <TextBlock Style="{StaticResource CaptionStyle}" Text="{DynamicResource L.Reading.Pitch.Desc}" />
+                        </StackPanel>
+                        <Slider Grid.Column="1"
+                                Margin="8,0"
+                                Style="{StaticResource FluentSliderStyle}"
+                                Minimum="-10"
+                                Maximum="10"
+                                TickFrequency="1"
+                                IsSnapToTickEnabled="True"
+                                Value="{Binding Pitch}" />
+                        <TextBlock Grid.Column="2"
+                                   VerticalAlignment="Center"
+                                   HorizontalAlignment="Right"
+                                   FontWeight="SemiBold"
+                                   Text="{Binding Pitch, StringFormat={}{0:0}}" />
+                    </Grid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="120" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="54" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource SettingTitleStyle}" Text="{DynamicResource L.Reading.Volume.Title}" />
+                            <TextBlock Style="{StaticResource CaptionStyle}" Text="{DynamicResource L.Reading.Volume.Desc}" />
+                        </StackPanel>
+                        <Slider Grid.Column="1"
+                                Margin="8,0"
+                                Style="{StaticResource FluentSliderStyle}"
+                                Minimum="0"
+                                Maximum="100"
+                                TickFrequency="1"
+                                IsSnapToTickEnabled="True"
+                                Value="{Binding Volume}" />
+                        <TextBlock Grid.Column="2"
+                                   VerticalAlignment="Center"
+                                   HorizontalAlignment="Right"
+                                   FontWeight="SemiBold"
+                                   Text="{Binding Volume, StringFormat={}{0:0}%}" />
+                    </Grid>
+
+                    <TextBlock Margin="0,14,0,0"
+                               Style="{StaticResource CaptionStyle}"
+                               Text="{Binding ProfileHint}" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource SettingTitleStyle}" Text="{DynamicResource L.Reading.Clipboard.Title}" />
+                        <TextBlock Style="{StaticResource SettingDescriptionStyle}" Text="{DynamicResource L.Reading.Clipboard.Desc}" />
+                    </StackPanel>
+                    <ToggleButton Grid.Column="1"
+                                  Margin="20,0,0,0"
+                                  VerticalAlignment="Top"
+                                  Style="{StaticResource ToggleSwitchStyle}"
+                                  IsChecked="{Binding ClipboardFallback}"
+                                  AutomationProperties.Name="{DynamicResource L.Reading.Clipboard.Title}" />
+                </Grid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

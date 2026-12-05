@@ -1,0 +1,121 @@
+<UserControl x:Class="VoxSelect.Views.GeneralPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,0,0">
+        <StackPanel Margin="32,24,32,32" MaxWidth="760" HorizontalAlignment="Left">
+            <TextBlock Style="{StaticResource PageTitleStyle}" Text="{DynamicResource L.General.Title}" />
+            <TextBlock Style="{StaticResource PageSubtitleStyle}" Text="{DynamicResource L.General.Subtitle}" />
+
+            <Border Style="{StaticResource Card}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource SettingTitleStyle}" Text="{DynamicResource L.General.Enable.Title}" />
+                        <TextBlock Style="{StaticResource SettingDescriptionStyle}" Text="{DynamicResource L.General.Enable.Desc}" />
+                    </StackPanel>
+                    <ToggleButton Grid.Column="1"
+                                  Margin="20,0,0,0"
+                                  VerticalAlignment="Center"
+                                  Style="{StaticResource ToggleSwitchStyle}"
+                                  IsChecked="{Binding IsReadingEnabled}"
+                                  AutomationProperties.Name="{DynamicResource L.General.Enable.Title}" />
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource CardTitleStyle}" Text="{DynamicResource L.General.Window.Title}" />
+                    <Border Style="{StaticResource Divider}" />
+
+                    <Grid Style="{StaticResource SettingRow}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource SettingTitleStyle}" Text="{DynamicResource L.General.Startup.Title}" />
+                            <TextBlock Style="{StaticResource SettingDescriptionStyle}" Text="{DynamicResource L.General.Startup.Desc}" />
+                        </StackPanel>
+                        <ToggleButton Grid.Column="1"
+                                      Margin="20,0,0,0"
+                                      VerticalAlignment="Center"
+                                      Style="{StaticResource ToggleSwitchStyle}"
+                                      IsChecked="{Binding RunAtStartup}"
+                                      AutomationProperties.Name="{DynamicResource L.General.Startup.Title}" />
+                    </Grid>
+
+                    <Grid Style="{StaticResource SettingRow}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource SettingTitleStyle}" Text="{DynamicResource L.General.StartMinimized.Title}" />
+                            <TextBlock Style="{StaticResource SettingDescriptionStyle}" Text="{DynamicResource L.General.StartMinimized.Desc}" />
+                        </StackPanel>
+                        <ToggleButton Grid.Column="1"
+                                      Margin="20,0,0,0"
+                                      VerticalAlignment="Center"
+                                      Style="{StaticResource ToggleSwitchStyle}"
+                                      IsChecked="{Binding StartMinimized}"
+                                      AutomationProperties.Name="{DynamicResource L.General.StartMinimized.Title}" />
+                    </Grid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource SettingTitleStyle}" Text="{DynamicResource L.General.CloseToTray.Title}" />
+                            <TextBlock Style="{StaticResource SettingDescriptionStyle}" Text="{DynamicResource L.General.CloseToTray.Desc}" />
+                        </StackPanel>
+                        <ToggleButton Grid.Column="1"
+                                      Margin="20,0,0,0"
+                                      VerticalAlignment="Center"
+                                      Style="{StaticResource ToggleSwitchStyle}"
+                                      IsChecked="{Binding CloseToTray}"
+                                      AutomationProperties.Name="{DynamicResource L.General.CloseToTray.Title}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource CardTitleStyle}" Text="{DynamicResource L.General.Language.Title}" />
+                    <TextBlock Style="{StaticResource SettingDescriptionStyle}" Text="{DynamicResource L.General.Language.Desc}" />
+                    <ComboBox Width="230"
+                              HorizontalAlignment="Left"
+                              Margin="0,14,0,0"
+                              Style="{StaticResource FluentComboBoxStyle}"
+                              ItemsSource="{Binding Languages}"
+                              DisplayMemberPath="DisplayName"
+                              SelectedValuePath="Code"
+                              SelectedValue="{Binding UiLanguage}" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource SettingTitleStyle}" Text="{DynamicResource L.General.Privacy.Title}" />
+                        <TextBlock Style="{StaticResource SettingDescriptionStyle}" Text="{DynamicResource L.General.Privacy.Desc}" />
+                    </StackPanel>
+                    <Button Grid.Column="1"
+                            Margin="20,0,0,0"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource LinkButtonStyle}"
+                            Content="{DynamicResource L.General.Privacy.Button}"
+                            Command="{Binding OpenPrivacyCommand}" />
+                </Grid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

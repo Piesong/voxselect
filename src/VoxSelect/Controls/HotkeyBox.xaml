@@ -1,0 +1,35 @@
+<UserControl x:Class="VoxSelect.Controls.HotkeyBox"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Focusable="True"
+             IsTabStop="True"
+             Cursor="Hand">
+    <Border x:Name="Root"
+            Height="36"
+            Background="{DynamicResource ControlFillBrush}"
+            BorderBrush="{DynamicResource ControlBorderBrush}"
+            BorderThickness="1"
+            CornerRadius="5"
+            Padding="12,0">
+        <Grid>
+            <TextBlock x:Name="DisplayText"
+                       VerticalAlignment="Center"
+                       FontSize="13"
+                       Foreground="{DynamicResource TextPrimaryBrush}"
+                       TextTrimming="CharacterEllipsis" />
+            <TextBlock x:Name="PromptText"
+                       VerticalAlignment="Center"
+                       FontSize="12.5"
+                       Foreground="{DynamicResource AccentBrush}"
+                       Text="{DynamicResource L.Shortcuts.Capture}"
+                       Visibility="Collapsed" />
+            <TextBlock x:Name="InvalidText"
+                       VerticalAlignment="Center"
+                       HorizontalAlignment="Right"
+                       FontSize="11"
+                       Foreground="{DynamicResource DangerBrush}"
+                       Text="{DynamicResource L.Shortcuts.Invalid}"
+                       Visibility="Collapsed" />
+        </Grid>
+    </Border>
+</UserControl>

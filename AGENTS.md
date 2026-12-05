@@ -1,0 +1,116 @@
+# AGENTS.md — VoxSelect maintenance map
+
+This is the first file a new human or AI maintainer should read. It is intentionally
+short. Read `docs/ARCHITECTURE.md` only for the area you are changing.
+
+## What this is
+
+A ~250 KB WPF app targeting **.NET Framework 4.8**. It reads the current text
+selection with a global shortcut, using Windows SAPI voices. No runtime NuGet
+packages. Portable and no-UAC per-user installer.
+
+## Fast commands
+
+```powershell
+# Build + tests + portable zip + installer
+powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1
+
+# Tests only
+powershell -ExecutionPolicy Bypass -File .\scripts\test.ps1
+
+# Build app directly
+dotnet build src\VoxSelect\VoxSelect.csproj -c Release
+
+# Solution build; use -m:1 if parallel builds fail in a sandbox
+dotnet build VoxSelect.sln -c Release -m:1
+```
+
+Local-only toolchain used during development (ignored by git):
+`.\.tools\dotnet\dotnet.exe` and `.\.tools\NuGet.Config`.
+
+## Map
+
+| Need | File |
+|---|---|
+| App startup, service wiring, tray events, crash policy | `src/VoxSelect/App.xaml.cs` |
+| Settings schema / per-language profiles | `Core/AppSettings.cs` |
+| JSON persistence, corruption recovery | `Core/SettingsService.cs` |
+| Shortcut parsing | `Core/HotkeyGesture.cs` |
+| SSML escaping/chunking/pitch | `Core/SsmlBuilder.cs` |
+| SAPI TTS | `Services/TtsService.cs` |
+| Selection capture / clipboard backup | `Services/SelectionService.cs`, `ClipboardSnapshot.cs` |
+| Hotkeys | `Services/HotkeyService.cs` |
+| Tray menu | `Services/TrayService.cs` |
+| Theme / localization | `Services/ThemeService.cs`, `LocalizationService.cs` |
+| Update check | `Services/UpdateService.cs` |
+| Main state and commands | `ViewModels/MainViewModel.cs` |
+| UI | `Views/*.xaml`, `Themes/Controls.xaml` |
+| Strings | `Assets/Localization/en-US.json`, `zh-CN.json` |
+| Tests | `tests/VoxSelect.Tests/Program.cs` |
+| Installer | `installer/VoxSelect.iss` |
+| Release scripts | `scripts/build.ps1` |
+
+## Invariants — do not break
+
+1. **Target `net48`; no `System.Range`/`Index` syntax, no APIs absent from .NET
+   Framework 4.8, no third-party runtime package.**
+2. **No UAC.** Manifest is `asInvoker`; installer is `PrivilegesRequired=lowest`
+   and installs under `{localappdata}`. Startup uses `HKCU` only.
+3. **Never log or persist selected text or clipboard contents.** Log lengths and
+   source (`UiAutomation`/`Clipboard`) only.
+4. **Escape all speech text.** `SsmlBuilder` must remain the only place that
+   builds speech markup. Never concatenate raw user text into XML.
+5. **Clipboard fallback must restore the clipboard in `finally`.** If a full
+   backup is impossible, do not touch it.
+6. **Settings are untrusted.** `AppSettings.Normalize()` clamps/validates. Keep
+   atomic save + `.bak` recovery.
+7. **Every UI string exists in both `en-US.json` and `zh-CN.json`.** The test
+   harness fails on key mismatch.
+8. **No auto-download/execute of updates.** The updater may only check the
+   GitHub API and open a validated HTTPS release page.
+9. **Only `RegisterHotKey`** for shortcuts. No low-level keyboard hook.
+10. **Portable mode is triggered only by `portable.marker` or `--portable`.**
+    Portable data lives in `data\`; installed data uses AppData.
+
+## How to add a UI setting
+
+1. Add the field to `AppSettings` and clamp it in `Normalize()`.
+2. Add the property + save call to `MainViewModel`.
+3. Add a `DynamicResource` string key to both JSON files.
+4. Add the control to the relevant page; use existing `Card`, `SettingTitleStyle`,
+   `SettingDescriptionStyle`, `ToggleSwitchStyle`, `FluentSliderStyle`.
+5. Add a test if the value is parsed/clamped/persisted.
+6. Build and smoke-test both themes.
+
+## How to add a TTS backend
+
+Implement `ITtsService` in `Services/`, select it in `App.xaml.cs`, and document
+credential storage (DPAPI/Credential Locker only). Do not put cloud keys in
+settings JSON. Keep the `ReadingProfile` contract (rate/pitch/volume per culture).
+
+## Known local test quirks
+
+- A low-integrity sandbox blocks SAPI and clipboard/UIA. Run the GUI from a
+  normal medium-integrity desktop folder for speech tests.
+- `CopyFromScreen` on a 200% DPI display captures a virtualized/cropped image.
+  Call `SetProcessDpiAwarenessContext(-4)` in the capture process.
+- Inno Setup 6.7+ may be installed at `C:\Users\Public\InnoSetup6\ISCC.exe` during
+  development; the build script also searches standard per-user locations.
+- The repository `.tools/` and `dist/` folders are gitignored.
+
+## Token-saving rules for AI agents
+
+- Use `grep`/`glob` targeted at the map above; do not read the whole repo.
+- Prefer editing an existing service/control over creating a new framework.
+- Do not add comments that restate code; document decisions in `docs/`.
+- Do not run `git diff` of generated/build files; they are ignored.
+- Keep tests in the existing console harness; do not add a test framework.
+- Update only the localization keys you add.
+- Verify with `scripts/test.ps1` and the smallest relevant manual test.
+
+## Personalization before publishing
+
+Replace `YOUR_GITHUB_USERNAME` in `Branding.cs`, both READMEs,
+`docs/GITHUB_ABOUT.md`, `.github/ISSUE_TEMPLATE/config.yml`, and
+`installer/VoxSelect.iss`; replace the donation URL in `Branding.cs` and the
+READMEs. See `docs/GITHUB_UPLOAD_GUIDE.md`.

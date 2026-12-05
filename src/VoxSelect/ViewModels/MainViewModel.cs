@@ -1,0 +1,877 @@
+using System;
+using System.Collections.ObjectModel;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows.Threading;
+using Microsoft.Win32;
+using VoxSelect.Core;
+using VoxSelect.Services;
+
+namespace VoxSelect.ViewModels;
+
+public enum SettingsPage
+{
+    General,
+    Reading,
+    Shortcuts,
+    Updates,
+    About
+}
+
+public sealed class NavItem : ObservableObject
+{
+    private readonly LocalizationService _loc;
+
+    public NavItem(LocalizationService loc, SettingsPage page, string glyph, string labelKey)
+    {
+        _loc = loc;
+        Page = page;
+        Glyph = glyph;
+        LabelKey = labelKey;
+    }
+
+    public SettingsPage Page { get; }
+    public string Glyph { get; }
+    public string LabelKey { get; }
+    public string Label => _loc.Get(LabelKey);
+
+    public void Refresh() => OnPropertyChanged(nameof(Label));
+}
+
+/// <summary>
+/// Presentation state and commands. Platform services are injected so the window stays thin.
+/// </summary>
+public sealed class MainViewModel : ObservableObject, IDisposable
+{
+    private readonly AppSettings _settings;
+    private readonly SettingsService _settingsService;
+    private readonly ITtsService _tts;
+    private readonly HotkeyService _hotkeys;
+    private readonly IStartupService _startup;
+    private readonly LocalizationService _loc;
+    private readonly UpdateService _updates;
+    private readonly DiagnosticsService _diagnostics;
+    private readonly ShellService _shell;
+    private readonly ILogService _log;
+    private readonly string _executablePath;
+    private readonly Func<Task> _readSelection;
+    private readonly Action _stop;
+    private readonly Action _exit;
+    private readonly DispatcherTimer _saveTimer;
+    private readonly ObservableCollection<VoiceOption> _voices = new();
+
+    private bool _runAtStartup;
+    private bool _isSpeaking;
+    private bool _isCheckingUpdate;
+    private bool _isUpdateAvailable;
+    private string _statusText;
+    private string _updateStatusText = string.Empty;
+    private string _updateTitle = string.Empty;
+    private string _updateBody = string.Empty;
+    private string _updateUrl = string.Empty;
+    private string _lastCheckedText = string.Empty;
+    private UpdateInfo? _latestUpdate;
+    private VoiceOption? _selectedVoice;
+    private NavItem? _selectedNavItem;
+    private SettingsPage _selectedPage = SettingsPage.General;
+
+    public MainViewModel(
+        AppSettings settings,
+        SettingsService settingsService,
+        ITtsService tts,
+        HotkeyService hotkeys,
+        IStartupService startup,
+        LocalizationService loc,
+        UpdateService updates,
+        DiagnosticsService diagnostics,
+        ShellService shell,
+        ILogService log,
+        string executablePath,
+        Func<Task> readSelection,
+        Action stop,
+        Action exit)
+    {
+        _settings = settings;
+        _settingsService = settingsService;
+        _tts = tts;
+        _hotkeys = hotkeys;
+        _startup = startup;
+        _loc = loc;
+        _updates = updates;
+        _diagnostics = diagnostics;
+        _shell = shell;
+        _log = log;
+        _executablePath = executablePath;
+        _readSelection = readSelection;
+        _stop = stop;
+        _exit = exit;
+
+        _saveTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(550) };
+        _saveTimer.Tick += (_, _) =>
+        {
+            _saveTimer.Stop();
+            _settingsService.Save(_settings);
+        };
+
+        NavItems = new ObservableCollection<NavItem>
+        {
+            new(_loc, SettingsPage.General, "\uE713", "L.Nav.General"),
+            new(_loc, SettingsPage.Reading, "\uE767", "L.Nav.Reading"),
+            new(_loc, SettingsPage.Shortcuts, "\uE765", "L.Nav.Shortcuts"),
+            new(_loc, SettingsPage.Updates, "\uE777", "L.Nav.Updates"),
+            new(_loc, SettingsPage.About, "\uE946", "L.Nav.About")
+        };
+        Languages = _loc.Languages;
+        _selectedNavItem = NavItems[0];
+        _statusText = _settings.Enabled ? _loc.Get("L.Status.Ready") : _loc.Get("L.Status.Disabled");
+        _runAtStartup = _startup.IsEnabled(_executablePath);
+        _settings.RunAtStartup = _runAtStartup;
+
+        ReadSelectionCommand = new AsyncRelayCommand(_readSelection);
+        StopCommand = new RelayCommand(_stop);
+        TestVoiceCommand = new RelayCommand(TestVoice, () => HasVoices);
+        RefreshVoicesCommand = new RelayCommand(RefreshVoices);
+        CheckUpdatesCommand = new AsyncRelayCommand(() => CheckForUpdatesAsync(false));
+        OpenUpdateCommand = new RelayCommand(OpenUpdate);
+        OpenLogsCommand = new RelayCommand(OpenLogs);
+        ExportDiagnosticsCommand = new RelayCommand(ExportDiagnostics);
+        OpenGitHubCommand = new RelayCommand(() => OpenConfiguredUrl(Branding.GitHubUrl));
+        OpenIssuesCommand = new RelayCommand(() => OpenConfiguredUrl(Branding.GitHubUrl + "/issues"));
+        OpenPrivacyCommand = new RelayCommand(() => OpenConfiguredUrl(Branding.GitHubUrl + "/blob/main/docs/PRIVACY.md"));
+        OpenLicenseCommand = new RelayCommand(() => OpenConfiguredUrl(Branding.GitHubUrl + "/blob/main/LICENSE"));
+        OpenThirdPartyCommand = new RelayCommand(() => OpenConfiguredUrl(Branding.GitHubUrl + "/blob/main/THIRD-PARTY-NOTICES.md"));
+        DonateCommand = new RelayCommand(Donate);
+        ExitCommand = new RelayCommand(_exit);
+
+        _loc.LanguageChanged += OnLanguageChanged;
+        RefreshVoices();
+        UpdateLastCheckedText();
+        UpdateStatusText = _loc.Get("L.Updates.Idle");
+    }
+
+    public ObservableCollection<NavItem> NavItems { get; }
+    public ObservableCollection<VoiceOption> Voices => _voices;
+    public System.Collections.Generic.IReadOnlyList<LanguageOption> Languages { get; }
+    public bool HasVoices => _voices.Count > 0;
+    public string VersionLabel => Branding.VersionLabel;
+    public string VersionText => _loc.Format("L.About.Version", Branding.Version);
+    public bool IsRepositoryConfigured => Branding.IsRepositoryConfigured;
+    public bool IsDonationConfigured => Branding.IsDonationConfigured;
+
+    public AsyncRelayCommand ReadSelectionCommand { get; }
+    public RelayCommand StopCommand { get; }
+    public RelayCommand TestVoiceCommand { get; }
+    public RelayCommand RefreshVoicesCommand { get; }
+    public AsyncRelayCommand CheckUpdatesCommand { get; }
+    public RelayCommand OpenUpdateCommand { get; }
+    public RelayCommand OpenLogsCommand { get; }
+    public RelayCommand ExportDiagnosticsCommand { get; }
+    public RelayCommand OpenGitHubCommand { get; }
+    public RelayCommand OpenIssuesCommand { get; }
+    public RelayCommand OpenPrivacyCommand { get; }
+    public RelayCommand OpenLicenseCommand { get; }
+    public RelayCommand OpenThirdPartyCommand { get; }
+    public RelayCommand DonateCommand { get; }
+    public RelayCommand ExitCommand { get; }
+
+    public SettingsPage SelectedPage
+    {
+        get => _selectedPage;
+        set
+        {
+            if (!Set(ref _selectedPage, value))
+            {
+                return;
+            }
+
+            var match = NavItems.FirstOrDefault(n => n.Page == value);
+            if (match != null && !ReferenceEquals(_selectedNavItem, match))
+            {
+                _selectedNavItem = match;
+                OnPropertyChanged(nameof(SelectedNavItem));
+            }
+        }
+    }
+
+    public NavItem? SelectedNavItem
+    {
+        get => _selectedNavItem;
+        set
+        {
+            if (!Set(ref _selectedNavItem, value) || value == null)
+            {
+                return;
+            }
+
+            SelectedPage = value.Page;
+        }
+    }
+
+    public void NavigateTo(SettingsPage page)
+    {
+        SelectedPage = page;
+        SelectedNavItem = NavItems.FirstOrDefault(n => n.Page == page);
+    }
+
+    public bool IsReadingEnabled
+    {
+        get => _settings.Enabled;
+        set
+        {
+            if (_settings.Enabled == value)
+            {
+                return;
+            }
+
+            _settings.Enabled = value;
+            OnPropertyChanged();
+            if (!value && IsSpeaking)
+            {
+                _stop();
+            }
+            SetStatus(_loc.Get(value ? "L.Status.Ready" : "L.Status.Disabled"));
+            ScheduleSave();
+        }
+    }
+
+    public bool RunAtStartup
+    {
+        get => _runAtStartup;
+        set
+        {
+            if (_runAtStartup == value)
+            {
+                return;
+            }
+
+            if (!_startup.SetEnabled(value, _executablePath, out var error))
+            {
+                SetStatus(error);
+                OnPropertyChanged();
+                return;
+            }
+
+            _runAtStartup = value;
+            _settings.RunAtStartup = value;
+            OnPropertyChanged();
+            ScheduleSave();
+        }
+    }
+
+    public bool CloseToTray
+    {
+        get => _settings.CloseToTray;
+        set
+        {
+            if (_settings.CloseToTray == value)
+            {
+                return;
+            }
+
+            _settings.CloseToTray = value;
+            OnPropertyChanged();
+            ScheduleSave();
+        }
+    }
+
+    public bool StartMinimized
+    {
+        get => _settings.StartMinimized;
+        set
+        {
+            if (_settings.StartMinimized == value)
+            {
+                return;
+            }
+
+            _settings.StartMinimized = value;
+            OnPropertyChanged();
+            ScheduleSave();
+        }
+    }
+
+    public bool ClipboardFallback
+    {
+        get => _settings.ClipboardFallback;
+        set
+        {
+            if (_settings.ClipboardFallback == value)
+            {
+                return;
+            }
+
+            _settings.ClipboardFallback = value;
+            OnPropertyChanged();
+            ScheduleSave();
+        }
+    }
+
+    public bool AutoCheckUpdates
+    {
+        get => _settings.AutoCheckUpdates;
+        set
+        {
+            if (_settings.AutoCheckUpdates == value)
+            {
+                return;
+            }
+
+            _settings.AutoCheckUpdates = value;
+            OnPropertyChanged();
+            ScheduleSave();
+        }
+    }
+
+    public string UiLanguage
+    {
+        get => _settings.UiLanguage;
+        set
+        {
+            if (string.Equals(_settings.UiLanguage, value, StringComparison.OrdinalIgnoreCase))
+            {
+                return;
+            }
+
+            _settings.UiLanguage = value;
+            _loc.Apply(value);
+            OnPropertyChanged();
+            ScheduleSave();
+        }
+    }
+
+    public string ReadHotkey
+    {
+        get => _settings.ReadHotkey;
+        set => SetHotkey(value, isRead: true);
+    }
+
+    public string StopHotkey
+    {
+        get => _settings.StopHotkey;
+        set => SetHotkey(value, isRead: false);
+    }
+
+    public VoiceOption? SelectedVoice
+    {
+        get => _selectedVoice;
+        set
+        {
+            if (value == null || (_selectedVoice != null &&
+                                  string.Equals(_selectedVoice.Name, value.Name, StringComparison.OrdinalIgnoreCase)))
+            {
+                return;
+            }
+
+            _selectedVoice = value;
+            _settings.SelectedVoice = value.Name;
+            if (!_tts.SelectVoice(value.Name))
+            {
+                SetStatus(_loc.Get("L.Dialog.VoiceMissing"));
+            }
+            ConfigureTts();
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(ProfileHint));
+            OnPropertyChanged(nameof(Rate));
+            OnPropertyChanged(nameof(Pitch));
+            OnPropertyChanged(nameof(Volume));
+            ScheduleSave();
+        }
+    }
+
+    public double Rate
+    {
+        get => CurrentProfile.Rate;
+        set => SetProfileValue((int)Math.Round(value), null, null);
+    }
+
+    public double Pitch
+    {
+        get => CurrentProfile.Pitch;
+        set => SetProfileValue(null, (int)Math.Round(value), null);
+    }
+
+    public double Volume
+    {
+        get => CurrentProfile.Volume;
+        set => SetProfileValue(null, null, (int)Math.Round(value));
+    }
+
+    public string ProfileHint
+    {
+        get
+        {
+            var culture = SelectedVoice?.CultureName ?? "en-US";
+            try
+            {
+                var display = CultureInfo.GetCultureInfo(culture).DisplayName;
+                return _loc.Format("L.Reading.Profile", string.IsNullOrWhiteSpace(display) ? culture : display);
+            }
+            catch (CultureNotFoundException)
+            {
+                return _loc.Format("L.Reading.Profile", culture);
+            }
+        }
+    }
+
+    public bool IsSpeaking
+    {
+        get => _isSpeaking;
+        private set => Set(ref _isSpeaking, value);
+    }
+
+    public string StatusText
+    {
+        get => _statusText;
+        private set => Set(ref _statusText, value);
+    }
+
+    public bool IsCheckingUpdate
+    {
+        get => _isCheckingUpdate;
+        private set
+        {
+            if (Set(ref _isCheckingUpdate, value))
+            {
+                CheckUpdatesCommand.RaiseCanExecuteChanged();
+            }
+        }
+    }
+
+    public bool IsUpdateAvailable
+    {
+        get => _isUpdateAvailable;
+        private set => Set(ref _isUpdateAvailable, value);
+    }
+
+    public string UpdateStatusText
+    {
+        get => _updateStatusText;
+        private set => Set(ref _updateStatusText, value);
+    }
+
+    public string UpdateTitle
+    {
+        get => _updateTitle;
+        private set => Set(ref _updateTitle, value);
+    }
+
+    public string UpdateBody
+    {
+        get => _updateBody;
+        private set => Set(ref _updateBody, value);
+    }
+
+    public string UpdateUrl
+    {
+        get => _updateUrl;
+        private set => Set(ref _updateUrl, value);
+    }
+
+    public string LastCheckedText
+    {
+        get => _lastCheckedText;
+        private set => Set(ref _lastCheckedText, value);
+    }
+
+    public ReadingProfile CurrentProfile => _settings.GetProfile(CurrentCulture);
+
+    private string CurrentCulture => SelectedVoice?.CultureName ?? "en-US";
+
+    public void SuspendHotkeys() => _hotkeys.UnregisterAll();
+
+    public void ResumeHotkeys()
+    {
+        if (!_hotkeys.HasRegistrations)
+        {
+            RegisterHotkeys();
+        }
+    }
+
+    public bool RegisterHotkeys()
+    {
+        var read = GetGesture(_settings.ReadHotkey, "Ctrl+Alt+S");
+        var stop = GetGesture(_settings.StopHotkey, "Ctrl+Alt+X");
+        if (read.Equals(stop))
+        {
+            stop = HotkeyGesture.Parse("Ctrl+Alt+X");
+        }
+
+        if (_hotkeys.TryRegister(read, stop, out var error))
+        {
+            _settings.ReadHotkey = read.ToStorageString();
+            _settings.StopHotkey = stop.ToStorageString();
+            OnPropertyChanged(nameof(ReadHotkey));
+            OnPropertyChanged(nameof(StopHotkey));
+            return true;
+        }
+
+        SetStatus(_loc.Format("L.Status.HotkeyUnavailable", error));
+        return false;
+    }
+
+    public void SetStatus(string message)
+    {
+        if (!string.IsNullOrWhiteSpace(message))
+        {
+            StatusText = message;
+        }
+    }
+
+    public void HandleTtsState(bool speaking, string? error)
+    {
+        IsSpeaking = speaking;
+        if (speaking)
+        {
+            SetStatus(_loc.Get("L.Status.Reading"));
+        }
+        else if (!string.IsNullOrWhiteSpace(error))
+        {
+            SetStatus(_loc.Get("L.Status.Error"));
+        }
+        else
+        {
+            SetStatus(_loc.Get(IsReadingEnabled ? "L.Status.Ready" : "L.Status.Disabled"));
+        }
+    }
+
+    public async Task CheckUpdatesOnStartupAsync()
+    {
+        if (!AutoCheckUpdates || !Branding.IsRepositoryConfigured)
+        {
+            return;
+        }
+
+        if (DateTime.TryParse(_settings.LastUpdateCheckUtc, CultureInfo.InvariantCulture,
+                DateTimeStyles.RoundtripKind, out var last) &&
+            DateTime.UtcNow - last.ToUniversalTime() < TimeSpan.FromHours(24))
+        {
+            return;
+        }
+
+        await CheckForUpdatesAsync(automatic: true).ConfigureAwait(true);
+    }
+
+    public void SaveNow()
+    {
+        _saveTimer.Stop();
+        _settingsService.Save(_settings);
+    }
+
+    public void RefreshLocalization()
+    {
+        foreach (var item in NavItems)
+        {
+            item.Refresh();
+        }
+
+        OnPropertyChanged(nameof(ProfileHint));
+        OnPropertyChanged(nameof(LastCheckedText));
+        OnPropertyChanged(nameof(VersionText));
+        if (string.IsNullOrWhiteSpace(UpdateStatusText))
+        {
+            UpdateStatusText = _loc.Get("L.Updates.Idle");
+        }
+        if (_latestUpdate != null && IsUpdateAvailable)
+        {
+            UpdateTitle = _loc.Get("L.Updates.AvailableTitle");
+            UpdateBody = _loc.Format("L.Updates.AvailableBody", _latestUpdate.Version);
+        }
+
+        if (!IsSpeaking)
+        {
+            SetStatus(_loc.Get(IsReadingEnabled ? "L.Status.Ready" : "L.Status.Disabled"));
+        }
+    }
+
+    private void SetHotkey(string? value, bool isRead)
+    {
+        if (!HotkeyGesture.TryParse(value, out var gesture) || gesture == null)
+        {
+            SetStatus(_loc.Get("L.Shortcuts.Invalid"));
+            OnPropertyChanged(isRead ? nameof(ReadHotkey) : nameof(StopHotkey));
+            return;
+        }
+
+        var otherText = isRead ? _settings.StopHotkey : _settings.ReadHotkey;
+        if (!HotkeyGesture.TryParse(otherText, out var other) || other == null)
+        {
+            other = HotkeyGesture.Parse(isRead ? "Ctrl+Alt+X" : "Ctrl+Alt+S");
+        }
+
+        if (gesture.Equals(other))
+        {
+            SetStatus(_loc.Get("L.Shortcuts.Conflict"));
+            OnPropertyChanged(isRead ? nameof(ReadHotkey) : nameof(StopHotkey));
+            return;
+        }
+
+        var read = isRead ? gesture : other;
+        var stop = isRead ? other : gesture;
+        if (!_hotkeys.TryRegister(read, stop, out var error))
+        {
+            SetStatus(_loc.Format("L.Shortcuts.RegisterFailed", gesture));
+            OnPropertyChanged(isRead ? nameof(ReadHotkey) : nameof(StopHotkey));
+            return;
+        }
+
+        if (isRead)
+        {
+            _settings.ReadHotkey = gesture.ToStorageString();
+        }
+        else
+        {
+            _settings.StopHotkey = gesture.ToStorageString();
+        }
+
+        OnPropertyChanged(isRead ? nameof(ReadHotkey) : nameof(StopHotkey));
+        SetStatus(_loc.Get("L.Shortcuts.Saved"));
+        ScheduleSave();
+    }
+
+    private static HotkeyGesture GetGesture(string? text, string fallback) =>
+        HotkeyGesture.TryParse(text, out var gesture) && gesture != null ? gesture : HotkeyGesture.Parse(fallback);
+
+    private void SetProfileValue(int? rate, int? pitch, int? volume)
+    {
+        var current = CurrentProfile;
+        var newRate = Math.Max(-10, Math.Min(10, rate ?? current.Rate));
+        var newPitch = Math.Max(-10, Math.Min(10, pitch ?? current.Pitch));
+        var newVolume = Math.Max(0, Math.Min(100, volume ?? current.Volume));
+        if (newRate == current.Rate && newPitch == current.Pitch && newVolume == current.Volume)
+        {
+            return;
+        }
+
+        _settings.SetProfile(CurrentCulture, newRate, newPitch, newVolume);
+        ConfigureTts();
+        OnPropertyChanged(nameof(Rate));
+        OnPropertyChanged(nameof(Pitch));
+        OnPropertyChanged(nameof(Volume));
+        ScheduleSave();
+    }
+
+    private void ConfigureTts() => _tts.Configure(CurrentProfile);
+
+    private void RefreshVoices()
+    {
+        var saved = _settings.SelectedVoice;
+        var options = _tts.GetVoices();
+        _voices.Clear();
+        foreach (var option in options)
+        {
+            _voices.Add(option);
+        }
+
+        var preferredLanguage = _loc.CurrentLanguage;
+        _selectedVoice = options.FirstOrDefault(v =>
+                            string.Equals(v.Name, saved, StringComparison.OrdinalIgnoreCase)) ??
+                        options.FirstOrDefault(v =>
+                            string.Equals(v.CultureName, preferredLanguage, StringComparison.OrdinalIgnoreCase)) ??
+                        options.FirstOrDefault(v =>
+                            v.CultureName.StartsWith(preferredLanguage.Substring(0, 2), StringComparison.OrdinalIgnoreCase)) ??
+                        options.FirstOrDefault();
+        if (_selectedVoice != null)
+        {
+            _settings.SelectedVoice = _selectedVoice.Name;
+            _tts.SelectVoice(_selectedVoice.Name);
+            ConfigureTts();
+        }
+        else
+        {
+            SetStatus(_loc.Get("L.Reading.Voice.Empty"));
+        }
+
+        OnPropertyChanged(nameof(Voices));
+        OnPropertyChanged(nameof(SelectedVoice));
+        OnPropertyChanged(nameof(HasVoices));
+        OnPropertyChanged(nameof(ProfileHint));
+        OnPropertyChanged(nameof(Rate));
+        OnPropertyChanged(nameof(Pitch));
+        OnPropertyChanged(nameof(Volume));
+        TestVoiceCommand.RaiseCanExecuteChanged();
+    }
+
+    private void TestVoice()
+    {
+        if (_selectedVoice == null)
+        {
+            SetStatus(_loc.Get("L.Reading.Voice.Empty"));
+            return;
+        }
+
+        _tts.Stop();
+        _tts.SelectVoice(_selectedVoice.Name);
+        ConfigureTts();
+        if (!_tts.Speak(_loc.Get("L.Reading.TestText")))
+        {
+            SetStatus(_loc.Get("L.Status.Error"));
+        }
+    }
+
+    private async Task CheckForUpdatesAsync(bool automatic)
+    {
+        if (IsCheckingUpdate)
+        {
+            return;
+        }
+
+        if (!Branding.IsRepositoryConfigured)
+        {
+            UpdateStatusText = _loc.Get("L.Updates.NotConfigured");
+            return;
+        }
+
+        IsCheckingUpdate = true;
+        if (!automatic)
+        {
+            UpdateStatusText = _loc.Get("L.Updates.Checking");
+        }
+
+        try
+        {
+            var result = await _updates.CheckAsync(System.Threading.CancellationToken.None).ConfigureAwait(true);
+            _settings.LastUpdateCheckUtc = DateTime.UtcNow.ToString("O", CultureInfo.InvariantCulture);
+            ScheduleSave();
+            UpdateLastCheckedText();
+
+            switch (result.Status)
+            {
+                case UpdateCheckStatus.NotConfigured:
+                    UpdateStatusText = _loc.Get("L.Updates.NotConfigured");
+                    IsUpdateAvailable = false;
+                    break;
+                case UpdateCheckStatus.UpToDate:
+                    UpdateStatusText = _loc.Get("L.Updates.UpToDate");
+                    IsUpdateAvailable = false;
+                    break;
+                case UpdateCheckStatus.UpdateAvailable when result.Update != null:
+                    _latestUpdate = result.Update;
+                    IsUpdateAvailable = true;
+                    UpdateTitle = _loc.Get("L.Updates.AvailableTitle");
+                    UpdateBody = _loc.Format("L.Updates.AvailableBody", result.Update.Version);
+                    UpdateUrl = result.Update.ReleaseUrl;
+                    UpdateStatusText = UpdateBody;
+                    break;
+                default:
+                    UpdateStatusText = _loc.Format("L.Updates.Failed",
+                        result.Error ?? _loc.Get("L.Status.Error"));
+                    IsUpdateAvailable = false;
+                    break;
+            }
+        }
+        catch (Exception ex)
+        {
+            _log.Warn("Unexpected update check failure.", ex);
+            UpdateStatusText = _loc.Format("L.Updates.Failed", _loc.Get("L.Status.Error"));
+        }
+        finally
+        {
+            IsCheckingUpdate = false;
+        }
+    }
+
+    private void OpenUpdate()
+    {
+        if (_latestUpdate == null)
+        {
+            return;
+        }
+
+        if (!_shell.OpenHttps(_latestUpdate.ReleaseUrl, out var error))
+        {
+            SetStatus(_loc.Format("L.Dialog.OpenFailed", error));
+        }
+    }
+
+    private void OpenLogs()
+    {
+        if (!_shell.OpenFolder(_log.LogDirectory, out var error))
+        {
+            SetStatus(_loc.Format("L.Dialog.OpenFailed", error));
+        }
+    }
+
+    private void ExportDiagnostics()
+    {
+        var dialog = new SaveFileDialog
+        {
+            Title = _loc.Get("L.Dialog.ExportTitle"),
+            Filter = _loc.Get("L.Dialog.ExportFilter"),
+            FileName = $"VoxSelect-diagnostics-{DateTime.Now:yyyyMMdd-HHmmss}.zip",
+            AddExtension = true,
+            DefaultExt = ".zip"
+        };
+        if (dialog.ShowDialog() != true)
+        {
+            return;
+        }
+
+        try
+        {
+            _diagnostics.CreateArchive(dialog.FileName);
+            SetStatus(_loc.Get("L.Status.DiagnosticsExported"));
+        }
+        catch (Exception ex)
+        {
+            SetStatus(_loc.Format("L.Dialog.ExportFailed", ex.Message));
+        }
+    }
+
+    private void OpenConfiguredUrl(string url)
+    {
+        if (!Branding.IsRepositoryConfigured)
+        {
+            SetStatus(_loc.Get("L.Common.NotConfigured"));
+            return;
+        }
+
+        if (!_shell.OpenHttps(url, out var error))
+        {
+            SetStatus(_loc.Format("L.Dialog.OpenFailed", error));
+        }
+    }
+
+    private void Donate()
+    {
+        if (!Branding.IsDonationConfigured)
+        {
+            SetStatus(_loc.Get("L.About.Donate.NotConfigured"));
+            return;
+        }
+
+        if (!_shell.OpenHttps(Branding.DonateUrl, out var error))
+        {
+            SetStatus(_loc.Format("L.Dialog.OpenFailed", error));
+        }
+    }
+
+    private void UpdateLastCheckedText()
+    {
+        if (string.IsNullOrWhiteSpace(_settings.LastUpdateCheckUtc) ||
+            !DateTimeOffset.TryParse(_settings.LastUpdateCheckUtc, CultureInfo.InvariantCulture,
+                DateTimeStyles.RoundtripKind, out var checkedAt))
+        {
+            LastCheckedText = _loc.Format("L.Updates.LastChecked", _loc.Get("L.Updates.Never"));
+            return;
+        }
+
+        LastCheckedText = _loc.Format("L.Updates.LastChecked", checkedAt.ToLocalTime().ToString("g"));
+    }
+
+    private void OnLanguageChanged(object? sender, EventArgs e) => RefreshLocalization();
+
+    private void ScheduleSave()
+    {
+        _saveTimer.Stop();
+        _saveTimer.Start();
+    }
+
+    public void Dispose()
+    {
+        _saveTimer.Stop();
+        _loc.LanguageChanged -= OnLanguageChanged;
+        _settingsService.Save(_settings);
+    }
+}
