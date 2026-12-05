@@ -74,7 +74,7 @@ Key properties:
 
 - `PrivilegesRequired=lowest` — no UAC.
 - `DefaultDirName={localappdata}\Programs\VoxSelect` — per-user install.
-- `MinVersion=10.0.17763` — Windows 10 1903+.
+- `MinVersion=10.0.18362` — Windows 10 1903+.
 - Start menu shortcut; desktop shortcut is optional.
 - The installed build does **not** include `portable.marker`, so settings go to
   `%APPDATA%\VoxSelect`.

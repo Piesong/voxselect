@@ -13,11 +13,11 @@ public static class Branding
     /// <summary>Derived from the assembly version so the csproj remains the single source of truth.</summary>
     public static string Version { get; } = ReadVersion();
 
-    // TODO: Replace these three values with your GitHub account and repository.
+    // PERSONALIZE BEFORE PUBLISHING: your GitHub account and repository.
     public const string GitHubOwner = "YOUR_GITHUB_USERNAME";
     public const string GitHubRepo = "voxselect";
 
-    // TODO: Replace with your real sponsorship page (GitHub Sponsors, Ko-fi, etc.).
+    // PERSONALIZE BEFORE PUBLISHING: your real sponsorship page (GitHub Sponsors, Ko-fi, etc.).
     public const string DonateUrl = "https://github.com/sponsors/YOUR_GITHUB_USERNAME";
 
     public const string LicenseName = "MIT";
