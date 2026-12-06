@@ -1,0 +1,8 @@
+Czytaj zaznaczony tekst na głos za pomocą globalnego skrótu Ctrl+Alt+S (można go zmienić).
+Zmieniaj język czytania skrótem Ctrl+Alt+L; każdy język zachowuje własny głos, szybkość, wysokość i głośność.
+Używaj dowolnego zainstalowanego głosu SAPI systemu Windows, w tym głosów działających w trybie offline.
+Czytaj tekst ze schowka z poziomu obszaru powiadomień, gdy aplikacja nie udostępnia zaznaczenia.
+Dziesięć języków interfejsu, w tym arabski z układem od prawej do lewej (RTL).
+Jasny, ciemny i wysokokontrastowy motyw oraz obsługa DPI dla każdego monitora.
+Bez telemetrii, konta i historii czytania; zaznaczony tekst nigdy nie jest zapisywany w dzienniku ani wysyłany.
+Przenośna paczka ZIP i instalator dla użytkownika bez UAC; bez uprawnień administratora.

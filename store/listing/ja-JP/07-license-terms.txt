@@ -1,0 +1,1 @@
+MIT ライセンス。ライセンス全文は https://github.com/Piesong/voxselect/blob/main/LICENSE で確認できます。

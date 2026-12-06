@@ -1,0 +1,1 @@
+VoxSelect je nenáročná open-source čtečka textu pro Windows 10 a 11. Vyberte text v libovolné aplikaci, stiskněte globální zkratku a poslouchejte místní hlas Windows. Deset jazyků rozhraní, nastavení hlasu pro každý jazyk, žádná telemetrie ani účet.

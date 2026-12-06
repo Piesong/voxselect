@@ -1,0 +1,1 @@
+VoxSelect is a lightweight, open-source text-to-speech reader for Windows 10 and 11. Select text in any app, press a global shortcut, and listen with a local Windows voice. Ten UI languages, per-language voice settings, and no telemetry or account.

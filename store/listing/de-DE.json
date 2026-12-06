@@ -1,0 +1,34 @@
+{
+  "locale": "de-DE",
+  "languageName": "Deutsch",
+  "productName": "VoxSelect",
+  "shortTitle": "VoxSelect",
+  "voiceTitle": "VoxSelect",
+  "developer": "Piesong",
+  "shortDescription": "VoxSelect ist ein schlanker Open-Source-Textvorleser für Windows 10 und 11. Markieren Sie Text in einer beliebigen App, drücken Sie eine globale Tastenkombination und hören Sie mit einer lokalen Windows-Stimme zu. Zehn Oberflächensprachen, Stimmeinstellungen pro Sprache – ohne Telemetrie und ohne Konto.",
+  "description": "VoxSelect lässt Windows den Text vorlesen, den Sie auswählen.\n\nMarkieren Sie Text in einem Browser, in einem PDF, in Word, in einem Chat oder in einer beliebigen App, die eine Auswahl bereitstellt, und drücken Sie Ctrl+Alt+S. VoxSelect liest ihn mit einer in Windows installierten Stimme vor. Mit Ctrl+Alt+X halten Sie an, mit Ctrl+Alt+L wechseln Sie zur nächsten Vorlesesprache. Jede Sprache merkt sich ihre eigene Stimme, Geschwindigkeit, Tonhöhe und Lautstärke.\n\nFür Datenschutz entwickelt:\n• Lokale Windows-SAPI-Stimmen; Cloud-Sprachausgabe ist nicht erforderlich.\n• Zuerst UI Automation, optional mit der Zwischenablage als Ausweichlösung, die gesichert und anschließend wiederhergestellt wird.\n• Keine Telemetrie, kein Konto, kein Vorleseverlauf und keine Protokollierung ausgewählter Texte.\n• Läuft als normaler Benutzer: keine Administratorrechte, Dienste, Treiber oder geplanten Aufgaben.\n• Open Source unter der MIT-Lizenz.\n\nNach Ihren Wünschen anpassbar:\n• Wählen Sie jede installierte Windows-Stimme oder öffnen Sie die offiziellen Windows-Spracheinstellungen, um eine weitere Microsoft-Stimme zu installieren.\n• Passen Sie Geschwindigkeit, Tonhöhe und Lautstärke für jede Sprache separat an.\n• Wechseln Sie die Oberfläche zwischen Englisch, Vereinfachtem Chinesisch, Traditionellem Chinesisch, Japanisch, Deutsch, Spanisch, Französisch, Polnisch, Tschechisch und Arabisch (von rechts nach links).\n• Folgen Sie dem hellen oder dunklen Windows-Design oder verwenden Sie den Modus für hohen Kontrast.\n• Starten Sie mit Windows, schließen Sie in den Infobereich oder verwenden Sie das portable ZIP.\n\nUpdates sind optional und datenschutzfreundlich: VoxSelect prüft nur GitHub Releases und öffnet die Release-Seite. Es lädt niemals automatisch einen Installer herunter oder führt ihn aus.",
+  "features": [
+    "Liest ausgewählten Text über die globale Tastenkombination Ctrl+Alt+S vor (anpassbar).",
+    "Wechselt mit Ctrl+Alt+L die Vorlesesprache; jede Sprache behält ihre eigene Stimme, Geschwindigkeit, Tonhöhe und Lautstärke.",
+    "Nutzt jede installierte Windows-SAPI-Stimme, auch Offline-Stimmen.",
+    "Liest Zwischenablage-Text über das Infobereichssymbol vor, wenn eine App keine Auswahl bereitstellt.",
+    "Zehn Oberflächensprachen, darunter Arabisch mit Layout von rechts nach links.",
+    "Helles, dunkles und kontrastreiches Design mit DPI-Unterstützung pro Monitor.",
+    "Keine Telemetrie, kein Konto, kein Vorleseverlauf; ausgewählter Text wird nie protokolliert oder gesendet.",
+    "Portables ZIP und UAC-freier Installer pro Benutzer; keine Administratorrechte."
+  ],
+  "releaseNotes": "VoxSelect 1.1.0\n\n• Acht neue Oberflächensprachen: Traditionelles Chinesisch, Japanisch, Deutsch, Spanisch, Französisch, Polnisch, Tschechisch und Arabisch (RTL).\n• Neue Tastenkombination Ctrl+Alt+L wechselt die Vorlesesprache; jede Sprache merkt sich Stimme und Profil.\n• Fehlende Microsoft-Stimmen lassen sich direkt in der Liste der Vorlesestimmen installieren (der Download erfolgt durch Windows).\n• Neue Seite „Mitwirkende“ und Aktion „Zwischenablage jetzt vorlesen“ im Infobereich.\n• Optionales signiertes Update-Manifest mit SHA-256-Hashes der Assets.\n• Verbesserte chinesische und japanische Typografie auf Displays mit hohem DPI-Wert und ein vollständig lokalisiertes Infobereichsmenü.\n• Bessere UI Automation-Abdeckung für dokumentorientierte Apps sowie Barrierefreiheitsnamen für Schieberegler und Felder für Tastenkombinationen.",
+  "keywords": [
+    "Text zu Sprache",
+    "TTS",
+    "Vorlesen",
+    "Barrierefreiheit",
+    "Zwischenablage vorlesen",
+    "Windows",
+    "Produktivität"
+  ],
+  "copyright": "© 2026 Piesong. VoxSelect steht in keiner Verbindung zu Microsoft.",
+  "licenseTerms": "MIT-Lizenz. Der vollständige Lizenztext ist unter https://github.com/Piesong/voxselect/blob/main/LICENSE verfügbar.",
+  "privacyPolicyUrl": "https://github.com/Piesong/voxselect/blob/main/docs/PRIVACY.md",
+  "supportUrl": "https://github.com/Piesong/voxselect/issues"
+}

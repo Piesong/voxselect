@@ -1,0 +1,9 @@
+VoxSelect 1.1.0
+
+• Ocho nuevos idiomas de interfaz: chino tradicional, japonés, alemán, español, francés, polaco, checo y árabe (RTL).
+• El nuevo atajo Ctrl+Alt+L cambia el idioma de lectura; cada idioma recuerda su voz y su perfil.
+• Instale las voces de Microsoft que falten desde la lista de voces de lectura (la descarga la realiza Windows).
+• Nueva página de Créditos y acción «Leer el Portapapeles ahora» en el área de notificación.
+• Manifiesto de actualización firmado opcional con hashes SHA-256 de los archivos.
+• Mejor tipografía china y japonesa en pantallas de alto DPI y un menú del área de notificación totalmente localizado.
+• Mejor cobertura de UI Automation en aplicaciones basadas en documentos, además de nombres de accesibilidad para los controles deslizantes y los campos de atajo.

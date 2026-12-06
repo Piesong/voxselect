@@ -1,0 +1,34 @@
+{
+  "locale": "pl-PL",
+  "languageName": "Polski",
+  "productName": "VoxSelect",
+  "shortTitle": "VoxSelect",
+  "voiceTitle": "VoxSelect",
+  "developer": "Piesong",
+  "shortDescription": "VoxSelect to lekkie narzędzie open source do czytania tekstu na głos w systemie Windows 10 i 11. Zaznacz tekst w dowolnej aplikacji, naciśnij globalny skrót i słuchaj, jak czyta go lokalny głos systemu Windows. Dziesięć języków interfejsu, ustawienia głosu dla każdego języka, bez telemetrii i bez konta.",
+  "description": "VoxSelect sprawia, że system Windows czyta zaznaczony przez Ciebie tekst.\n\nZaznacz tekst w przeglądarce, pliku PDF, programie Word, oknie czatu lub dowolnej aplikacji, która udostępnia zaznaczenie, a następnie naciśnij Ctrl+Alt+S. VoxSelect przeczyta go na głos głosem zainstalowanym w systemie Windows. Naciśnij Ctrl+Alt+X, aby zatrzymać czytanie, lub Ctrl+Alt+L, aby przejść do następnego języka czytania. Każdy język pamięta własny głos, szybkość, wysokość i głośność.\n\nZ myślą o prywatności:\n• Lokalne głosy SAPI systemu Windows — mowa w chmurze nie jest potrzebna.\n• Najpierw UI Automation, z opcjonalnym mechanizmem awaryjnym opartym na schowku, który tworzy kopię zapasową i przywraca zawartość schowka.\n• Bez telemetrii, konta i historii czytania; zaznaczony tekst nigdy nie jest zapisywany w dzienniku ani wysyłany.\n• Działa jak zwykły użytkownik: bez uprawnień administratora, usług, sterowników i zadań harmonogramu.\n• Open source na licencji MIT.\n\nDostosuj do siebie:\n• Wybierz dowolny zainstalowany głos systemu Windows lub otwórz oficjalne ustawienia mowy systemu Windows, aby zainstalować kolejny głos firmy Microsoft.\n• Dostosuj szybkość, wysokość i głośność osobno dla każdego języka.\n• Zmień język interfejsu: angielski, chiński uproszczony, chiński tradycyjny, japoński, niemiecki, hiszpański, francuski, polski, czeski i arabski (od prawej do lewej, RTL).\n• Korzystaj z jasnego lub ciemnego motywu systemu Windows albo z trybu wysokiego kontrastu.\n• Uruchamiaj razem z systemem Windows, zamykaj do obszaru powiadomień lub używaj przenośnej paczki ZIP.\n\nAktualizacje są opcjonalne i dbają o prywatność: VoxSelect tylko sprawdza GitHub Releases i otwiera stronę wydania. Nigdy nie pobiera ani nie uruchamia instalatora automatycznie.",
+  "features": [
+    "Czytaj zaznaczony tekst na głos za pomocą globalnego skrótu Ctrl+Alt+S (można go zmienić).",
+    "Zmieniaj język czytania skrótem Ctrl+Alt+L; każdy język zachowuje własny głos, szybkość, wysokość i głośność.",
+    "Używaj dowolnego zainstalowanego głosu SAPI systemu Windows, w tym głosów działających w trybie offline.",
+    "Czytaj tekst ze schowka z poziomu obszaru powiadomień, gdy aplikacja nie udostępnia zaznaczenia.",
+    "Dziesięć języków interfejsu, w tym arabski z układem od prawej do lewej (RTL).",
+    "Jasny, ciemny i wysokokontrastowy motyw oraz obsługa DPI dla każdego monitora.",
+    "Bez telemetrii, konta i historii czytania; zaznaczony tekst nigdy nie jest zapisywany w dzienniku ani wysyłany.",
+    "Przenośna paczka ZIP i instalator dla użytkownika bez UAC; bez uprawnień administratora."
+  ],
+  "releaseNotes": "VoxSelect 1.1.0\n\n• Osiem nowych języków interfejsu: chiński tradycyjny, japoński, niemiecki, hiszpański, francuski, polski, czeski i arabski (RTL).\n• Nowy skrót Ctrl+Alt+L zmienia język czytania; każdy język pamięta swój głos i profil.\n• Brakujące głosy firmy Microsoft można zainstalować z listy głosów do czytania (pobieranie wykonuje system Windows).\n• Nowa strona Podziękowania i działanie „Czytaj schowek teraz” w obszarze powiadomień.\n• Opcjonalny podpisany manifest aktualizacji z sumami kontrolnymi SHA-256 plików.\n• Ulepszona typografia chińska i japońska na ekranach o wysokiej rozdzielczości oraz w pełni przetłumaczone menu obszaru powiadomień.\n• Lepsze pokrycie UI Automation w aplikacjach dokumentowych oraz nazwy ułatwień dostępu dla suwaków i pól skrótów.",
+  "keywords": [
+    "synteza mowy",
+    "TTS",
+    "czytanie na głos",
+    "ułatwienia dostępu",
+    "czytnik schowka",
+    "Windows",
+    "produktywność"
+  ],
+  "copyright": "© 2026 Piesong. VoxSelect nie jest powiązany z firmą Microsoft.",
+  "licenseTerms": "Licencja MIT. Pełny tekst licencji jest dostępny pod adresem https://github.com/Piesong/voxselect/blob/main/LICENSE.",
+  "privacyPolicyUrl": "https://github.com/Piesong/voxselect/blob/main/docs/PRIVACY.md",
+  "supportUrl": "https://github.com/Piesong/voxselect/issues"
+}

@@ -124,6 +124,8 @@ intentionally; that package must not be uploaded.
 1. Partner Center → your app → **Packages**.
 2. Upload the unsigned `.msix`.
 3. Complete the Store listing:
+   - use the prepared ten-language copy and images in
+     [../store/README.md](../store/README.md);
    - description, screenshots, tile assets;
    - privacy policy URL (use `docs/PRIVACY.md` on GitHub);
    - age rating;

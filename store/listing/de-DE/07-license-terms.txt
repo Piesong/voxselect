@@ -1,0 +1,1 @@
+MIT-Lizenz. Der vollständige Lizenztext ist unter https://github.com/Piesong/voxselect/blob/main/LICENSE verfügbar.

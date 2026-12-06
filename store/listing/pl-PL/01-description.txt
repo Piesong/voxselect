@@ -1,0 +1,19 @@
+VoxSelect sprawia, że system Windows czyta zaznaczony przez Ciebie tekst.
+
+Zaznacz tekst w przeglądarce, pliku PDF, programie Word, oknie czatu lub dowolnej aplikacji, która udostępnia zaznaczenie, a następnie naciśnij Ctrl+Alt+S. VoxSelect przeczyta go na głos głosem zainstalowanym w systemie Windows. Naciśnij Ctrl+Alt+X, aby zatrzymać czytanie, lub Ctrl+Alt+L, aby przejść do następnego języka czytania. Każdy język pamięta własny głos, szybkość, wysokość i głośność.
+
+Z myślą o prywatności:
+• Lokalne głosy SAPI systemu Windows — mowa w chmurze nie jest potrzebna.
+• Najpierw UI Automation, z opcjonalnym mechanizmem awaryjnym opartym na schowku, który tworzy kopię zapasową i przywraca zawartość schowka.
+• Bez telemetrii, konta i historii czytania; zaznaczony tekst nigdy nie jest zapisywany w dzienniku ani wysyłany.
+• Działa jak zwykły użytkownik: bez uprawnień administratora, usług, sterowników i zadań harmonogramu.
+• Open source na licencji MIT.
+
+Dostosuj do siebie:
+• Wybierz dowolny zainstalowany głos systemu Windows lub otwórz oficjalne ustawienia mowy systemu Windows, aby zainstalować kolejny głos firmy Microsoft.
+• Dostosuj szybkość, wysokość i głośność osobno dla każdego języka.
+• Zmień język interfejsu: angielski, chiński uproszczony, chiński tradycyjny, japoński, niemiecki, hiszpański, francuski, polski, czeski i arabski (od prawej do lewej, RTL).
+• Korzystaj z jasnego lub ciemnego motywu systemu Windows albo z trybu wysokiego kontrastu.
+• Uruchamiaj razem z systemem Windows, zamykaj do obszaru powiadomień lub używaj przenośnej paczki ZIP.
+
+Aktualizacje są opcjonalne i dbają o prywatność: VoxSelect tylko sprawdza GitHub Releases i otwiera stronę wydania. Nigdy nie pobiera ani nie uruchamia instalatora automatycznie.

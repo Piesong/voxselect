@@ -174,6 +174,7 @@ tests\VoxSelect.Tests\bin\Release\net48\VoxSelect.Tests.exe
 - [第三方声明](THIRD-PARTY-NOTICES.md)
 - [贡献者](CONTRIBUTORS.md) 与 [赞助者](SPONSORS.md)
 - [GitHub 发布指南](docs/GITHUB_UPLOAD_GUIDE.md)
+- [Microsoft Store 商店一览素材包](store/README.md)（十种语言、截图、图像）
 - [VoxSelect 1.1 发布与后续改进说明书](docs/V1.1_RELEASE_AND_IMPROVEMENT_GUIDE.md)
 
 ## 设计目标

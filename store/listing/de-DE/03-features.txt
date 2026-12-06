@@ -1,0 +1,8 @@
+Liest ausgewählten Text über die globale Tastenkombination Ctrl+Alt+S vor (anpassbar).
+Wechselt mit Ctrl+Alt+L die Vorlesesprache; jede Sprache behält ihre eigene Stimme, Geschwindigkeit, Tonhöhe und Lautstärke.
+Nutzt jede installierte Windows-SAPI-Stimme, auch Offline-Stimmen.
+Liest Zwischenablage-Text über das Infobereichssymbol vor, wenn eine App keine Auswahl bereitstellt.
+Zehn Oberflächensprachen, darunter Arabisch mit Layout von rechts nach links.
+Helles, dunkles und kontrastreiches Design mit DPI-Unterstützung pro Monitor.
+Keine Telemetrie, kein Konto, kein Vorleseverlauf; ausgewählter Text wird nie protokolliert oder gesendet.
+Portables ZIP und UAC-freier Installer pro Benutzer; keine Administratorrechte.

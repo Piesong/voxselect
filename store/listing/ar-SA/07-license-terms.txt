@@ -1,0 +1,1 @@
+ترخيص MIT. النص الكامل للترخيص متاح على https://github.com/Piesong/voxselect/blob/main/LICENSE.

@@ -1,0 +1,9 @@
+VoxSelect 1.1.0
+
+• Huit nouvelles langues d’interface : chinois traditionnel, japonais, allemand, espagnol, français, polonais, tchèque et arabe (RTL).
+• Nouveau raccourci Ctrl+Alt+L pour changer de langue de lecture ; chaque langue mémorise sa voix et son profil.
+• Installez les voix Microsoft manquantes depuis la liste des voix de lecture (le téléchargement est effectué par Windows).
+• Nouvelle page Crédits et action « Lire le presse-papiers maintenant » dans la zone de notification.
+• Manifeste de mise à jour signé facultatif avec les empreintes SHA-256 des fichiers.
+• Typographie chinoise et japonaise améliorée sur les écrans à haute résolution, et menu de la zone de notification entièrement localisé.
+• Meilleure couverture d’UI Automation pour les applications de type document, avec des noms d’accessibilité pour les curseurs et les champs de raccourci.

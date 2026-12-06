@@ -1,0 +1,34 @@
+{
+  "locale": "zh-TW",
+  "languageName": "繁體中文",
+  "productName": "VoxSelect",
+  "shortTitle": "VoxSelect",
+  "voiceTitle": "VoxSelect",
+  "developer": "Piesong",
+  "shortDescription": "VoxSelect 是一款輕量、開源的 Windows 10/11 文字朗讀工具。只要在任何應用程式中選取文字，按下全域快速鍵，就能用 Windows 本機語音朗讀。支援十種介面語言、依語言個別儲存語音設定，沒有遙測，也不需要帳號。",
+  "description": "VoxSelect 讓 Windows 朗讀您選取的文字。\n\n無論是瀏覽器、PDF、Word、聊天視窗，或任何會向協助工具公開選取範圍的應用程式，只要選取文字後按下 Ctrl+Alt+S，VoxSelect 就會用 Windows 本機語音朗讀。按 Ctrl+Alt+X 可停止朗讀，按 Ctrl+Alt+L 可切換到下一種朗讀語言。每種語言都會記住自己的語音、語速、音調與音量。\n\n以隱私權為優先：\n• 使用 Windows 本機 SAPI 語音，不需要雲端語音。\n• 優先採用 UI Automation；必要時可改用剪貼簿備援，並會先備份、最後還原您的剪貼簿。\n• 沒有遙測、沒有帳號、不保留朗讀記錄，也不會記錄選取的文字。\n• 以一般使用者權限執行：不需要系統管理員權限、服務、驅動程式或排程工作。\n• 以 MIT 授權開源。\n\n依您的習慣調整：\n• 可選擇任何已安裝的 Windows 語音，或開啟 Windows 官方語音設定，安裝更多 Microsoft 語音。\n• 可針對每種語言分別調整語速、音調與音量。\n• 介面支援繁體中文、簡體中文、日本語、English、Deutsch、Español、Français、Polski、Čeština 與 العربية（阿拉伯語，RTL）。\n• 可跟隨 Windows 淺色/深色主題，或使用高對比模式。\n• 在「一般」設定頁面中，可選擇隨 Windows 啟動、關閉時縮到通知區域，或使用可攜版 ZIP。\n\n更新完全自由選擇，也兼顧隱私權：VoxSelect 只會檢查 GitHub Releases 並開啟發行頁面，絕不會自動下載或執行安裝程式。",
+  "features": [
+    "使用全域快速鍵 Ctrl+Alt+S（可自訂）朗讀選取的文字。",
+    "以 Ctrl+Alt+L 切換朗讀語言；每種語言各自保留語音、語速、音調與音量。",
+    "可使用任何已安裝的 Windows SAPI 語音，包括離線語音。",
+    "當應用程式不公開選取範圍時，可從通知區域直接朗讀剪貼簿文字。",
+    "十種介面語言，包括採用 RTL 版面配置的阿拉伯語。",
+    "淺色、深色與高對比主題，並支援每部顯示器的 DPI。",
+    "沒有遙測、沒有帳號、不保留朗讀記錄；選取的文字絕不會被記錄或傳送。",
+    "提供可攜版 ZIP 與免 UAC 的個別使用者安裝程式；不需要系統管理員權限。"
+  ],
+  "releaseNotes": "VoxSelect 1.1.0\n\n• 新增八種介面語言：繁體中文、日本語、Deutsch、Español、Français、Polski、Čeština、العربية（RTL）。\n• 新增 Ctrl+Alt+L 快速鍵，可切換朗讀語言；每種語言都會記住語音與朗讀設定。\n• 可在朗讀頁的語音清單中安裝缺少的 Microsoft 語音（由 Windows 執行下載）。\n• 新增致謝頁面，以及通知區域的「立即朗讀剪貼簿」。\n• 提供選用的已簽署更新資訊清單，並以 SHA-256 驗證檔案雜湊值。\n• 改善高 DPI 顯示器上的中文/日文排版，通知區域功能表也完全跟隨介面語言。\n• 擴大文件類應用程式的 UI Automation 涵蓋範圍，並為滑桿與快速鍵欄位補上協助工具名稱。",
+  "keywords": [
+    "文字轉語音",
+    "TTS",
+    "朗讀",
+    "無障礙",
+    "剪貼簿朗讀",
+    "Windows",
+    "生產力"
+  ],
+  "copyright": "© 2026 Piesong。VoxSelect 與 Microsoft 並無隸屬關係。",
+  "licenseTerms": "MIT 授權。完整授權條文請見 https://github.com/Piesong/voxselect/blob/main/LICENSE。",
+  "privacyPolicyUrl": "https://github.com/Piesong/voxselect/blob/main/docs/PRIVACY.md",
+  "supportUrl": "https://github.com/Piesong/voxselect/issues"
+}

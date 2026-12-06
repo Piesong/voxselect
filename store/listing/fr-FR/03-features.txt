@@ -1,0 +1,8 @@
+Lisez à voix haute le texte sélectionné avec le raccourci global Ctrl+Alt+S (personnalisable).
+Changez de langue de lecture avec Ctrl+Alt+L ; chaque langue conserve sa propre voix, sa vitesse, sa tonalité et son volume.
+Utilisez n’importe quelle voix SAPI Windows installée, y compris les voix hors connexion.
+Lisez le texte du presse-papiers depuis la zone de notification lorsqu’une application n’expose pas sa sélection.
+Dix langues d’interface, dont l’arabe avec une mise en page de droite à gauche (RTL).
+Thèmes clair, sombre et contraste élevé, avec prise en charge du DPI par moniteur.
+Aucune télémétrie, aucun compte, aucun historique de lecture ; le texte sélectionné n’est jamais journalisé ni envoyé.
+Archive ZIP portable et programme d’installation par utilisateur sans UAC ; aucun droit administrateur.

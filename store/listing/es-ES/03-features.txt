@@ -1,0 +1,8 @@
+Lee en voz alta el texto seleccionado con el atajo global Ctrl+Alt+S (configurable).
+Cambia el idioma de lectura con Ctrl+Alt+L; cada idioma conserva su propia voz, velocidad, tono y volumen.
+Usa cualquier voz SAPI de Windows instalada, incluidas las voces sin conexión.
+Lee el texto del Portapapeles desde el área de notificación cuando una aplicación no expone una selección.
+Diez idiomas de interfaz, incluido el árabe con diseño de derecha a izquierda.
+Temas claro, oscuro y de alto contraste con compatibilidad de DPI por monitor.
+Sin telemetría, sin cuenta y sin historial de lectura; el texto seleccionado nunca se registra ni se envía.
+ZIP portátil e instalador por usuario sin UAC; sin derechos de administrador.

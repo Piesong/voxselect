@@ -220,6 +220,7 @@ tests\VoxSelect.Tests\bin\Release\net48\VoxSelect.Tests.exe
 - [Contributors](CONTRIBUTORS.md) and [sponsors](SPONSORS.md)
 - [AI agent / token-saving guide](AGENTS.md)
 - [GitHub publishing guide (Chinese)](docs/GITHUB_UPLOAD_GUIDE.md)
+- [Microsoft Store listing kit](store/README.md) (ten languages, screenshots, images)
 - [VoxSelect 1.1 release and improvement guide (Chinese)](docs/V1.1_RELEASE_AND_IMPROVEMENT_GUIDE.md)
 
 ## Design goals

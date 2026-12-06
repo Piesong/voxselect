@@ -1,0 +1,1 @@
+VoxSelect to lekkie narzędzie open source do czytania tekstu na głos w systemie Windows 10 i 11. Zaznacz tekst w dowolnej aplikacji, naciśnij globalny skrót i słuchaj, jak czyta go lokalny głos systemu Windows. Dziesięć języków interfejsu, ustawienia głosu dla każdego języka, bez telemetrii i bez konta.

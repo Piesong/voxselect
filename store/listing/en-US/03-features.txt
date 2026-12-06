@@ -1,0 +1,8 @@
+Read selected text aloud with the global shortcut Ctrl+Alt+S (configurable).
+Switch reading languages with Ctrl+Alt+L; each language keeps its own voice, speed, pitch and volume.
+Use any installed Windows SAPI voice, including offline voices.
+Read clipboard text from the tray when an app does not expose a selection.
+Ten UI languages, including Arabic with right-to-left layout.
+Light, dark and high-contrast themes with per-monitor DPI support.
+No telemetry, no account, no reading history; selected text is never logged or sent.
+Portable ZIP and no-UAC per-user installer; no administrator rights.

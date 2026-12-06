@@ -1,0 +1,19 @@
+VoxSelect lässt Windows den Text vorlesen, den Sie auswählen.
+
+Markieren Sie Text in einem Browser, in einem PDF, in Word, in einem Chat oder in einer beliebigen App, die eine Auswahl bereitstellt, und drücken Sie Ctrl+Alt+S. VoxSelect liest ihn mit einer in Windows installierten Stimme vor. Mit Ctrl+Alt+X halten Sie an, mit Ctrl+Alt+L wechseln Sie zur nächsten Vorlesesprache. Jede Sprache merkt sich ihre eigene Stimme, Geschwindigkeit, Tonhöhe und Lautstärke.
+
+Für Datenschutz entwickelt:
+• Lokale Windows-SAPI-Stimmen; Cloud-Sprachausgabe ist nicht erforderlich.
+• Zuerst UI Automation, optional mit der Zwischenablage als Ausweichlösung, die gesichert und anschließend wiederhergestellt wird.
+• Keine Telemetrie, kein Konto, kein Vorleseverlauf und keine Protokollierung ausgewählter Texte.
+• Läuft als normaler Benutzer: keine Administratorrechte, Dienste, Treiber oder geplanten Aufgaben.
+• Open Source unter der MIT-Lizenz.
+
+Nach Ihren Wünschen anpassbar:
+• Wählen Sie jede installierte Windows-Stimme oder öffnen Sie die offiziellen Windows-Spracheinstellungen, um eine weitere Microsoft-Stimme zu installieren.
+• Passen Sie Geschwindigkeit, Tonhöhe und Lautstärke für jede Sprache separat an.
+• Wechseln Sie die Oberfläche zwischen Englisch, Vereinfachtem Chinesisch, Traditionellem Chinesisch, Japanisch, Deutsch, Spanisch, Französisch, Polnisch, Tschechisch und Arabisch (von rechts nach links).
+• Folgen Sie dem hellen oder dunklen Windows-Design oder verwenden Sie den Modus für hohen Kontrast.
+• Starten Sie mit Windows, schließen Sie in den Infobereich oder verwenden Sie das portable ZIP.
+
+Updates sind optional und datenschutzfreundlich: VoxSelect prüft nur GitHub Releases und öffnet die Release-Seite. Es lädt niemals automatisch einen Installer herunter oder führt ihn aus.

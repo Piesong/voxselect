@@ -1,0 +1,19 @@
+VoxSelect 让 Windows 朗读你选中的文字。
+
+在浏览器、PDF、Word、聊天窗口或任何向辅助功能暴露选区的应用中选中文字，按 Ctrl+Alt+S 即可用 Windows 本地语音朗读。按 Ctrl+Alt+X 停止，按 Ctrl+Alt+L 切换到下一种朗读语言。每种语言会记住自己的语音、语速、音调和音量。
+
+为隐私而设计：
+• 使用 Windows 本地 SAPI 语音，不需要云语音。
+• 优先使用 UI Automation；可选剪贴板回退会先备份并最终恢复剪贴板。
+• 无遥测、无账号、不保存朗读历史，也不记录选中文字。
+• 以普通用户权限运行：不需要管理员权限、服务、驱动或计划任务。
+• 使用 MIT 许可证开源。
+
+按你的习惯定制：
+• 选择任意已安装的 Windows 语音，或打开 Windows 官方语音设置安装更多微软语音。
+• 为每种语言分别调整语速、音调和音量。
+• 界面支持简体中文、繁體中文、日本語、Deutsch、Español、Français、Polski、Čeština、العربية 和 English（阿拉伯语 RTL）。
+• 跟随 Windows 浅色/深色主题，或使用高对比度模式。
+• 可随 Windows 启动、关闭到通知区域，或使用便携 ZIP。
+
+更新完全可选且尊重隐私：VoxSelect 只检查 GitHub Releases 并打开 Release 页面，绝不会自动下载或运行安装程序。

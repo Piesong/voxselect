@@ -1,0 +1,1 @@
+VoxSelect ist ein schlanker Open-Source-Textvorleser für Windows 10 und 11. Markieren Sie Text in einer beliebigen App, drücken Sie eine globale Tastenkombination und hören Sie mit einer lokalen Windows-Stimme zu. Zehn Oberflächensprachen, Stimmeinstellungen pro Sprache – ohne Telemetrie und ohne Konto.

@@ -1,0 +1,34 @@
+{
+  "locale": "en-US",
+  "languageName": "English",
+  "productName": "VoxSelect",
+  "shortTitle": "VoxSelect",
+  "voiceTitle": "VoxSelect",
+  "developer": "Piesong",
+  "shortDescription": "VoxSelect is a lightweight, open-source text-to-speech reader for Windows 10 and 11. Select text in any app, press a global shortcut, and listen with a local Windows voice. Ten UI languages, per-language voice settings, and no telemetry or account.",
+  "description": "VoxSelect makes Windows read the text you select.\n\nSelect text in a browser, PDF, Word, chat, or any app that exposes a selection, then press Ctrl+Alt+S. VoxSelect reads it aloud with a voice installed in Windows. Press Ctrl+Alt+X to stop, or Ctrl+Alt+L to switch to the next reading language. Each language remembers its own voice, speed, pitch and volume.\n\nBuilt for privacy:\n• Local Windows SAPI voices; no cloud speech is required.\n• UI Automation first, with an optional clipboard fallback that backs up and restores your clipboard.\n• No telemetry, account, reading history, or selected-text logging.\n• Runs as a normal user: no administrator rights, services, drivers or scheduled tasks.\n• Open source under the MIT license.\n\nMake it yours:\n• Choose any installed Windows voice, or open the official Windows Speech settings to install another Microsoft voice.\n• Tune speed, pitch and volume separately for each language.\n• Switch the interface between English, Simplified Chinese, Traditional Chinese, Japanese, German, Spanish, French, Polish, Czech and Arabic (right-to-left).\n• Follow the Windows light/dark theme or use high-contrast mode.\n• Start with Windows, close to the notification area, or run the portable ZIP.\n\nUpdates are optional and privacy-preserving: VoxSelect only checks GitHub Releases and opens the release page. It never downloads or runs an installer automatically.",
+  "features": [
+    "Read selected text aloud with the global shortcut Ctrl+Alt+S (configurable).",
+    "Switch reading languages with Ctrl+Alt+L; each language keeps its own voice, speed, pitch and volume.",
+    "Use any installed Windows SAPI voice, including offline voices.",
+    "Read clipboard text from the tray when an app does not expose a selection.",
+    "Ten UI languages, including Arabic with right-to-left layout.",
+    "Light, dark and high-contrast themes with per-monitor DPI support.",
+    "No telemetry, no account, no reading history; selected text is never logged or sent.",
+    "Portable ZIP and no-UAC per-user installer; no administrator rights."
+  ],
+  "releaseNotes": "VoxSelect 1.1.0\n\n• Eight new UI languages: Traditional Chinese, Japanese, German, Spanish, French, Polish, Czech and Arabic (RTL).\n• New Ctrl+Alt+L shortcut switches reading language; each language remembers its voice and profile.\n• Install missing Microsoft voices from the Reading voice list (Windows performs the download).\n• New Credits page and \"Read clipboard now\" tray action.\n• Optional signed update manifest with SHA-256 asset hashes.\n• Improved Chinese/Japanese typography on high-DPI displays and a fully localized tray menu.\n• Better UI Automation coverage for document-style apps, plus accessibility names for sliders and shortcut fields.",
+  "keywords": [
+    "text to speech",
+    "TTS",
+    "read aloud",
+    "accessibility",
+    "clipboard reader",
+    "Windows",
+    "productivity"
+  ],
+  "copyright": "© 2026 Piesong. VoxSelect is not affiliated with Microsoft.",
+  "licenseTerms": "MIT License. The full license text is available at https://github.com/Piesong/voxselect/blob/main/LICENSE.",
+  "privacyPolicyUrl": "https://github.com/Piesong/voxselect/blob/main/docs/PRIVACY.md",
+  "supportUrl": "https://github.com/Piesong/voxselect/issues"
+}

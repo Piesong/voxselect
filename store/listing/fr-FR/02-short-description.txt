@@ -1,0 +1,1 @@
+VoxSelect est un lecteur de synthèse vocale léger et open source pour Windows 10 et 11. Sélectionnez du texte dans n’importe quelle application, appuyez sur un raccourci global et écoutez-le avec une voix Windows locale. Dix langues d’interface, des réglages de voix par langue, sans télémétrie ni compte.

@@ -1,0 +1,19 @@
+VoxSelect přiměje Windows, aby přečetl text, který vyberete.
+
+Vyberte text v prohlížeči, PDF, Wordu, chatu nebo v jakékoli aplikaci, která zpřístupňuje výběr, a stiskněte Ctrl+Alt+S. VoxSelect jej přečte hlasem nainstalovaným ve Windows. Stisknutím Ctrl+Alt+X čtení zastavíte, stisknutím Ctrl+Alt+L přepnete na další jazyk čtení. Každý jazyk si pamatuje vlastní hlas, rychlost, výšku a hlasitost.
+
+Navrženo pro soukromí:
+• Místní hlasy Windows SAPI, žádné cloudové rozpoznávání řeči není potřeba.
+• Přednostně UI Automation, s volitelným záložním řešením přes schránku, které obsah schránky zálohuje a obnoví.
+• Žádná telemetrie, žádný účet, žádná historie čtení a žádné zaznamenávání vybraného textu.
+• Běží jako běžný uživatel: bez oprávnění správce, služeb, ovladačů a naplánovaných úloh.
+• Open source pod licencí MIT.
+
+Přizpůsobte si jej:
+• Vyberte libovolný nainstalovaný hlas Windows nebo otevřete oficiální nastavení Windows pro řeč a nainstalujte další hlas Microsoft.
+• Nastavte rychlost, výšku a hlasitost zvlášť pro každý jazyk.
+• Přepínejte rozhraní mezi angličtinou, zjednodušenou a tradiční čínštinou, japonštinou, němčinou, španělštinou, francouzštinou, polštinou, češtinou a arabštinou (RTL).
+• Respektuje světlý a tmavý režim Windows, nebo použijte režim s vysokým kontrastem.
+• Spouštějte s Windows, zavírejte do oznamovací oblasti nebo použijte přenosný ZIP.
+
+Aktualizace jsou volitelné a ohleduplné k soukromí: VoxSelect pouze kontroluje GitHub Releases a otevře stránku vydání. Instalační program nikdy automaticky nestahuje ani nespouští.

@@ -1,0 +1,19 @@
+VoxSelect makes Windows read the text you select.
+
+Select text in a browser, PDF, Word, chat, or any app that exposes a selection, then press Ctrl+Alt+S. VoxSelect reads it aloud with a voice installed in Windows. Press Ctrl+Alt+X to stop, or Ctrl+Alt+L to switch to the next reading language. Each language remembers its own voice, speed, pitch and volume.
+
+Built for privacy:
+• Local Windows SAPI voices; no cloud speech is required.
+• UI Automation first, with an optional clipboard fallback that backs up and restores your clipboard.
+• No telemetry, account, reading history, or selected-text logging.
+• Runs as a normal user: no administrator rights, services, drivers or scheduled tasks.
+• Open source under the MIT license.
+
+Make it yours:
+• Choose any installed Windows voice, or open the official Windows Speech settings to install another Microsoft voice.
+• Tune speed, pitch and volume separately for each language.
+• Switch the interface between English, Simplified Chinese, Traditional Chinese, Japanese, German, Spanish, French, Polish, Czech and Arabic (right-to-left).
+• Follow the Windows light/dark theme or use high-contrast mode.
+• Start with Windows, close to the notification area, or run the portable ZIP.
+
+Updates are optional and privacy-preserving: VoxSelect only checks GitHub Releases and opens the release page. It never downloads or runs an installer automatically.

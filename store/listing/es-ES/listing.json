@@ -1,0 +1,34 @@
+{
+  "locale": "es-ES",
+  "languageName": "Español",
+  "productName": "VoxSelect",
+  "shortTitle": "VoxSelect",
+  "voiceTitle": "VoxSelect",
+  "developer": "Piesong",
+  "shortDescription": "VoxSelect es un lector de texto a voz ligero y de código abierto para Windows 10 y 11. Seleccione texto en cualquier aplicación, pulse un atajo global y escuche con una voz local de Windows. Diez idiomas de interfaz, ajustes de voz por idioma y sin telemetría ni cuenta.",
+  "description": "VoxSelect hace que Windows lea el texto que selecciona.\n\nSeleccione texto en un navegador, un PDF, Word, un chat o cualquier aplicación que exponga una selección y pulse Ctrl+Alt+S. VoxSelect lo lee en voz alta con una voz instalada en Windows. Pulse Ctrl+Alt+X para detenerse o Ctrl+Alt+L para cambiar al siguiente idioma de lectura. Cada idioma recuerda su propia voz, velocidad, tono y volumen.\n\nDiseñado para la privacidad:\n• Voces SAPI locales de Windows; no se necesita voz en la nube.\n• Primero UI Automation; de forma opcional, una alternativa mediante el Portapapeles que guarda y restaura su contenido.\n• Sin telemetría, sin cuenta, sin historial de lectura y sin registro del texto seleccionado.\n• Se ejecuta como un usuario normal: sin derechos de administrador, servicios, controladores ni tareas programadas.\n• Código abierto bajo la licencia MIT.\n\nAdáptelo a su gusto:\n• Elija cualquier voz de Windows instalada o abra la configuración oficial de Voz de Windows para instalar otra voz de Microsoft.\n• Ajuste la velocidad, el tono y el volumen por separado para cada idioma.\n• Cambie la interfaz entre inglés, chino simplificado, chino tradicional, japonés, alemán, español, francés, polaco, checo y árabe (de derecha a izquierda).\n• Siga el tema claro u oscuro de Windows o use el modo de alto contraste.\n• Inicie con Windows, cierre en el área de notificación o use el ZIP portátil.\n\nLas actualizaciones son opcionales y respetan la privacidad: VoxSelect solo consulta GitHub Releases y abre la página de la versión. Nunca descarga ni ejecuta un instalador automáticamente.",
+  "features": [
+    "Lee en voz alta el texto seleccionado con el atajo global Ctrl+Alt+S (configurable).",
+    "Cambia el idioma de lectura con Ctrl+Alt+L; cada idioma conserva su propia voz, velocidad, tono y volumen.",
+    "Usa cualquier voz SAPI de Windows instalada, incluidas las voces sin conexión.",
+    "Lee el texto del Portapapeles desde el área de notificación cuando una aplicación no expone una selección.",
+    "Diez idiomas de interfaz, incluido el árabe con diseño de derecha a izquierda.",
+    "Temas claro, oscuro y de alto contraste con compatibilidad de DPI por monitor.",
+    "Sin telemetría, sin cuenta y sin historial de lectura; el texto seleccionado nunca se registra ni se envía.",
+    "ZIP portátil e instalador por usuario sin UAC; sin derechos de administrador."
+  ],
+  "releaseNotes": "VoxSelect 1.1.0\n\n• Ocho nuevos idiomas de interfaz: chino tradicional, japonés, alemán, español, francés, polaco, checo y árabe (RTL).\n• El nuevo atajo Ctrl+Alt+L cambia el idioma de lectura; cada idioma recuerda su voz y su perfil.\n• Instale las voces de Microsoft que falten desde la lista de voces de lectura (la descarga la realiza Windows).\n• Nueva página de Créditos y acción «Leer el Portapapeles ahora» en el área de notificación.\n• Manifiesto de actualización firmado opcional con hashes SHA-256 de los archivos.\n• Mejor tipografía china y japonesa en pantallas de alto DPI y un menú del área de notificación totalmente localizado.\n• Mejor cobertura de UI Automation en aplicaciones basadas en documentos, además de nombres de accesibilidad para los controles deslizantes y los campos de atajo.",
+  "keywords": [
+    "texto a voz",
+    "TTS",
+    "lectura en voz alta",
+    "accesibilidad",
+    "lector de Portapapeles",
+    "Windows",
+    "productividad"
+  ],
+  "copyright": "© 2026 Piesong. VoxSelect no está afiliado a Microsoft.",
+  "licenseTerms": "Licencia MIT. El texto completo de la licencia está disponible en https://github.com/Piesong/voxselect/blob/main/LICENSE.",
+  "privacyPolicyUrl": "https://github.com/Piesong/voxselect/blob/main/docs/PRIVACY.md",
+  "supportUrl": "https://github.com/Piesong/voxselect/issues"
+}

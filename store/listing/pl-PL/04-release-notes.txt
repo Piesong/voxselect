@@ -1,0 +1,9 @@
+VoxSelect 1.1.0
+
+• Osiem nowych języków interfejsu: chiński tradycyjny, japoński, niemiecki, hiszpański, francuski, polski, czeski i arabski (RTL).
+• Nowy skrót Ctrl+Alt+L zmienia język czytania; każdy język pamięta swój głos i profil.
+• Brakujące głosy firmy Microsoft można zainstalować z listy głosów do czytania (pobieranie wykonuje system Windows).
+• Nowa strona Podziękowania i działanie „Czytaj schowek teraz” w obszarze powiadomień.
+• Opcjonalny podpisany manifest aktualizacji z sumami kontrolnymi SHA-256 plików.
+• Ulepszona typografia chińska i japońska na ekranach o wysokiej rozdzielczości oraz w pełni przetłumaczone menu obszaru powiadomień.
+• Lepsze pokrycie UI Automation w aplikacjach dokumentowych oraz nazwy ułatwień dostępu dla suwaków i pól skrótów.

@@ -1,0 +1,34 @@
+{
+  "locale": "fr-FR",
+  "languageName": "Français",
+  "productName": "VoxSelect",
+  "shortTitle": "VoxSelect",
+  "voiceTitle": "VoxSelect",
+  "developer": "Piesong",
+  "shortDescription": "VoxSelect est un lecteur de synthèse vocale léger et open source pour Windows 10 et 11. Sélectionnez du texte dans n’importe quelle application, appuyez sur un raccourci global et écoutez-le avec une voix Windows locale. Dix langues d’interface, des réglages de voix par langue, sans télémétrie ni compte.",
+  "description": "VoxSelect fait lire à Windows le texte que vous sélectionnez.\n\nSélectionnez du texte dans un navigateur, un PDF, Word, une conversation ou toute application qui expose sa sélection, puis appuyez sur Ctrl+Alt+S. VoxSelect le lit à voix haute avec une voix installée dans Windows. Appuyez sur Ctrl+Alt+X pour arrêter, ou sur Ctrl+Alt+L pour passer à la langue de lecture suivante. Chaque langue mémorise sa propre voix, sa vitesse, sa tonalité et son volume.\n\nConçu pour la confidentialité :\n• Voix SAPI locales de Windows ; aucune voix cloud n’est nécessaire.\n• UI Automation en priorité, avec un recours facultatif au presse-papiers qui sauvegarde puis restaure votre presse-papiers.\n• Aucune télémétrie, aucun compte, aucun historique de lecture et aucune journalisation du texte sélectionné.\n• S’exécute comme un utilisateur normal : aucun droit administrateur, service, pilote ni tâche planifiée.\n• Open source sous licence MIT.\n\nÀ votre façon :\n• Choisissez n’importe quelle voix Windows installée, ou ouvrez les paramètres de parole officiels de Windows pour installer une autre voix Microsoft.\n• Réglez la vitesse, la tonalité et le volume séparément pour chaque langue.\n• Changez la langue de l’interface : anglais, chinois simplifié, chinois traditionnel, japonais, allemand, espagnol, français, polonais, tchèque et arabe (de droite à gauche, RTL).\n• Suivez le thème clair/sombre de Windows ou utilisez le mode contraste élevé.\n• Démarrez avec Windows, fermez vers la zone de notification ou utilisez l’archive ZIP portable.\n\nLes mises à jour sont facultatives et respectueuses de votre vie privée : VoxSelect se contente de consulter GitHub Releases et d’ouvrir la page de la version. Il ne télécharge et n’exécute jamais un programme d’installation automatiquement.",
+  "features": [
+    "Lisez à voix haute le texte sélectionné avec le raccourci global Ctrl+Alt+S (personnalisable).",
+    "Changez de langue de lecture avec Ctrl+Alt+L ; chaque langue conserve sa propre voix, sa vitesse, sa tonalité et son volume.",
+    "Utilisez n’importe quelle voix SAPI Windows installée, y compris les voix hors connexion.",
+    "Lisez le texte du presse-papiers depuis la zone de notification lorsqu’une application n’expose pas sa sélection.",
+    "Dix langues d’interface, dont l’arabe avec une mise en page de droite à gauche (RTL).",
+    "Thèmes clair, sombre et contraste élevé, avec prise en charge du DPI par moniteur.",
+    "Aucune télémétrie, aucun compte, aucun historique de lecture ; le texte sélectionné n’est jamais journalisé ni envoyé.",
+    "Archive ZIP portable et programme d’installation par utilisateur sans UAC ; aucun droit administrateur."
+  ],
+  "releaseNotes": "VoxSelect 1.1.0\n\n• Huit nouvelles langues d’interface : chinois traditionnel, japonais, allemand, espagnol, français, polonais, tchèque et arabe (RTL).\n• Nouveau raccourci Ctrl+Alt+L pour changer de langue de lecture ; chaque langue mémorise sa voix et son profil.\n• Installez les voix Microsoft manquantes depuis la liste des voix de lecture (le téléchargement est effectué par Windows).\n• Nouvelle page Crédits et action « Lire le presse-papiers maintenant » dans la zone de notification.\n• Manifeste de mise à jour signé facultatif avec les empreintes SHA-256 des fichiers.\n• Typographie chinoise et japonaise améliorée sur les écrans à haute résolution, et menu de la zone de notification entièrement localisé.\n• Meilleure couverture d’UI Automation pour les applications de type document, avec des noms d’accessibilité pour les curseurs et les champs de raccourci.",
+  "keywords": [
+    "synthèse vocale",
+    "TTS",
+    "lecture à voix haute",
+    "accessibilité",
+    "lecteur de presse-papiers",
+    "Windows",
+    "productivité"
+  ],
+  "copyright": "© 2026 Piesong. VoxSelect n’est pas affilié à Microsoft.",
+  "licenseTerms": "Licence MIT. Le texte intégral de la licence est disponible à l’adresse https://github.com/Piesong/voxselect/blob/main/LICENSE.",
+  "privacyPolicyUrl": "https://github.com/Piesong/voxselect/blob/main/docs/PRIVACY.md",
+  "supportUrl": "https://github.com/Piesong/voxselect/issues"
+}

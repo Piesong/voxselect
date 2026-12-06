@@ -1,0 +1,1 @@
+MIT 许可证。完整许可证文本见 https://github.com/Piesong/voxselect/blob/main/LICENSE。

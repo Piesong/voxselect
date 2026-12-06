@@ -1,0 +1,8 @@
+Přečte vybraný text nahlas pomocí globální zkratky Ctrl+Alt+S (lze změnit).
+Přepínejte jazyky čtení zkratkou Ctrl+Alt+L; každý jazyk si zachovává vlastní hlas, rychlost, výšku a hlasitost.
+Používá libovolný nainstalovaný hlas Windows SAPI, včetně offline hlasů.
+Přečte text ze schránky z oznamovací oblasti, když aplikace nezpřístupňuje výběr.
+Deset jazyků rozhraní, včetně arabštiny s rozložením RTL.
+Světlé, tmavé a vysoce kontrastní motivy s podporou DPI pro každý monitor.
+Žádná telemetrie, žádný účet, žádná historie čtení; vybraný text se nikdy nezapisuje ani neodesílá.
+Přenosný ZIP a instalace pro aktuálního uživatele bez UAC; bez oprávnění správce.
