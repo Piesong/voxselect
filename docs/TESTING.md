@@ -39,7 +39,12 @@ powershell -ExecutionPolicy Bypass -File .\scripts\ui-smoke.ps1
 ```
 
 It is a desktop test, not a headless CI test. Run it on a Windows 11 VM with a
-normal interactive session.
+normal interactive session. If VoxSelect is already running, attach to it instead
+of launching a second instance:
+
+```powershell
+.\scripts\ui-smoke.ps1 -ProcessId (Get-Process VoxSelect).Id
+```
 
 ## Manual acceptance matrix
 

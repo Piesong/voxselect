@@ -12,7 +12,8 @@
 [CmdletBinding()]
 param(
     [string]$Executable = "src\VoxSelect\bin\Release\net48\VoxSelect.exe",
-    [int]$TimeoutSeconds = 15
+    [int]$TimeoutSeconds = 15,
+    [int]$ProcessId = 0
 )
 
 $ErrorActionPreference = "Stop"
@@ -23,7 +24,13 @@ $exe = (Resolve-Path $Executable).Path
 Add-Type -AssemblyName UIAutomationClient
 Add-Type -AssemblyName UIAutomationTypes
 
-$process = Start-Process -FilePath $exe -PassThru
+$launchedHere = $ProcessId -le 0
+if ($launchedHere) {
+    $process = Start-Process -FilePath $exe -PassThru
+}
+else {
+    $process = Get-Process -Id $ProcessId -ErrorAction Stop
+}
 $result = 0
 try {
     $deadline = (Get-Date).AddSeconds($TimeoutSeconds)
@@ -64,8 +71,10 @@ catch {
 }
 finally {
     try {
-        $process.Refresh()
-        if (-not $process.HasExited) { Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue }
+        if ($launchedHere) {
+            $process.Refresh()
+            if (-not $process.HasExited) { Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue }
+        }
     }
     catch {
         # Cleanup must not hide the result.
