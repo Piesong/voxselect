@@ -13,16 +13,37 @@ dependency.
 The harness covers:
 
 - shortcut parsing, formatting, modifier validation, and aliases;
-- settings normalization/clamping and per-language profile persistence;
+- the language catalog and explicit code resolution;
+- settings normalization/clamping, per-language profiles, voice-by-culture
+  memory, and the third shortcut;
 - corrupt settings quarantine and recovery;
 - SSML escaping (injection), pitch formatting, and chunking;
 - version comparison for the updater;
-- localization JSON parsing and English/Chinese key parity.
+- detached RSA-SHA256 update-manifest verification;
+- localization JSON parsing and key parity across all ten locale files.
 
 Expected output ends with:
 
 ```text
-Passed: 10; Failed: 0
+Passed: 12; Failed: 0
+```
+
+## UI smoke test
+
+`scripts\ui-smoke.ps1` launches the app and checks the main window, at least six
+navigation items, buttons, a combo box, and the absence of raw `L.*` keys in the
+accessibility tree:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\ui-smoke.ps1
+```
+
+It is a desktop test, not a headless CI test. Run it on a Windows 11 VM with a
+normal interactive session. If VoxSelect is already running, attach to it instead
+of launching a second instance:
+
+```powershell
+.\scripts\ui-smoke.ps1 -ProcessId (Get-Process VoxSelect).Id
 ```
 
 ## Manual acceptance matrix
@@ -36,21 +57,27 @@ restricted CI process.
 | First launch | Delete settings, run app | Window opens, voice selected, tray icon exists |
 | Read shortcut | Select text in Notepad, press shortcut | Speech starts; status shows Reading |
 | Stop shortcut | Start a long selection, press stop | Speech stops; status returns to Ready |
+| Next voice | Press Ctrl+Alt+L twice | Cycles installed languages; returns to the remembered voice |
 | Shortcut capture | Click a shortcut field, press `Ctrl+Shift+R` | Field updates; no read occurs while capturing |
 | Conflict | Assign an already-used system shortcut | Friendly error; previous shortcut remains active |
 | Voice test | Click Test voice | Speech plays; no SAPI error in log |
 | Pitch | Set pitch +6, test | Speech has higher pitch; no SSML error |
 | Per-language | Select an English and a Chinese voice, set different rates | Values reload per voice language |
-| UI language | Switch English/简体中文 | All pages update immediately |
+| Voice install | Open the voice list, choose an "Install…" entry | Official Windows Speech settings opens; no silent install |
+| UI language | Switch all ten languages | All pages, tray, and status update immediately; no raw keys |
+| English leak check | Switch to English, inspect every page | No Chinese text in labels, dates, or culture names |
+| RTL | Switch to العربية | Layout mirrors; text remains readable; controls usable |
 | Theme | Switch Windows app theme light/dark | UI updates; text remains readable |
 | Close to tray | Enable, click close | Window hides; process remains; tray balloon |
 | Exit on close | Disable, click close | Process exits |
 | Startup | Enable Start with Windows | `HKCU\...\Run\VoxSelect` points to the exe with `--autostart` |
 | Single instance | Launch a second copy while hidden | Second exits; first window appears |
-| Updates | Click Check now with placeholder repo | "Not configured" message, no crash |
+| Updates | Click Check now with the real repo | Either up-to-date/available or a friendly rate-limit error; no crash |
 | Privacy | Read a selection; inspect log/settings | No selected text present |
 | Portable | Run from a folder with `portable.marker` | `data\settings.json` and `data\logs` created |
-| Installer | Run setup, verify app list | No UAC prompt; per-user path; uninstall works |
+| Installer | Run setup in each language | No UAC prompt; per-user path; uninstall works |
+| MSIX Store build | Pack with Partner Center identity | Unsigned package uploads to Partner Center; Microsoft signs |
+| MSIX sideload | Pack and sign with a public cert | `Add-AppxPackage` succeeds; app launches |
 | Crash log | Simulate an unhandled exception in a debug build | Crash report in log folder; dialog points to logs |
 
 ## TTS smoke test without speakers
@@ -61,7 +88,7 @@ A WAV probe was used during development to confirm that SAPI applies
 frequency of the generated audio. This is a development check, not part of the
 shipped test harness (audio output is machine-dependent).
 
-## UI smoke testing
+## UI inspection
 
 Use Windows UI Automation to inspect names and invoke controls:
 
@@ -87,7 +114,10 @@ Do not tag a release until:
 
 - `scripts\build.ps1` completes with tests passing;
 - portable mode is tested from a clean folder;
-- the installer is tested without UAC;
-- the read and stop shortcuts work in Notepad and a browser;
-- no placeholder strings remain except the intentional personalization values;
-- `SHA256SUMS.txt` matches the uploaded files.
+- the installer is tested without UAC in at least English and Chinese;
+- the read, stop, and next-voice shortcuts work in Notepad and a browser;
+- all ten UI languages have been opened once;
+- no placeholder strings remain except intentional store/certificate values;
+- `SHA256SUMS.txt` matches the uploaded files;
+- the Store MSIX is unsigned, and the sideload MSIX (if published) is signed
+  with a public certificate.

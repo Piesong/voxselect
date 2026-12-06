@@ -35,6 +35,28 @@ public sealed class ShellService
         }
     }
 
+    public bool OpenWindowsSettings(string page, out string error)
+    {
+        error = string.Empty;
+        if (!string.Equals(page, "speech", StringComparison.OrdinalIgnoreCase))
+        {
+            error = "Unsupported Windows Settings page.";
+            return false;
+        }
+
+        try
+        {
+            Process.Start(new ProcessStartInfo("ms-settings:speech") { UseShellExecute = true });
+            return true;
+        }
+        catch (Exception ex)
+        {
+            _log.Warn("Could not open Windows Speech settings.", ex);
+            error = ex.Message;
+            return false;
+        }
+    }
+
     public bool OpenFolder(string path, out string error)
     {
         error = string.Empty;

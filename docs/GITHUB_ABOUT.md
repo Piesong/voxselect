@@ -5,13 +5,14 @@ text ends with the donation link, as requested.
 
 ## Short description (About field)
 
-> Lightweight open-source Windows 11 text-to-speech reader: select text anywhere, press a global shortcut, and hear it read with local voices. Portable and no-UAC installer. No telemetry.
+> Lightweight open-source Windows 10/11 text-to-speech reader: select text anywhere, press a global shortcut, and hear it read with local voices. Ten UI languages, portable/no-UAC installer, and MSIX. No telemetry.
 
 ## Topics
 
 ```
 text-to-speech tts windows windows-11 wpf accessibility clipboard speech
 sapi open-source portable fluent-design screen-reader productivity
+localization multilingual msix microsoft-store accessibility
 ```
 
 Avoid using GitHub topics for unrelated trends. The first five to eight are the
@@ -37,6 +38,5 @@ development:
 - Repository: https://github.com/Piesong/voxselect
 ```
 
-Replace the placeholder before publishing. GitHub's About field is plain text;
-put the full donation block at the end of `README.md` and use a short line in the
-About field if desired.
+GitHub's About field is plain text; put the full donation block at the end of
+`README.md` and use a short line in the About field if desired.

@@ -1,36 +1,63 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Globalization;
 using System.IO;
 using System.Web.Script.Serialization;
 using System.Windows;
+using System.Windows.Media;
 using VoxSelect.Core;
 
 namespace VoxSelect.Services;
 
-public sealed class LanguageOption
+public sealed class LanguageOption : INotifyPropertyChanged
 {
-    public LanguageOption(string code, string displayName)
+    private string _displayName;
+
+    public LanguageOption(string code, string displayName, string nativeName, string englishName)
     {
         Code = code;
-        DisplayName = displayName;
+        _displayName = displayName;
+        NativeName = nativeName;
+        EnglishName = englishName;
     }
 
+    public event PropertyChangedEventHandler? PropertyChanged;
+
     public string Code { get; }
-    public string DisplayName { get; }
+    public string DisplayName
+    {
+        get => _displayName;
+        internal set
+        {
+            if (string.Equals(_displayName, value, StringComparison.Ordinal))
+            {
+                return;
+            }
+            _displayName = value;
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(DisplayName)));
+        }
+    }
+
+    public string NativeName { get; }
+    public string EnglishName { get; }
 
     public override string ToString() => DisplayName;
 }
 
 /// <summary>
 /// Loads embedded JSON string tables into WPF resource dictionaries so XAML can use DynamicResource.
+/// Also owns the UI font stack and culture used for dates/culture names, so an English UI on a
+/// Chinese Windows installation does not leak Chinese date or culture strings.
 /// </summary>
 public sealed class LocalizationService
 {
-    public const string SystemLanguage = "system";
+    public const string SystemLanguage = LanguageCatalog.SystemLanguage;
+
     private readonly Dictionary<string, Dictionary<string, string>> _tables = new(StringComparer.OrdinalIgnoreCase);
     private readonly JavaScriptSerializer _serializer = new() { MaxJsonLength = 1024 * 1024 };
     private readonly ILogService? _log;
+    private readonly List<LanguageOption> _languages = new();
     private ResourceDictionary? _activeDictionary;
     private Dictionary<string, string> _active = new(StringComparer.OrdinalIgnoreCase);
     private Dictionary<string, string> _fallback = new(StringComparer.OrdinalIgnoreCase);
@@ -38,23 +65,28 @@ public sealed class LocalizationService
     public LocalizationService(ILogService? log = null)
     {
         _log = log;
+        _languages.Add(new LanguageOption(SystemLanguage, "System", "System", "System"));
+        foreach (var item in LanguageCatalog.All)
+        {
+            _languages.Add(new LanguageOption(item.Code, item.NativeName, item.NativeName, item.EnglishName));
+        }
     }
 
     public event EventHandler? LanguageChanged;
 
     public string CurrentLanguage { get; private set; } = "en-US";
+    public CultureInfo CurrentCulture => CultureInfo.GetCultureInfo(CurrentLanguage);
+    public bool IsRightToLeft => CurrentCulture.TextInfo.IsRightToLeft;
 
-    public IReadOnlyList<LanguageOption> Languages { get; } = new[]
-    {
-        new LanguageOption(SystemLanguage, "System / 跟随系统"),
-        new LanguageOption("en-US", "English"),
-        new LanguageOption("zh-CN", "简体中文")
-    };
+    public IReadOnlyList<LanguageOption> Languages => _languages;
 
     public void Initialize(string? languageSetting)
     {
-        LoadTable("en-US");
-        LoadTable("zh-CN");
+        foreach (var item in LanguageCatalog.All)
+        {
+            LoadTable(item.Code);
+        }
+
         if (!_tables.TryGetValue("en-US", out var fallback) || fallback.Count == 0)
         {
             _fallback = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
@@ -79,6 +111,7 @@ public sealed class LocalizationService
 
         CurrentLanguage = resolved;
         _active = table;
+        _languages[0].DisplayName = Get("L.Language.System");
         var dictionary = new ResourceDictionary();
         foreach (var pair in table)
         {
@@ -95,6 +128,7 @@ public sealed class LocalizationService
 
             resources.MergedDictionaries.Add(dictionary);
             _activeDictionary = dictionary;
+            ApplyFontStack(resources);
         }
 
         if (raiseEvent)
@@ -120,7 +154,7 @@ public sealed class LocalizationService
     {
         try
         {
-            return string.Format(CultureInfo.CurrentCulture, Get(key), args);
+            return string.Format(CurrentCulture, Get(key), args);
         }
         catch (FormatException)
         {
@@ -128,23 +162,96 @@ public sealed class LocalizationService
         }
     }
 
-    public static string Resolve(string? languageSetting)
+    public string FormatDate(DateTimeOffset value, string format = "g") =>
+        value.ToLocalTime().ToString(format, CurrentCulture);
+
+    public string GetCultureDisplayName(string? cultureName)
     {
-        if (string.Equals(languageSetting, "en-US", StringComparison.OrdinalIgnoreCase) ||
-            string.Equals(languageSetting, "zh-CN", StringComparison.OrdinalIgnoreCase))
+        if (string.IsNullOrWhiteSpace(cultureName))
         {
-            return languageSetting!;
+            return cultureName ?? string.Empty;
         }
 
-        return CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("zh", StringComparison.OrdinalIgnoreCase)
-            ? "zh-CN"
-            : "en-US";
+        try
+        {
+            var culture = CultureInfo.GetCultureInfo(cultureName);
+            return CurrentLanguage.StartsWith("zh-", StringComparison.OrdinalIgnoreCase)
+                ? culture.NativeName
+                : culture.EnglishName;
+        }
+        catch (CultureNotFoundException)
+        {
+            return cultureName ?? string.Empty;
+        }
     }
 
-    public static string SystemDisplayName =>
-        CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("zh", StringComparison.OrdinalIgnoreCase)
-            ? "简体中文（系统）"
-            : "English (system)";
+    public static bool IsSupported(string? code) => LanguageCatalog.IsSupported(code);
+
+    public static string Resolve(string? languageSetting)
+    {
+        if (!string.IsNullOrWhiteSpace(languageSetting) &&
+            !string.Equals(languageSetting, SystemLanguage, StringComparison.OrdinalIgnoreCase))
+        {
+            var exact = LanguageCatalog.Find(languageSetting);
+            if (exact != null)
+            {
+                return exact.Code;
+            }
+        }
+
+        var ui = CultureInfo.CurrentUICulture;
+        if (ui.Name.StartsWith("zh", StringComparison.OrdinalIgnoreCase))
+        {
+            return ui.Name.IndexOf("TW", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                   ui.Name.IndexOf("HK", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                   ui.Name.IndexOf("MO", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                   ui.Name.IndexOf("Hant", StringComparison.OrdinalIgnoreCase) >= 0
+                ? "zh-TW"
+                : "zh-CN";
+        }
+
+        return ui.TwoLetterISOLanguageName.ToLowerInvariant() switch
+        {
+            "ja" => "ja-JP",
+            "de" => "de-DE",
+            "es" => "es-ES",
+            "fr" => "fr-FR",
+            "pl" => "pl-PL",
+            "cs" => "cs-CZ",
+            "ar" => "ar-SA",
+            _ => "en-US"
+        };
+    }
+
+    private void ApplyFontStack(ResourceDictionary resources)
+    {
+        var language = CurrentLanguage;
+        string textFont;
+        string displayFont;
+        if (language.StartsWith("zh-", StringComparison.OrdinalIgnoreCase))
+        {
+            textFont = "Microsoft YaHei UI, Microsoft YaHei, Segoe UI, Arial";
+            displayFont = "Microsoft YaHei UI, Microsoft YaHei, Segoe UI, Arial";
+        }
+        else if (language.StartsWith("ja-", StringComparison.OrdinalIgnoreCase))
+        {
+            textFont = "Yu Gothic UI, Meiryo UI, Segoe UI, Arial";
+            displayFont = "Yu Gothic UI, Meiryo UI, Segoe UI, Arial";
+        }
+        else if (language.StartsWith("ar-", StringComparison.OrdinalIgnoreCase))
+        {
+            textFont = "Segoe UI, Tahoma, Arial";
+            displayFont = "Segoe UI, Tahoma, Arial";
+        }
+        else
+        {
+            textFont = "Segoe UI Variable Text, Segoe UI, Microsoft YaHei UI, Yu Gothic UI, Arial";
+            displayFont = "Segoe UI Variable Display, Segoe UI, Microsoft YaHei UI, Yu Gothic UI, Arial";
+        }
+
+        resources["AppFont"] = new FontFamily(textFont);
+        resources["DisplayFont"] = new FontFamily(displayFont);
+    }
 
     private void LoadTable(string code)
     {

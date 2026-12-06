@@ -9,7 +9,8 @@ a dependency being abandoned.
    SAPI, UI Automation, WPF, and WinForms — all Windows components.
 2. **Build-time tools are pinned and documented** (see
    `THIRD-PARTY-NOTICES.md`): .NET 8 SDK, Microsoft.NETFramework reference
-   assemblies, and optional Inno Setup.
+   assemblies, optional Inno Setup, and optional Windows SDK BuildTools for
+   MSIX.
 3. A new dependency must be justified in a PR, be permissively licensed, and
    have an exit plan (what we do if it disappears).
 4. Do not add a UI component suite, WebView2, Electron, Python runtime, or a
@@ -34,6 +35,8 @@ a dependency being abandoned.
 | Microsoft reference assemblies package | Install the .NET Framework 4.8 Developer Pack and set `TargetFrameworkRootPath`; or vendor the reference assemblies with license review. |
 | Inno Setup | Generate the portable ZIP (still fully functional) and document a manual extraction/uninstall flow; or switch to WiX/MSIX after review. |
 | GitHub Actions | The scripts work locally; use any Windows runner with .NET 8 + Inno Setup. |
+| Windows SDK BuildTools | Install the full Windows SDK; MakeAppx/SignTool are only build-time tools. |
+| A translation contributor disappears | The JSON tables are plain text; any maintainer or community member can update a locale. Keep English as the fallback and never block a release on a missing translation. |
 
 ## Security maintenance
 
@@ -41,8 +44,10 @@ a dependency being abandoned.
   dependency.
 - Re-run `scripts/test.ps1` and the manual matrix after a Windows cumulative
   update that changes SAPI or UIA.
-- Keep the update check free of auto-execution. If signed auto-update is added,
-  verify the signature and checksum before execution.
+- Keep the update check free of auto-execution. The signed manifest only verifies
+  advertised asset hashes; it does not install or run anything.
+- For Store releases, keep the uploaded MSIX unsigned (Microsoft signs on
+  ingestion); for sideload releases, require a public certificate.
 - Review the P/Invoke surface (`Core/NativeMethods.cs`) before each release.
 - Refresh the “last reviewed” date in this file and `THIRD-PARTY-NOTICES.md`.
 
@@ -74,3 +79,5 @@ version in sync.
 - Review GitHub Actions versions and pin updates.
 - Re-read the privacy and security docs against the actual code.
 - Refresh donation and repository links.
+- Re-check the ten locale files and the installer language list.
+- Verify the Store identity and the update-manifest public key are still current.

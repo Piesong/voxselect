@@ -54,41 +54,44 @@ public sealed class SelectionService
         {
             var element = AutomationElement.FromHandle(foreground);
             var focused = AutomationElement.FocusedElement;
-            var target = focused ?? element;
-            if (target == null)
+            if (element == null && focused == null)
             {
                 return null;
             }
 
-            if (!target.TryGetCurrentPattern(TextPattern.Pattern, out var patternObject) ||
-                patternObject is not TextPattern pattern)
+            var candidates = new List<AutomationElement>();
+            if (focused != null)
             {
-                return null;
+                candidates.Add(focused);
+            }
+            if (element != null && (focused == null || !ReferenceEquals(element, focused)))
+            {
+                candidates.Add(element);
             }
 
-            var ranges = pattern.GetSelection();
-            if (ranges == null || ranges.Length == 0)
+            // Chromium/Electron and some PDF viewers expose TextPattern on the
+            // document element rather than on the focused child. Try both.
+            if (element != null)
             {
-                return null;
-            }
-
-            var builder = new StringBuilder();
-            foreach (var range in ranges)
-            {
-                var part = range.GetText(-1);
-                if (string.IsNullOrEmpty(part))
+                var document = element.FindFirst(
+                    TreeScope.Descendants,
+                    new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Document));
+                if (document != null && !candidates.Contains(document))
                 {
-                    continue;
+                    candidates.Add(document);
                 }
-
-                if (builder.Length > 0)
-                {
-                    builder.AppendLine();
-                }
-                builder.Append(part);
             }
 
-            return builder.Length == 0 ? null : builder.ToString();
+            foreach (var target in candidates)
+            {
+                var text = TryReadTextPattern(target);
+                if (!string.IsNullOrWhiteSpace(text))
+                {
+                    return text;
+                }
+            }
+
+            return null;
         }
         catch (Exception ex) when (ex is ElementNotAvailableException or InvalidOperationException or
                                        COMException or UnauthorizedAccessException)
@@ -101,6 +104,39 @@ public sealed class SelectionService
             _log.Warn("Unexpected UI Automation selection error.", ex);
             return null;
         }
+    }
+
+    private static string? TryReadTextPattern(AutomationElement target)
+    {
+        if (!target.TryGetCurrentPattern(TextPattern.Pattern, out var patternObject) ||
+            patternObject is not TextPattern pattern)
+        {
+            return null;
+        }
+
+        var ranges = pattern.GetSelection();
+        if (ranges == null || ranges.Length == 0)
+        {
+            return null;
+        }
+
+        var builder = new StringBuilder();
+        foreach (var range in ranges)
+        {
+            var part = range.GetText(-1);
+            if (string.IsNullOrEmpty(part))
+            {
+                continue;
+            }
+
+            if (builder.Length > 0)
+            {
+                builder.AppendLine();
+            }
+            builder.Append(part);
+        }
+
+        return builder.Length == 0 ? null : builder.ToString();
     }
 
     private async Task<SelectionResult> ReadWithClipboardAsync(IntPtr foreground)

@@ -8,21 +8,24 @@ using VoxSelect.Core;
 namespace VoxSelect.Services;
 
 /// <summary>
-/// Registers exactly two global shortcuts with RegisterHotKey. No low-level keyboard hook is used.
+/// Registers exactly three global shortcuts with RegisterHotKey. No low-level keyboard hook is used.
 /// </summary>
 public sealed class HotkeyService : IDisposable
 {
     private const int ReadId = 0x4A01;
     private const int StopId = 0x4A02;
+    private const int NextVoiceId = 0x4A03;
     private static readonly IntPtr HwndMessage = new(-3);
 
     private readonly ILogService _log;
     private readonly HwndSource _sink;
     private HotkeyGesture? _read;
     private HotkeyGesture? _stop;
+    private HotkeyGesture? _nextVoice;
 
     public event EventHandler? ReadPressed;
     public event EventHandler? StopPressed;
+    public event EventHandler? NextVoicePressed;
 
     public HotkeyService(ILogService log)
     {
@@ -41,37 +44,51 @@ public sealed class HotkeyService : IDisposable
 
     public HotkeyGesture? RegisteredRead => _read;
     public HotkeyGesture? RegisteredStop => _stop;
-    public bool HasRegistrations => _read != null && _stop != null;
+    public HotkeyGesture? RegisteredNextVoice => _nextVoice;
+    public bool HasRegistrations => _read != null && _stop != null && _nextVoice != null;
 
-    public bool TryRegister(HotkeyGesture read, HotkeyGesture stop, out string error)
+    public bool TryRegister(
+        HotkeyGesture read,
+        HotkeyGesture stop,
+        HotkeyGesture nextVoice,
+        out string error)
     {
         error = string.Empty;
-        if (read.Equals(stop))
+        if (read.Equals(stop) || read.Equals(nextVoice) || stop.Equals(nextVoice))
         {
-            error = "The read and stop shortcuts must be different.";
+            error = "The shortcuts must be different.";
             return false;
         }
 
         var previousRead = _read;
         var previousStop = _stop;
+        var previousNext = _nextVoice;
         UnregisterAll();
 
         if (!RegisterOne(read, ReadId, out error))
         {
-            RestorePrevious(previousRead, previousStop);
+            RestorePrevious(previousRead, previousStop, previousNext);
             return false;
         }
 
         if (!RegisterOne(stop, StopId, out error))
         {
             UnregisterAll();
-            RestorePrevious(previousRead, previousStop);
+            RestorePrevious(previousRead, previousStop, previousNext);
+            return false;
+        }
+
+        if (!RegisterOne(nextVoice, NextVoiceId, out error))
+        {
+            UnregisterAll();
+            RestorePrevious(previousRead, previousStop, previousNext);
             return false;
         }
 
         _read = read;
         _stop = stop;
-        _log.Info($"Global shortcuts registered: read={read}, stop={stop}.");
+        _nextVoice = nextVoice;
+        _log.Info($"Global shortcuts registered: read={read}, stop={stop}, nextVoice={nextVoice}.");
         return true;
     }
 
@@ -90,17 +107,20 @@ public sealed class HotkeyService : IDisposable
         return true;
     }
 
-    private void RestorePrevious(HotkeyGesture? read, HotkeyGesture? stop)
+    private void RestorePrevious(
+        HotkeyGesture? read,
+        HotkeyGesture? stop,
+        HotkeyGesture? nextVoice)
     {
-        if (read != null && stop != null)
+        if (read != null && stop != null && nextVoice != null)
         {
-            var restoreRead = read;
-            var restoreStop = stop;
-            if (RegisterOne(restoreRead, ReadId, out _) &&
-                RegisterOne(restoreStop, StopId, out _))
+            if (RegisterOne(read, ReadId, out _) &&
+                RegisterOne(stop, StopId, out _) &&
+                RegisterOne(nextVoice, NextVoiceId, out _))
             {
-                _read = restoreRead;
-                _stop = restoreStop;
+                _read = read;
+                _stop = stop;
+                _nextVoice = nextVoice;
                 return;
             }
 
@@ -109,6 +129,7 @@ public sealed class HotkeyService : IDisposable
 
         _read = null;
         _stop = null;
+        _nextVoice = null;
     }
 
     public void UnregisterAll()
@@ -119,6 +140,7 @@ public sealed class HotkeyService : IDisposable
             {
                 NativeMethods.UnregisterHotKey(_sink.Handle, ReadId);
                 NativeMethods.UnregisterHotKey(_sink.Handle, StopId);
+                NativeMethods.UnregisterHotKey(_sink.Handle, NextVoiceId);
             }
         }
         catch (Exception ex)
@@ -128,6 +150,7 @@ public sealed class HotkeyService : IDisposable
 
         _read = null;
         _stop = null;
+        _nextVoice = null;
     }
 
     private IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
@@ -145,6 +168,12 @@ public sealed class HotkeyService : IDisposable
             {
                 _log.Info("Stop shortcut pressed.");
                 StopPressed?.Invoke(this, EventArgs.Empty);
+                handled = true;
+            }
+            else if (id == NextVoiceId)
+            {
+                _log.Info("Next voice shortcut pressed.");
+                NextVoicePressed?.Invoke(this, EventArgs.Empty);
                 handled = true;
             }
         }

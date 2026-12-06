@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Globalization;
 using System.IO;
@@ -17,7 +18,8 @@ public enum SettingsPage
     Reading,
     Shortcuts,
     Updates,
-    About
+    About,
+    Credits
 }
 
 public sealed class NavItem : ObservableObject
@@ -40,6 +42,21 @@ public sealed class NavItem : ObservableObject
     public void Refresh() => OnPropertyChanged(nameof(Label));
 }
 
+public sealed class CreditDisplayItem
+{
+    public CreditDisplayItem(string name, string role, string? url)
+    {
+        Name = name;
+        Role = role;
+        Url = url;
+    }
+
+    public string Name { get; }
+    public string Role { get; }
+    public string? Url { get; }
+    public bool HasUrl => !string.IsNullOrWhiteSpace(Url);
+}
+
 /// <summary>
 /// Presentation state and commands. Platform services are injected so the window stays thin.
 /// </summary>
@@ -57,10 +74,13 @@ public sealed class MainViewModel : ObservableObject, IDisposable
     private readonly ILogService _log;
     private readonly string _executablePath;
     private readonly Func<Task> _readSelection;
+    private readonly Func<Task> _readClipboard;
     private readonly Action _stop;
     private readonly Action _exit;
     private readonly DispatcherTimer _saveTimer;
     private readonly ObservableCollection<VoiceOption> _voices = new();
+    private readonly ObservableCollection<CreditDisplayItem> _contributors = new();
+    private readonly ObservableCollection<CreditDisplayItem> _sponsors = new();
 
     private bool _runAtStartup;
     private bool _isSpeaking;
@@ -90,6 +110,7 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         ILogService log,
         string executablePath,
         Func<Task> readSelection,
+        Func<Task> readClipboard,
         Action stop,
         Action exit)
     {
@@ -105,6 +126,7 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         _log = log;
         _executablePath = executablePath;
         _readSelection = readSelection;
+        _readClipboard = readClipboard;
         _stop = stop;
         _exit = exit;
 
@@ -121,15 +143,17 @@ public sealed class MainViewModel : ObservableObject, IDisposable
             new(_loc, SettingsPage.Reading, "\uE767", "L.Nav.Reading"),
             new(_loc, SettingsPage.Shortcuts, "\uE765", "L.Nav.Shortcuts"),
             new(_loc, SettingsPage.Updates, "\uE777", "L.Nav.Updates"),
-            new(_loc, SettingsPage.About, "\uE946", "L.Nav.About")
+            new(_loc, SettingsPage.About, "\uE946", "L.Nav.About"),
+            new(_loc, SettingsPage.Credits, "\uE77B", "L.Nav.Credits")
         };
-        Languages = _loc.Languages;
         _selectedNavItem = NavItems[0];
         _statusText = _settings.Enabled ? _loc.Get("L.Status.Ready") : _loc.Get("L.Status.Disabled");
         _runAtStartup = _startup.IsEnabled(_executablePath);
         _settings.RunAtStartup = _runAtStartup;
 
         ReadSelectionCommand = new AsyncRelayCommand(_readSelection);
+        ReadClipboardCommand = new AsyncRelayCommand(_readClipboard);
+        NextVoiceCommand = new RelayCommand(NextVoice);
         StopCommand = new RelayCommand(_stop);
         TestVoiceCommand = new RelayCommand(TestVoice, () => HasVoices);
         RefreshVoicesCommand = new RelayCommand(RefreshVoices);
@@ -142,25 +166,44 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         OpenPrivacyCommand = new RelayCommand(() => OpenConfiguredUrl(Branding.GitHubUrl + "/blob/main/docs/PRIVACY.md"));
         OpenLicenseCommand = new RelayCommand(() => OpenConfiguredUrl(Branding.GitHubUrl + "/blob/main/LICENSE"));
         OpenThirdPartyCommand = new RelayCommand(() => OpenConfiguredUrl(Branding.GitHubUrl + "/blob/main/THIRD-PARTY-NOTICES.md"));
+        OpenContributorsCommand = new RelayCommand(() => OpenConfiguredUrl(Branding.GitHubUrl + "/blob/main/CONTRIBUTORS.md"));
+        OpenSponsorsCommand = new RelayCommand(() => OpenConfiguredUrl(Branding.GitHubUrl + "/blob/main/SPONSORS.md"));
+        OpenCreditUrlCommand = new RelayCommand(parameter =>
+        {
+            if (parameter is string url)
+            {
+                OpenConfiguredUrl(url);
+            }
+        });
+        NavigateCreditsCommand = new RelayCommand(() => NavigateTo(SettingsPage.Credits));
         DonateCommand = new RelayCommand(Donate);
         ExitCommand = new RelayCommand(_exit);
 
         _loc.LanguageChanged += OnLanguageChanged;
         RefreshVoices();
+        RefreshCredits();
         UpdateLastCheckedText();
         UpdateStatusText = _loc.Get("L.Updates.Idle");
     }
 
     public ObservableCollection<NavItem> NavItems { get; }
     public ObservableCollection<VoiceOption> Voices => _voices;
-    public System.Collections.Generic.IReadOnlyList<LanguageOption> Languages { get; }
-    public bool HasVoices => _voices.Count > 0;
+    public ObservableCollection<CreditDisplayItem> Contributors => _contributors;
+    public ObservableCollection<CreditDisplayItem> Sponsors => _sponsors;
+    public IReadOnlyList<LanguageOption> Languages => _loc.Languages;
+    public bool HasVoices => _voices.Any(v => !v.IsInstallable);
+    public bool HasVoiceChoices => _voices.Count > 0;
+    public bool HasSponsors => _sponsors.Count > 0;
+    public bool IsRightToLeft => _loc.IsRightToLeft;
+    public string CurrentLanguageCode => _loc.CurrentLanguage;
     public string VersionLabel => Branding.VersionLabel;
     public string VersionText => _loc.Format("L.About.Version", Branding.Version);
     public bool IsRepositoryConfigured => Branding.IsRepositoryConfigured;
     public bool IsDonationConfigured => Branding.IsDonationConfigured;
 
     public AsyncRelayCommand ReadSelectionCommand { get; }
+    public AsyncRelayCommand ReadClipboardCommand { get; }
+    public RelayCommand NextVoiceCommand { get; }
     public RelayCommand StopCommand { get; }
     public RelayCommand TestVoiceCommand { get; }
     public RelayCommand RefreshVoicesCommand { get; }
@@ -173,6 +216,10 @@ public sealed class MainViewModel : ObservableObject, IDisposable
     public RelayCommand OpenPrivacyCommand { get; }
     public RelayCommand OpenLicenseCommand { get; }
     public RelayCommand OpenThirdPartyCommand { get; }
+    public RelayCommand OpenContributorsCommand { get; }
+    public RelayCommand OpenSponsorsCommand { get; }
+    public RelayCommand OpenCreditUrlCommand { get; }
+    public RelayCommand NavigateCreditsCommand { get; }
     public RelayCommand DonateCommand { get; }
     public RelayCommand ExitCommand { get; }
 
@@ -353,19 +400,38 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         set => SetHotkey(value, isRead: false);
     }
 
+    public string NextVoiceHotkey
+    {
+        get => _settings.NextVoiceHotkey;
+        set => SetHotkey(value, isRead: null);
+    }
+
     public VoiceOption? SelectedVoice
     {
         get => _selectedVoice;
         set
         {
-            if (value == null || (_selectedVoice != null &&
-                                  string.Equals(_selectedVoice.Name, value.Name, StringComparison.OrdinalIgnoreCase)))
+            if (value == null)
+            {
+                return;
+            }
+
+            if (value.IsInstallable)
+            {
+                OpenVoiceInstall(value);
+                OnPropertyChanged(nameof(SelectedVoice));
+                return;
+            }
+
+            if (_selectedVoice != null &&
+                string.Equals(_selectedVoice.Name, value.Name, StringComparison.OrdinalIgnoreCase))
             {
                 return;
             }
 
             _selectedVoice = value;
             _settings.SelectedVoice = value.Name;
+            _settings.SetVoiceForCulture(value.CultureName, value.Name);
             if (!_tts.SelectVoice(value.Name))
             {
                 SetStatus(_loc.Get("L.Dialog.VoiceMissing"));
@@ -403,15 +469,8 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         get
         {
             var culture = SelectedVoice?.CultureName ?? "en-US";
-            try
-            {
-                var display = CultureInfo.GetCultureInfo(culture).DisplayName;
-                return _loc.Format("L.Reading.Profile", string.IsNullOrWhiteSpace(display) ? culture : display);
-            }
-            catch (CultureNotFoundException)
-            {
-                return _loc.Format("L.Reading.Profile", culture);
-            }
+            var display = _loc.GetCultureDisplayName(culture);
+            return _loc.Format("L.Reading.Profile", string.IsNullOrWhiteSpace(display) ? culture : display);
         }
     }
 
@@ -493,17 +552,28 @@ public sealed class MainViewModel : ObservableObject, IDisposable
     {
         var read = GetGesture(_settings.ReadHotkey, "Ctrl+Alt+S");
         var stop = GetGesture(_settings.StopHotkey, "Ctrl+Alt+X");
+        var next = GetGesture(_settings.NextVoiceHotkey, "Ctrl+Alt+L");
         if (read.Equals(stop))
         {
             stop = HotkeyGesture.Parse("Ctrl+Alt+X");
         }
+        if (next.Equals(read) || next.Equals(stop))
+        {
+            next = HotkeyGesture.Parse("Ctrl+Alt+L");
+        }
+        if (next.Equals(read) || next.Equals(stop))
+        {
+            next = HotkeyGesture.Parse("Ctrl+Shift+L");
+        }
 
-        if (_hotkeys.TryRegister(read, stop, out var error))
+        if (_hotkeys.TryRegister(read, stop, next, out var error))
         {
             _settings.ReadHotkey = read.ToStorageString();
             _settings.StopHotkey = stop.ToStorageString();
+            _settings.NextVoiceHotkey = next.ToStorageString();
             OnPropertyChanged(nameof(ReadHotkey));
             OnPropertyChanged(nameof(StopHotkey));
+            OnPropertyChanged(nameof(NextVoiceHotkey));
             return true;
         }
 
@@ -566,17 +636,28 @@ public sealed class MainViewModel : ObservableObject, IDisposable
             item.Refresh();
         }
 
+        OnPropertyChanged(nameof(IsRightToLeft));
+        OnPropertyChanged(nameof(CurrentLanguageCode));
         OnPropertyChanged(nameof(ProfileHint));
         OnPropertyChanged(nameof(LastCheckedText));
         OnPropertyChanged(nameof(VersionText));
-        if (string.IsNullOrWhiteSpace(UpdateStatusText))
+        OnPropertyChanged(nameof(NextVoiceHotkey));
+        RefreshCredits();
+        UpdateLastCheckedText();
+        UpdateVoiceLabels();
+        if (IsCheckingUpdate)
         {
-            UpdateStatusText = _loc.Get("L.Updates.Idle");
+            UpdateStatusText = _loc.Get("L.Updates.Checking");
         }
-        if (_latestUpdate != null && IsUpdateAvailable)
+        else if (_latestUpdate != null && IsUpdateAvailable)
         {
             UpdateTitle = _loc.Get("L.Updates.AvailableTitle");
-            UpdateBody = _loc.Format("L.Updates.AvailableBody", _latestUpdate.Version);
+            UpdateBody = BuildUpdateBody(_latestUpdate);
+            UpdateStatusText = UpdateBody;
+        }
+        else
+        {
+            UpdateStatusText = _loc.Get("L.Updates.Idle");
         }
 
         if (!IsSpeaking)
@@ -585,47 +666,58 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         }
     }
 
-    private void SetHotkey(string? value, bool isRead)
+    private void SetHotkey(string? value, bool? isRead)
     {
+        var propertyName = isRead switch
+        {
+            true => nameof(ReadHotkey),
+            false => nameof(StopHotkey),
+            _ => nameof(NextVoiceHotkey)
+        };
+
         if (!HotkeyGesture.TryParse(value, out var gesture) || gesture == null)
         {
             SetStatus(_loc.Get("L.Shortcuts.Invalid"));
-            OnPropertyChanged(isRead ? nameof(ReadHotkey) : nameof(StopHotkey));
+            OnPropertyChanged(propertyName);
             return;
         }
 
-        var otherText = isRead ? _settings.StopHotkey : _settings.ReadHotkey;
-        if (!HotkeyGesture.TryParse(otherText, out var other) || other == null)
+        var read = GetGesture(_settings.ReadHotkey, "Ctrl+Alt+S");
+        var stop = GetGesture(_settings.StopHotkey, "Ctrl+Alt+X");
+        var next = GetGesture(_settings.NextVoiceHotkey, "Ctrl+Alt+L");
+        if (isRead == true)
         {
-            other = HotkeyGesture.Parse(isRead ? "Ctrl+Alt+X" : "Ctrl+Alt+S");
+            read = gesture;
         }
-
-        if (gesture.Equals(other))
+        else if (isRead == false)
         {
-            SetStatus(_loc.Get("L.Shortcuts.Conflict"));
-            OnPropertyChanged(isRead ? nameof(ReadHotkey) : nameof(StopHotkey));
-            return;
-        }
-
-        var read = isRead ? gesture : other;
-        var stop = isRead ? other : gesture;
-        if (!_hotkeys.TryRegister(read, stop, out var error))
-        {
-            SetStatus(_loc.Format("L.Shortcuts.RegisterFailed", gesture));
-            OnPropertyChanged(isRead ? nameof(ReadHotkey) : nameof(StopHotkey));
-            return;
-        }
-
-        if (isRead)
-        {
-            _settings.ReadHotkey = gesture.ToStorageString();
+            stop = gesture;
         }
         else
         {
-            _settings.StopHotkey = gesture.ToStorageString();
+            next = gesture;
         }
 
-        OnPropertyChanged(isRead ? nameof(ReadHotkey) : nameof(StopHotkey));
+        if (read.Equals(stop) || read.Equals(next) || stop.Equals(next))
+        {
+            SetStatus(_loc.Get("L.Shortcuts.Conflict"));
+            OnPropertyChanged(propertyName);
+            return;
+        }
+
+        if (!_hotkeys.TryRegister(read, stop, next, out var error))
+        {
+            SetStatus(_loc.Format("L.Shortcuts.RegisterFailed", gesture));
+            OnPropertyChanged(propertyName);
+            return;
+        }
+
+        _settings.ReadHotkey = read.ToStorageString();
+        _settings.StopHotkey = stop.ToStorageString();
+        _settings.NextVoiceHotkey = next.ToStorageString();
+        OnPropertyChanged(nameof(ReadHotkey));
+        OnPropertyChanged(nameof(StopHotkey));
+        OnPropertyChanged(nameof(NextVoiceHotkey));
         SetStatus(_loc.Get("L.Shortcuts.Saved"));
         ScheduleSave();
     }
@@ -657,24 +749,44 @@ public sealed class MainViewModel : ObservableObject, IDisposable
     private void RefreshVoices()
     {
         var saved = _settings.SelectedVoice;
-        var options = _tts.GetVoices();
+        var installed = _tts.GetVoices().ToList();
         _voices.Clear();
-        foreach (var option in options)
+        foreach (var option in installed)
         {
             _voices.Add(option);
         }
 
+        var installedNames = new HashSet<string>(
+            installed.Select(v => v.Name), StringComparer.OrdinalIgnoreCase);
+        foreach (var descriptor in MicrosoftVoiceCatalog.All)
+        {
+            if (installedNames.Contains(descriptor.Name))
+            {
+                continue;
+            }
+
+            var label = _loc.Format("L.Reading.Voice.InstallFormat", descriptor.DisplayName, descriptor.CultureName);
+            _voices.Add(new VoiceOption(
+                "__install__:" + descriptor.CultureName + ":" + descriptor.Name,
+                label,
+                descriptor.CultureName,
+                string.Empty,
+                isInstallable: true,
+                installName: descriptor.Name));
+        }
+
         var preferredLanguage = _loc.CurrentLanguage;
-        _selectedVoice = options.FirstOrDefault(v =>
+        _selectedVoice = installed.FirstOrDefault(v =>
                             string.Equals(v.Name, saved, StringComparison.OrdinalIgnoreCase)) ??
-                        options.FirstOrDefault(v =>
+                        installed.FirstOrDefault(v =>
                             string.Equals(v.CultureName, preferredLanguage, StringComparison.OrdinalIgnoreCase)) ??
-                        options.FirstOrDefault(v =>
+                        installed.FirstOrDefault(v =>
                             v.CultureName.StartsWith(preferredLanguage.Substring(0, 2), StringComparison.OrdinalIgnoreCase)) ??
-                        options.FirstOrDefault();
+                        installed.FirstOrDefault();
         if (_selectedVoice != null)
         {
             _settings.SelectedVoice = _selectedVoice.Name;
+            _settings.SetVoiceForCulture(_selectedVoice.CultureName, _selectedVoice.Name);
             _tts.SelectVoice(_selectedVoice.Name);
             ConfigureTts();
         }
@@ -686,11 +798,54 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         OnPropertyChanged(nameof(Voices));
         OnPropertyChanged(nameof(SelectedVoice));
         OnPropertyChanged(nameof(HasVoices));
+        OnPropertyChanged(nameof(HasVoiceChoices));
         OnPropertyChanged(nameof(ProfileHint));
         OnPropertyChanged(nameof(Rate));
         OnPropertyChanged(nameof(Pitch));
         OnPropertyChanged(nameof(Volume));
         TestVoiceCommand.RaiseCanExecuteChanged();
+    }
+
+    public void NextVoice()
+    {
+        var installed = _voices.Where(v => !v.IsInstallable).ToList();
+        var cultures = installed
+            .Select(v => v.CultureName)
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToList();
+        if (cultures.Count < 2)
+        {
+            SetStatus(_loc.Get("L.Status.NoMultipleVoices"));
+            return;
+        }
+
+        var currentCulture = _selectedVoice?.CultureName ?? cultures[0];
+        var index = cultures.FindIndex(c => string.Equals(c, currentCulture, StringComparison.OrdinalIgnoreCase));
+        var nextCulture = cultures[(index + 1 + cultures.Count) % cultures.Count];
+        var remembered = _settings.GetVoiceForCulture(nextCulture);
+        var nextVoice = installed.FirstOrDefault(v =>
+                            string.Equals(v.Name, remembered, StringComparison.OrdinalIgnoreCase) &&
+                            string.Equals(v.CultureName, nextCulture, StringComparison.OrdinalIgnoreCase)) ??
+                        installed.FirstOrDefault(v =>
+                            string.Equals(v.CultureName, nextCulture, StringComparison.OrdinalIgnoreCase));
+        if (nextVoice == null)
+        {
+            return;
+        }
+
+        SelectedVoice = nextVoice;
+        SetStatus(_loc.Format("L.Status.VoiceSwitched", nextVoice.Label));
+    }
+
+    private void OpenVoiceInstall(VoiceOption option)
+    {
+        if (!_shell.OpenWindowsSettings("speech", out var error))
+        {
+            SetStatus(_loc.Format("L.Dialog.OpenFailed", error));
+            return;
+        }
+
+        SetStatus(_loc.Format("L.Reading.Voice.InstallOpened", option.DisplayName));
     }
 
     private void TestVoice()
@@ -708,6 +863,31 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         {
             SetStatus(_loc.Get("L.Status.Error"));
         }
+    }
+
+    private void RefreshCredits()
+    {
+        _contributors.Clear();
+        foreach (var entry in Credits.Contributors)
+        {
+            _contributors.Add(new CreditDisplayItem(
+                entry.Name,
+                _loc.Get(entry.RoleKey),
+                entry.Url));
+        }
+
+        _sponsors.Clear();
+        foreach (var entry in Credits.Sponsors)
+        {
+            _sponsors.Add(new CreditDisplayItem(
+                entry.Name,
+                _loc.Get(entry.RoleKey),
+                entry.Url));
+        }
+
+        OnPropertyChanged(nameof(Contributors));
+        OnPropertyChanged(nameof(Sponsors));
+        OnPropertyChanged(nameof(HasSponsors));
     }
 
     private async Task CheckForUpdatesAsync(bool automatic)
@@ -750,9 +930,11 @@ public sealed class MainViewModel : ObservableObject, IDisposable
                     _latestUpdate = result.Update;
                     IsUpdateAvailable = true;
                     UpdateTitle = _loc.Get("L.Updates.AvailableTitle");
-                    UpdateBody = _loc.Format("L.Updates.AvailableBody", result.Update.Version);
+                    UpdateBody = BuildUpdateBody(result.Update);
                     UpdateUrl = result.Update.ReleaseUrl;
                     UpdateStatusText = UpdateBody;
+                    _log.Info("Update availability result: manifestVerified=" + result.Update.ManifestVerified +
+                              "; manifestError=" + (result.Update.ManifestError ?? "none"));
                     break;
                 default:
                     UpdateStatusText = _loc.Format("L.Updates.Failed",
@@ -771,6 +953,10 @@ public sealed class MainViewModel : ObservableObject, IDisposable
             IsCheckingUpdate = false;
         }
     }
+
+    private string BuildUpdateBody(UpdateInfo update) =>
+        _loc.Format("L.Updates.AvailableBody", update.Version) +
+        (update.ManifestVerified ? "  [SHA-256 verified]" : string.Empty);
 
     private void OpenUpdate()
     {
@@ -857,7 +1043,23 @@ public sealed class MainViewModel : ObservableObject, IDisposable
             return;
         }
 
-        LastCheckedText = _loc.Format("L.Updates.LastChecked", checkedAt.ToLocalTime().ToString("g"));
+        LastCheckedText = _loc.Format("L.Updates.LastChecked", _loc.FormatDate(checkedAt));
+    }
+
+    private void UpdateVoiceLabels()
+    {
+        foreach (var voice in _voices.Where(v => v.IsInstallable))
+        {
+            var descriptor = MicrosoftVoiceCatalog.All.FirstOrDefault(d =>
+                string.Equals(d.Name, voice.InstallName, StringComparison.OrdinalIgnoreCase));
+            if (descriptor != null)
+            {
+                voice.DisplayName = _loc.Format(
+                    "L.Reading.Voice.InstallFormat",
+                    descriptor.DisplayName,
+                    descriptor.CultureName);
+            }
+        }
     }
 
     private void OnLanguageChanged(object? sender, EventArgs e) => RefreshLocalization();

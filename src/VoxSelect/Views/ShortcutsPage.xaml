@@ -49,6 +49,25 @@
                                             CaptureEnded="HotkeyBox_CaptureEnded"
                                             AutomationProperties.Name="{DynamicResource L.Shortcuts.Stop.Title}" />
                     </Grid>
+
+                    <Grid Margin="0,18,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource SettingTitleStyle}" Text="{DynamicResource L.Shortcuts.Next.Title}" />
+                            <TextBlock Style="{StaticResource SettingDescriptionStyle}" Text="{DynamicResource L.Shortcuts.Next.Desc}" />
+                        </StackPanel>
+                        <controls:HotkeyBox Grid.Column="1"
+                                            Width="240"
+                                            Margin="20,0,0,0"
+                                            VerticalAlignment="Center"
+                                            Hotkey="{Binding NextVoiceHotkey, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                            CaptureStarted="HotkeyBox_CaptureStarted"
+                                            CaptureEnded="HotkeyBox_CaptureEnded"
+                                            AutomationProperties.Name="{DynamicResource L.Shortcuts.Next.Title}" />
+                    </Grid>
                 </StackPanel>
             </Border>
 

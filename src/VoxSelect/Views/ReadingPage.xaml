@@ -20,8 +20,9 @@
                                   ItemsSource="{Binding Voices}"
                                   SelectedItem="{Binding SelectedVoice}"
                                   DisplayMemberPath="Label"
-                                  IsEnabled="{Binding HasVoices}"
-                                  AutomationProperties.Name="{DynamicResource L.Reading.Voice.Title}" />
+                                  IsEnabled="{Binding HasVoiceChoices}"
+                                  AutomationProperties.Name="{DynamicResource L.Reading.Voice.Title}"
+                                  AutomationProperties.HelpText="{DynamicResource L.Reading.Voice.Desc}" />
                         <Button Grid.Column="1"
                                 Margin="10,0,0,0"
                                 Style="{StaticResource SecondaryButtonStyle}"
@@ -35,7 +36,11 @@
                                 Command="{Binding TestVoiceCommand}" />
                     </StackPanel>
 
-                    <TextBlock Margin="0,12,0,0"
+                    <TextBlock Margin="0,8,0,0"
+                               Style="{StaticResource CaptionStyle}"
+                               Text="{DynamicResource L.Reading.Voice.InstallHint}" />
+
+                    <TextBlock Margin="0,8,0,0"
                                Style="{StaticResource CaptionStyle}"
                                Text="{DynamicResource L.Reading.Voice.Empty}"
                                Visibility="{Binding HasVoices, Converter={StaticResource InverseBoolToVisibility}}" />
@@ -64,7 +69,8 @@
                                 Maximum="10"
                                 TickFrequency="1"
                                 IsSnapToTickEnabled="True"
-                                Value="{Binding Rate}" />
+                                Value="{Binding Rate}"
+                                AutomationProperties.Name="{DynamicResource L.Reading.Rate.Title}" />
                         <TextBlock Grid.Column="2"
                                    VerticalAlignment="Center"
                                    HorizontalAlignment="Right"
@@ -89,7 +95,8 @@
                                 Maximum="10"
                                 TickFrequency="1"
                                 IsSnapToTickEnabled="True"
-                                Value="{Binding Pitch}" />
+                                Value="{Binding Pitch}"
+                                AutomationProperties.Name="{DynamicResource L.Reading.Pitch.Title}" />
                         <TextBlock Grid.Column="2"
                                    VerticalAlignment="Center"
                                    HorizontalAlignment="Right"
@@ -114,7 +121,8 @@
                                 Maximum="100"
                                 TickFrequency="1"
                                 IsSnapToTickEnabled="True"
-                                Value="{Binding Volume}" />
+                                Value="{Binding Volume}"
+                                AutomationProperties.Name="{DynamicResource L.Reading.Volume.Title}" />
                         <TextBlock Grid.Column="2"
                                    VerticalAlignment="Center"
                                    HorizontalAlignment="Right"

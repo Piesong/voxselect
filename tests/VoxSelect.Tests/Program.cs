@@ -2,9 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
 using System.Web.Script.Serialization;
 using System.Windows.Input;
 using VoxSelect.Core;
+using VoxSelect.Services;
 
 namespace VoxSelect.Tests;
 
@@ -18,12 +21,14 @@ internal static class Program
     {
         Run("Hotkey round-trip", HotkeyRoundTrip);
         Run("Hotkey validation", HotkeyValidation);
+        Run("Language catalog", LanguageCatalogTests);
         Run("Settings normalization", SettingsNormalization);
         Run("Settings persistence", SettingsPersistence);
         Run("Corrupt settings recovery", CorruptSettingsRecovery);
         Run("SSML escaping", SsmlEscaping);
         Run("SSML chunking", SsmlChunking);
         Run("Version comparison", VersionComparison);
+        Run("Release manifest signature", ReleaseManifestSignature);
         Run("Localization key parity", LocalizationKeyParity);
         Run("Localization JSON parses", LocalizationJsonParses);
 
@@ -75,12 +80,26 @@ internal static class Program
         Assert.True(a!.Equals(b), "Aliases should be equivalent");
     }
 
+    private static void LanguageCatalogTests()
+    {
+        Assert.Equal(10, LanguageCatalog.All.Count, "Ten supported UI languages");
+        Assert.True(LanguageCatalog.IsSupported("system"), "System is supported");
+        Assert.True(LanguageCatalog.IsSupported("ja-JP"), "Japanese is supported");
+        Assert.True(LanguageCatalog.IsSupported("ar-SA"), "Arabic is supported");
+        Assert.False(LanguageCatalog.IsSupported("xx-XX"), "Unknown language rejected");
+        Assert.Equal("zh-TW", LocalizationService.Resolve("zh-TW"), "Traditional Chinese exact");
+        Assert.Equal("ja-JP", LocalizationService.Resolve("ja-JP"), "Japanese exact");
+        Assert.Equal("ar-SA", LocalizationService.Resolve("ar-SA"), "Arabic exact");
+    }
+
     private static void SettingsNormalization()
     {
         var settings = new AppSettings
         {
             ReadHotkey = "garbage",
             StopHotkey = "garbage",
+            NextVoiceHotkey = "garbage",
+            UiLanguage = "xx-XX",
             SelectedVoice = new string('x', 500),
             Profiles = new Dictionary<string, ReadingProfile>
             {
@@ -95,6 +114,14 @@ internal static class Program
         Assert.Equal(-4, settings.Profiles["zh-CN"].Rate, "Chinese profile preserved");
         Assert.True(settings.ReadHotkey.Length <= 64, "Hotkey bounded");
         Assert.True(settings.SelectedVoice.Length <= 300, "Voice bounded");
+        Assert.Equal("system", settings.UiLanguage, "Unknown UI language falls back to system");
+        Assert.False(string.Equals(settings.ReadHotkey, settings.StopHotkey, StringComparison.OrdinalIgnoreCase),
+            "Read and stop differ");
+        Assert.False(string.Equals(settings.ReadHotkey, settings.NextVoiceHotkey, StringComparison.OrdinalIgnoreCase),
+            "Read and next-voice differ");
+
+        settings.SetVoiceForCulture("zh-TW", "Microsoft Yating Desktop");
+        Assert.Equal("Microsoft Yating Desktop", settings.GetVoiceForCulture("zh-TW"), "Voice memory");
     }
 
     private static void SettingsPersistence()
@@ -109,6 +136,7 @@ internal static class Program
             var settings = new AppSettings { AutoCheckUpdates = false }.Normalize();
             settings.SetProfile("zh-CN", 3, -2, 70);
             settings.ReadHotkey = "Ctrl+Shift+R";
+            settings.SetVoiceForCulture("zh-TW", "Microsoft Yating Desktop");
             Assert.True(service.Save(settings), "Save should succeed");
             Assert.True(File.Exists(path), "File exists");
 
@@ -116,6 +144,7 @@ internal static class Program
             Assert.Equal("Ctrl+Shift+R", loaded.ReadHotkey, "Hotkey restored");
             Assert.Equal(3, loaded.Profiles["zh-CN"].Rate, "Chinese rate restored");
             Assert.Equal(-2, loaded.Profiles["zh-CN"].Pitch, "Chinese pitch restored");
+            Assert.Equal("Microsoft Yating Desktop", loaded.GetVoiceForCulture("zh-TW"), "Voice memory restored");
             Assert.False(loaded.AutoCheckUpdates, "Bool restored");
         }
         finally
@@ -180,24 +209,51 @@ internal static class Program
     private static void LocalizationKeyParity()
     {
         var root = FindRepositoryRoot();
-        var en = ReadJson(Path.Combine(root, "src", "VoxSelect", "Assets", "Localization", "en-US.json"));
-        var zh = ReadJson(Path.Combine(root, "src", "VoxSelect", "Assets", "Localization", "zh-CN.json"));
-        Assert.True(en.Count > 50, "English table has content");
-        var missing = en.Keys.Except(zh.Keys, StringComparer.OrdinalIgnoreCase).ToList();
-        var extra = zh.Keys.Except(en.Keys, StringComparer.OrdinalIgnoreCase).ToList();
-        Assert.Equal(0, missing.Count, "Missing Chinese keys: " + string.Join(", ", missing.Take(5)));
-        Assert.Equal(0, extra.Count, "Extra Chinese keys: " + string.Join(", ", extra.Take(5)));
+        var directory = Path.Combine(root, "src", "VoxSelect", "Assets", "Localization");
+        var en = ReadJson(Path.Combine(directory, "en-US.json"));
+        Assert.True(en.Count >= 150, "English table has content");
+        foreach (var path in Directory.GetFiles(directory, "*.json"))
+        {
+            var table = ReadJson(path);
+            var language = Path.GetFileNameWithoutExtension(path);
+            var missing = en.Keys.Except(table.Keys, StringComparer.OrdinalIgnoreCase).ToList();
+            var extra = table.Keys.Except(en.Keys, StringComparer.OrdinalIgnoreCase).ToList();
+            Assert.Equal(0, missing.Count, language + " missing keys: " + string.Join(", ", missing.Take(5)));
+            Assert.Equal(0, extra.Count, language + " extra keys: " + string.Join(", ", extra.Take(5)));
+        }
     }
 
     private static void LocalizationJsonParses()
     {
         var root = FindRepositoryRoot();
-        foreach (var language in new[] { "en-US", "zh-CN" })
+        var directory = Path.Combine(root, "src", "VoxSelect", "Assets", "Localization");
+        foreach (var language in new[]
+                 {
+                     "en-US", "zh-CN", "zh-TW", "ja-JP", "de-DE",
+                     "es-ES", "fr-FR", "pl-PL", "cs-CZ", "ar-SA"
+                 })
         {
-            var table = ReadJson(Path.Combine(root, "src", "VoxSelect", "Assets", "Localization", language + ".json"));
+            var table = ReadJson(Path.Combine(directory, language + ".json"));
             Assert.True(table.ContainsKey("L.Nav.General"), language + " has nav key");
             Assert.True(table.ContainsKey("L.Status.Ready"), language + " has status key");
+            Assert.True(table.ContainsKey("L.Credits.Title"), language + " has credits key");
+            Assert.True(table.ContainsKey("L.Reading.Voice.InstallFormat"), language + " has install key");
+            Assert.True(table.ContainsKey("L.Tray.NextVoice"), language + " has tray voice key");
+            Assert.True(table.ContainsKey("L.Shortcuts.Next.Title"), language + " has language switch key");
+            Assert.True(table.ContainsKey("L.Language.System"), language + " has system language key");
         }
+    }
+
+    private static void ReleaseManifestSignature()
+    {
+        using var rsa = new RSACryptoServiceProvider(2048);
+        rsa.PersistKeyInCsp = false;
+        var publicXml = rsa.ToXmlString(false);
+        var bytes = Encoding.UTF8.GetBytes("{\"version\":\"1.1.0\"}");
+        var signature = rsa.SignData(bytes, CryptoConfig.MapNameToOID("SHA256"));
+        Assert.True(ReleaseManifestVerifier.Verify(bytes, signature, publicXml), "Valid signature");
+        bytes[0] ^= 0x01;
+        Assert.False(ReleaseManifestVerifier.Verify(bytes, signature, publicXml), "Tampered manifest rejected");
     }
 
     private static Dictionary<string, string> ReadJson(string path)

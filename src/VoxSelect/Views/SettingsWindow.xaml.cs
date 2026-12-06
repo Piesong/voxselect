@@ -1,7 +1,9 @@
 using System;
 using System.ComponentModel;
+using System.Globalization;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Markup;
 using VoxSelect.Core;
 using VoxSelect.Services;
 using VoxSelect.ViewModels;
@@ -34,6 +36,8 @@ public partial class SettingsWindow : Window
         _showTrayHint = showTrayHint;
         _isExiting = isExiting;
         DataContext = viewModel;
+        viewModel.PropertyChanged += OnViewModelPropertyChanged;
+        ApplyLanguageDirection();
 
         var area = SystemParameters.WorkArea;
         Left = area.Left + Math.Max(0, (area.Width - Width) / 2);
@@ -48,11 +52,33 @@ public partial class SettingsWindow : Window
         };
         Closed += (_, _) =>
         {
+            viewModel.PropertyChanged -= OnViewModelPropertyChanged;
             if (_themeSubscribed)
             {
                 _theme.ThemeChanged -= OnThemeChanged;
             }
         };
+    }
+
+    private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName is nameof(MainViewModel.IsRightToLeft) or nameof(MainViewModel.CurrentLanguageCode))
+        {
+            ApplyLanguageDirection();
+        }
+    }
+
+    private void ApplyLanguageDirection()
+    {
+        FlowDirection = _viewModel.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+        try
+        {
+            Language = XmlLanguage.GetLanguage(_viewModel.CurrentLanguageCode);
+        }
+        catch (CultureNotFoundException)
+        {
+            Language = XmlLanguage.GetLanguage("en-US");
+        }
     }
 
     public void ShowFromTray()

@@ -1,0 +1,114 @@
+<UserControl x:Class="VoxSelect.Views.CreditsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32,24,32,32" MaxWidth="760" HorizontalAlignment="Left">
+            <TextBlock Style="{StaticResource PageTitleStyle}" Text="{DynamicResource L.Credits.Title}" />
+            <TextBlock Style="{StaticResource PageSubtitleStyle}" Text="{DynamicResource L.Credits.Subtitle}" />
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource CardTitleStyle}" Text="{DynamicResource L.Credits.Contributors.Title}" />
+                    <TextBlock Margin="0,4,0,10"
+                               Style="{StaticResource SettingDescriptionStyle}"
+                               Text="{DynamicResource L.Credits.Contributors.Desc}" />
+                    <ItemsControl ItemsSource="{Binding Contributors}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock FontSize="13.5"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource TextPrimaryBrush}"
+                                                   Text="{Binding Name}" />
+                                        <TextBlock Margin="0,2,0,0"
+                                                   Style="{StaticResource CaptionStyle}"
+                                                   Text="{Binding Role}" />
+                                    </StackPanel>
+                                    <Button Grid.Column="1"
+                                            Margin="12,0,0,0"
+                                            VerticalAlignment="Center"
+                                            Style="{StaticResource LinkButtonStyle}"
+                                            Content="{DynamicResource L.Credits.OpenProfile}"
+                                            Command="{Binding DataContext.OpenCreditUrlCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding Url}"
+                                            Visibility="{Binding HasUrl, Converter={StaticResource BoolToVisibility}}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <Button Margin="0,10,0,0"
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource LinkButtonStyle}"
+                            Content="{DynamicResource L.Credits.ViewFile}"
+                            Command="{Binding OpenContributorsCommand}" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource CardTitleStyle}" Text="{DynamicResource L.Credits.Sponsors.Title}" />
+                    <TextBlock Margin="0,4,0,10"
+                               Style="{StaticResource SettingDescriptionStyle}"
+                               Text="{DynamicResource L.Credits.Sponsors.Desc}" />
+                    <ItemsControl ItemsSource="{Binding Sponsors}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock FontSize="13.5"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource TextPrimaryBrush}"
+                                                   Text="{Binding Name}" />
+                                        <TextBlock Margin="0,2,0,0"
+                                                   Style="{StaticResource CaptionStyle}"
+                                                   Text="{Binding Role}" />
+                                    </StackPanel>
+                                    <Button Grid.Column="1"
+                                            Margin="12,0,0,0"
+                                            VerticalAlignment="Center"
+                                            Style="{StaticResource LinkButtonStyle}"
+                                            Content="{DynamicResource L.Credits.OpenProfile}"
+                                            Command="{Binding DataContext.OpenCreditUrlCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding Url}"
+                                            Visibility="{Binding HasUrl, Converter={StaticResource BoolToVisibility}}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Style="{StaticResource CaptionStyle}"
+                               Text="{DynamicResource L.Credits.Sponsors.Empty}"
+                               Visibility="{Binding HasSponsors, Converter={StaticResource InverseBoolToVisibility}}" />
+                    <Button Margin="0,10,0,0"
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource LinkButtonStyle}"
+                            Content="{DynamicResource L.Credits.ViewFile}"
+                            Command="{Binding OpenSponsorsCommand}" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}"
+                    Background="{DynamicResource AccentSubtleBrush}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource CardTitleStyle}" Text="{DynamicResource L.Credits.Support.Title}" />
+                    <TextBlock Margin="0,4,0,0"
+                               Style="{StaticResource SettingDescriptionStyle}"
+                               Text="{DynamicResource L.Credits.Support.Desc}" />
+                    <Button Margin="0,14,0,0"
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Content="{DynamicResource L.About.Donate.Button}"
+                            Command="{Binding DonateCommand}" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

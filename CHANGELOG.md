@@ -4,6 +4,43 @@ All notable changes to VoxSelect are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] — 2026-12-06
+
+### Added
+
+- Japanese, German, Spanish, French, Polish, Czech, Traditional Chinese, and
+  Arabic UI translations, plus localized installer languages.
+- A third global shortcut that cycles reading voices/languages; each language
+  remembers its own voice and reading profile.
+- Installable Microsoft voice entries in the Reading voice list. Selecting one
+  opens the official Windows Speech settings; Windows performs the download.
+- A Credits page with contributors, sponsors, and support links.
+- “Read clipboard now” tray action for PDF/Electron apps that do not expose a
+  selection.
+- Signed update manifest support (`update-manifest.json` + detached RSA-SHA256
+  `.sig`) with asset SHA-256 hashes; still no auto-download/execution.
+- MSIX packaging pipeline for Microsoft Store submission and signed sideload
+  builds.
+- UIA document fallback for Chromium/Electron/PDF-style apps.
+- Accessibility names for sliders, voice picker, and shortcut controls.
+- UI smoke-test script and accessibility audit documentation.
+
+### Fixed
+
+- English UI no longer leaks Chinese culture names or localized dates.
+- The tray menu now uses `L.Tray.*` keys and rebuilds in the selected language.
+- Chinese text uses Microsoft YaHei UI and ClearType at high DPI.
+- Installer wizard is no longer English-only.
+- Startup settings validation now handles three distinct shortcuts.
+
+### Changed
+
+- Settings schema version 2 adds `NextVoiceHotkey` and per-culture
+  `VoiceByCulture` memory.
+- App version is derived from the assembly (csproj remains the source of truth).
+- Installer minimum is Windows 10 1903 (build 18362) to match the documented
+  system requirements.
+
 ## [1.0.0] — 2026-12-06
 
 ### Added
