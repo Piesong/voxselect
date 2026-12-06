@@ -182,13 +182,13 @@ powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1
 # Tests only
 powershell -ExecutionPolicy Bypass -File .\scripts\test.ps1
 
-# Optional MSIX (unsigned Store submission package)
+# Optional MSIX: fill packaging/store-identity.json from Partner Center first
 powershell -ExecutionPolicy Bypass -File .\packaging\make-msix.ps1 `
-  -Mode Store -IdentityName "YourStoreIdentity" -Publisher "CN=Your Publisher DN"
+  -Mode Store -IdentityConfig .\packaging\store-identity.json
 
 # Optional signed sideload MSIX (public code-signing certificate)
 powershell -ExecutionPolicy Bypass -File .\packaging\make-msix.ps1 `
-  -Mode Sideload -IdentityName "VoxSelect.Sideload" -Publisher "CN=Your Name" `
+  -Mode Sideload -IdentityName "VoxSelect.Sideload" -Publisher "CN=<certificate subject>" `
   -CertificatePath .\codesign.pfx
 ```
 

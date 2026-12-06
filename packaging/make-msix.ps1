@@ -21,13 +21,15 @@ param(
     [string]$Version = "",
     [string]$IdentityName = "",
     [string]$Publisher = "",
-    [string]$PublisherDisplayName = "VoxSelect",
+    [string]$PublisherDisplayName = "Piesong",
     [ValidateSet("x64", "arm64")]
     [string]$Architecture = "x64",
     [string]$OutputDirectory = "dist",
     [string]$CertificatePath = "",
     [System.Security.SecureString]$CertificatePassword = $null,
-    [switch]$SelfSign
+    [string]$IdentityConfig = "",
+    [switch]$SelfSign,
+    [switch]$AllowPlaceholder
 )
 
 $ErrorActionPreference = "Stop"
@@ -44,12 +46,38 @@ $parts = $Version.Split(".")
 while ($parts.Count -lt 4) { $parts += "0" }
 $packageVersion = ($parts[0..3] -join ".")
 
+if ($IdentityConfig) {
+    $configPath = (Resolve-Path $IdentityConfig).Path
+    $config = Get-Content $configPath -Raw | ConvertFrom-Json
+    if ($config.identityName) { $IdentityName = [string]$config.identityName }
+    if ($config.publisher) { $Publisher = [string]$config.publisher }
+    if ($config.publisherDisplayName) { $PublisherDisplayName = [string]$config.publisherDisplayName }
+}
+
 if (-not $IdentityName) {
-    $IdentityName = if ($Mode -eq "Store") { "VoxSelect" } else { "VoxSelect.Sideload" }
+    if ($Mode -eq "Store" -and -not $AllowPlaceholder) {
+        throw "Store mode requires -IdentityName from Partner Center > Product identity > Package/Identity/Name."
+    }
+    $IdentityName = if ($Mode -eq "Store") { "VoxSelect.Test" } else { "VoxSelect.Sideload" }
 }
 if (-not $Publisher) {
-    $Publisher = if ($Mode -eq "Store") { "CN=VoxSelect Store Placeholder" } else { "CN=VoxSelect Sideload" }
+    if ($Mode -eq "Store" -and -not $AllowPlaceholder) {
+        throw "Store mode requires -Publisher from Partner Center > Product identity > Publisher (full DN)."
+    }
+    $Publisher = if ($Mode -eq "Store") { "CN=VoxSelect Test" } else { "CN=VoxSelect Sideload" }
 }
+
+if ($Mode -eq "Store" -and -not $AllowPlaceholder) {
+    if ($IdentityName -match "PASTE|REPLACE|YOUR_|^VoxSelect\.Test$|^Example" -or
+        $Publisher -match "PASTE|REPLACE|YOUR_|^CN=VoxSelect Test$") {
+        throw "Refusing to build a Store submission with placeholder identity values. " +
+              "Copy Identity Name and Publisher from Partner Center, or pass -AllowPlaceholder for a local packaging test only."
+    }
+    if (-not $Publisher.StartsWith("CN=", [StringComparison]::OrdinalIgnoreCase)) {
+        throw "Publisher must be the full DN from Partner Center, including 'CN='."
+    }
+}
+
 
 $output = Join-Path $root $OutputDirectory
 $stage = Join-Path $output "msix-staging-$Mode-$Architecture"
@@ -63,6 +91,20 @@ if (-not (Test-Path (Join-Path $payload "VoxSelect.exe"))) {
 
 Copy-Item "$payload\*" $stage -Recurse -Force
 Copy-Item "packaging\Assets" $stage -Recurse -Force
+
+$requiredAssets = @(
+    "StoreLogo.png",
+    "Square44x44Logo.png",
+    "Square150x150Logo.png",
+    "Square310x310Logo.png",
+    "Wide310x150Logo.png",
+    "SplashScreen.png"
+)
+$missingAssets = @($requiredAssets | Where-Object { -not (Test-Path (Join-Path $stage "Assets\$_")) })
+if ($missingAssets.Count -gt 0) {
+    throw "MSIX assets missing from the package stage: $($missingAssets -join ', '). " +
+          "Partner Center will reject the package with 'cannot find image' errors."
+}
 $manifest = Get-Content "packaging\AppxManifest.template.xml" -Raw
 $manifest = $manifest.Replace("{{IDENTITY_NAME}}", $IdentityName)
 $manifest = $manifest.Replace("{{PUBLISHER}}", $Publisher)
@@ -70,6 +112,14 @@ $manifest = $manifest.Replace("{{VERSION}}", $packageVersion)
 $manifest = $manifest.Replace("{{ARCHITECTURE}}", $Architecture)
 $manifest = $manifest.Replace("{{PUBLISHER_DISPLAY_NAME}}", $PublisherDisplayName)
 Set-Content -Path (Join-Path $stage "AppxManifest.xml") -Value $manifest -Encoding UTF8
+
+Write-Host ""
+Write-Host "Store identity used in this manifest:" -ForegroundColor Cyan
+Write-Host "  Identity Name          : $IdentityName"
+Write-Host "  Publisher              : $Publisher"
+Write-Host "  PublisherDisplayName   : $PublisherDisplayName"
+Write-Host "Compare all three with Partner Center > Product identity before uploading." -ForegroundColor Yellow
+Write-Host ""
 
 function Find-SdkTool([string]$name) {
     $candidates = @()
@@ -91,6 +141,22 @@ function Find-SdkTool([string]$name) {
 $makeappx = Find-SdkTool "makeappx.exe"
 if (-not $makeappx) {
     throw "MakeAppx.exe was not found. Install the Windows SDK or Microsoft.Windows.SDK.BuildTools."
+}
+
+# Desktop Bridge / Store packages are expected to carry a resource index whose
+# map name comes from AppxManifest. Generate it after the manifest and assets are
+# staged so Partner Center can resolve the declared languages and visual assets.
+$makepri = Find-SdkTool "makepri.exe"
+if ($makepri) {
+    & $makepri new /pr $stage /cf "packaging\priconfig.xml" `
+        /mn (Join-Path $stage "AppxManifest.xml") `
+        /of (Join-Path $stage "resources.pri") /o | Out-Null
+    if ($LASTEXITCODE -ne 0) {
+        throw "MakePri failed while generating resources.pri."
+    }
+}
+else {
+    Write-Warning "MakePri.exe was not found; the package will not contain resources.pri. Partner Center may reject language/image resolution."
 }
 
 $suffix = if ($Mode -eq "Store") { "store" } else { "sideload" }

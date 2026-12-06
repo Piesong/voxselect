@@ -1,4 +1,4 @@
-﻿# MSIX, Microsoft Store, and signing
+# MSIX, Microsoft Store, and signing
 
 VoxSelect is a full-trust WPF desktop app. It can be distributed as:
 
@@ -59,14 +59,38 @@ First build the payload:
 powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1 -NoInstaller
 ```
 
-Then build the Store MSIX with the real identity and publisher:
+The easiest path is the interactive helper:
+
+```powershell
+.\scripts\build-store-msix.ps1
+```
+
+It asks for the three values, writes the gitignored identity file, builds the
+unsigned package, and runs the local preflight. The manual path is below.
+
+```powershell
+Copy-Item .\packaging\store-identity.example.json .\packaging\store-identity.json
+notepad .\packaging\store-identity.json
+```
+
+```json
+{
+  "identityName": "12345Piesong.VoxSelect",
+  "publisher": "CN=12345678-1234-1234-1234-123456789012",
+  "publisherDisplayName": "Piesong"
+}
+```
+
+`publisherDisplayName` is the **Publisher display name** on the Product identity
+page, not the app name. For this product it is `Piesong` according to Partner
+Center. `packaging/store-identity.json` is gitignored.
+
+Build the Store MSIX:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\packaging\make-msix.ps1 `
   -Mode Store `
-  -IdentityName "123456YourStoreIdentity" `
-  -Publisher "CN=12345678-1234-1234-1234-123456789012" `
-  -PublisherDisplayName "Piesong" `
+  -IdentityConfig .\packaging\store-identity.json `
   -Version "1.1.0"
 ```
 
@@ -79,6 +103,22 @@ dist\VoxSelect-1.1.0-x64-store.msix
 This file is intentionally unsigned. Do not install it directly on a normal
 machine; Windows will reject it. It is for Store ingestion.
 
+### 2.1 Preflight the exact errors Partner Center reports
+
+Run the local preflight before uploading:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\validate-store-package.ps1 `
+  -Msix .\dist\VoxSelect-1.1.0-x64-store.msix `
+  -IdentityName "12345Piesong.VoxSelect" `
+  -Publisher "CN=12345678-1234-1234-1234-123456789012" `
+  -PublisherDisplayName "Piesong"
+```
+
+It checks the identity, `PublisherDisplayName`, `<Resources>` languages, and every
+image referenced by the manifest. A package with the test identity will fail
+intentionally; that package must not be uploaded.
+
 ### 3. Submit
 
 1. Partner Center → your app → **Packages**.
@@ -89,11 +129,63 @@ machine; Windows will reject it. It is for Store ingestion.
    - age rating;
    - pricing (free);
    - capabilities explanation for `runFullTrust`.
-4. Submit for certification.
-5. Run the Windows App Certification Kit (WACK) if Partner Center requests it.
+4. In **Submission options / Notes for certification**, explain the
+   `runFullTrust` capability (see below).
+5. Submit for certification.
+6. Run the Windows App Certification Kit (WACK) if Partner Center requests it.
 
 Microsoft signs the package after certification. Store users get automatic
 updates through the Store.
+
+### 3.1 Why `runFullTrust` needs approval
+
+VoxSelect is WPF; it cannot run as a UWP sandbox app. The MSIX therefore declares:
+
+```xml
+<rescap:Capability Name="runFullTrust" />
+```
+
+Partner Center treats `runFullTrust` as a **restricted capability**. The first
+submission may show a warning that approval is required. Do not remove the
+capability — the app will not launch.
+
+What to do:
+
+1. Finish the submission and add a clear justification in **Notes for
+   certification** (copy the ready-to-use text from
+   [STORE_CAPABILITY_JUSTIFICATION.md](STORE_CAPABILITY_JUSTIFICATION.md)):
+   - VoxSelect is a full-trust WPF accessibility/reading utility.
+   - It needs UI Automation to read the current selection, SAPI for local
+     speech, and a per-user startup entry.
+   - It does not install services, drivers, or machine-wide components.
+2. If the submission is blocked, open a Partner Center support request /
+   restricted-capability request for your account and include:
+   - product name and Store ID;
+   - package identity name;
+   - capability `runFullTrust`;
+   - the same justification.
+3. Approval is normally account-level; later submissions should not repeat the
+   warning.
+
+Do not replace `runFullTrust` with a fake capability or an unsigned sideload
+package. Store policy requires the declaration for a Desktop Bridge/WPF package.
+
+### 3.2 Errors from the first uploaded test package
+
+The first upload of `VoxSelect-1.1.0-x64-store.msix` showed these validation
+errors. They are fixed in the current template/scripts:
+
+| Partner Center error | Cause | Fix in this repository |
+|---|---|---|
+| Cannot find `Assets\StoreLogo.png`, `Square44x44Logo.png`, `Square150x150Logo.png`, `Square310x310Logo.png`, `Wide310x150Logo.png`, `SplashScreen.png` | The first package did not pass the image/path preflight; the manifest referenced backslash paths and had no resource index | Manifest now uses forward slashes (`Assets/...`); `make-msix.ps1` refuses to pack if any required image is missing; `MakePri` adds `resources.pri`; `validate-store-package.ps1` checks every referenced image and the PRI. |
+| `PublisherDisplayName` is `VoxSelect`, but publisher display name is `Piesong` | Default template used the app name | Default is now `Piesong`; set `publisherDisplayName` in `store-identity.json`. |
+| Package must declare at least one supported language | The first template had no `<Resources>` block | `<Resources>` now declares `en-us` first plus the nine other UI languages. |
+| Package specifies an unsupported default language | Same missing/incorrect resource declaration | `en-us` is the first/default resource language; preflight verifies it. |
+| Identity/Publisher mismatch | Test identity `VoxSelect.Test` / `CN=VoxSelect Test` | Copy the exact values from Partner Center; `make-msix.ps1` refuses to build a Store package with placeholder identity unless `-AllowPlaceholder` is passed for a local test. |
+| `runFullTrust` restricted capability warning | Required by WPF | Keep it and submit the justification / approval request described above. |
+
+After changing identity, rebuild **and re-upload a new package**. Partner Center
+does not update the identity of an already uploaded package.
 
 ## GitHub sideload MSIX
 
@@ -162,7 +254,8 @@ installing the `.cer` first.
 ## Architecture and package assets
 
 The manifest template is `packaging/AppxManifest.template.xml`; tile/splash
-assets are in `packaging/Assets/`. The package contains:
+assets are in `packaging/Assets/`; `MakePri` generates `resources.pri` from
+`packaging/priconfig.xml`. The package contains:
 
 ```text
 VoxSelect.exe
@@ -171,7 +264,8 @@ README.md
 LICENSE
 THIRD-PARTY-NOTICES.md
 AppxManifest.xml
-Assets\...
+resources.pri
+Assets/...
 ```
 
 The MSIX uses the `runFullTrust` restricted capability because the app is a

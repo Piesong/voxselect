@@ -27,6 +27,7 @@ settings.json
 *.cer
 *.key
 *private*.xml
+packaging/store-identity.json
 secrets/
 
 # OS

@@ -20,10 +20,12 @@ param(
     [string]$MsixMode = "None",
     [string]$StoreIdentityName = "",
     [string]$StorePublisher = "",
-    [string]$StorePublisherDisplayName = "VoxSelect",
+    [string]$StorePublisherDisplayName = "Piesong",
+    [string]$StoreIdentityConfig = "",
     [string]$MsixArchitecture = "x64",
     [string]$MsixCertificatePath = "",
-    [switch]$MsixSelfSign
+    [switch]$MsixSelfSign,
+    [switch]$MsixAllowPlaceholder
 )
 
 $ErrorActionPreference = "Stop"
@@ -119,8 +121,10 @@ if ($MsixMode -ne "None") {
     }
     if ($StoreIdentityName) { $msixArgs.IdentityName = $StoreIdentityName }
     if ($StorePublisher) { $msixArgs.Publisher = $StorePublisher }
+    if ($StoreIdentityConfig) { $msixArgs.IdentityConfig = (Resolve-Path $StoreIdentityConfig).Path }
     if ($MsixCertificatePath) { $msixArgs.CertificatePath = (Resolve-Path $MsixCertificatePath).Path }
     if ($MsixSelfSign) { $msixArgs.SelfSign = $true }
+    if ($MsixAllowPlaceholder) { $msixArgs.AllowPlaceholder = $true }
     & "packaging\make-msix.ps1" @msixArgs
     if ($LASTEXITCODE -ne 0) { throw "MSIX packaging failed." }
 }

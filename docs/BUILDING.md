@@ -39,8 +39,7 @@ Useful switches:
 .\scripts\build.ps1 -SkipTests
 .\scripts\build.ps1 -NoInstaller
 .\scripts\build.ps1 -Version 1.1.1
-.\scripts\build.ps1 -MsixMode Store -StoreIdentityName "123StoreId" `
-  -StorePublisher "CN=PartnerCenterPublisher" -StorePublisherDisplayName "Piesong"
+.\scripts\build.ps1 -MsixMode Store -StoreIdentityConfig .\packaging\store-identity.json
 .\scripts\build.ps1 -MsixMode Sideload -MsixCertificatePath .\codesign.pfx
 .\scripts\build.ps1 -UpdatePrivateKeyPath .\dist\update-keys\voxselect-update-private.xml
 .\scripts\build.ps1 -DotnetPath .\.tools\dotnet\dotnet.exe -NuGetConfig .\.tools\NuGet.Config
@@ -113,14 +112,13 @@ first run.
 See [MSIX and Microsoft Store](MSIX_AND_STORE.md). In short:
 
 ```powershell
-# Store submission: deliberately unsigned; Microsoft signs on ingestion.
+# Store submission: fill packaging/store-identity.json first, then:
 .\packaging\make-msix.ps1 -Mode Store `
-  -IdentityName "YourStoreIdentity" -Publisher "CN=Your Partner Center DN" `
-  -PublisherDisplayName "Piesong"
+  -IdentityConfig .\packaging\store-identity.json
 
 # Sideload: sign with your own public code-signing certificate.
 .\packaging\make-msix.ps1 -Mode Sideload `
-  -IdentityName "VoxSelect.Sideload" -Publisher "CN=Your Name" `
+  -IdentityName "VoxSelect.Sideload" -Publisher "CN=<certificate subject>" `
   -CertificatePath .\codesign.pfx
 ```
 

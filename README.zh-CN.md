@@ -140,13 +140,13 @@ powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1
 # 只跑测试
 powershell -ExecutionPolicy Bypass -File .\scripts\test.ps1
 
-# 可选：未签名的商店提交 MSIX
+# 可选：先从 Partner Center 填好 packaging/store-identity.json，再构建商店 MSIX
 powershell -ExecutionPolicy Bypass -File .\packaging\make-msix.ps1 `
-  -Mode Store -IdentityName "你的商店标识" -Publisher "CN=你的发布者 DN"
+  -Mode Store -IdentityConfig .\packaging\store-identity.json
 
 # 可选：用公共代码签名证书签署侧载 MSIX
 powershell -ExecutionPolicy Bypass -File .\packaging\make-msix.ps1 `
-  -Mode Sideload -IdentityName "VoxSelect.Sideload" -Publisher "CN=你的名称" `
+  -Mode Sideload -IdentityName "VoxSelect.Sideload" -Publisher "CN=<证书主题>" `
   -CertificatePath .\codesign.pfx
 ```
 
