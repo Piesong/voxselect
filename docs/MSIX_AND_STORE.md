@@ -255,7 +255,9 @@ installing the `.cer` first.
 
 The manifest template is `packaging/AppxManifest.template.xml`; tile/splash
 assets are in `packaging/Assets/`; `MakePri` generates `resources.pri` from
-`packaging/priconfig.xml`. The package contains:
+`packaging/priconfig.xml`. The PRI resource-map name is the **full package name**
+(`Name_Version_Architecture__PublisherId`), computed from the identity and
+Publisher DN, so it matches what WACK expects. The package contains:
 
 ```text
 VoxSelect.exe

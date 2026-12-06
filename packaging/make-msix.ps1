@@ -143,13 +143,44 @@ if (-not $makeappx) {
     throw "MakeAppx.exe was not found. Install the Windows SDK or Microsoft.Windows.SDK.BuildTools."
 }
 
-# Desktop Bridge / Store packages are expected to carry a resource index whose
-# map name comes from AppxManifest. Generate it after the manifest and assets are
-# staged so Partner Center can resolve the declared languages and visual assets.
+# Desktop Bridge / Store packages are expected to carry a resources.pri whose
+# resource map name is the full package name. Compute the PublisherId with the
+# documented Crockford-base32/SHA-256 algorithm so the name matches MakeAppx.
+function Get-PublisherId([string]$publisher) {
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+    try {
+        $hash = $sha.ComputeHash([System.Text.Encoding]::Unicode.GetBytes($publisher))
+    }
+    finally {
+        $sha.Dispose()
+    }
+
+    $alphabet = "0123456789abcdefghjkmnpqrstvwxyz"
+    $builder = New-Object System.Text.StringBuilder
+    $buffer = 0
+    $bits = 0
+    foreach ($byte in $hash[0..7]) {
+        $buffer = ($buffer -shl 8) -bor $byte
+        $bits += 8
+        while ($bits -ge 5) {
+            $bits -= 5
+            [void]$builder.Append($alphabet[($buffer -shr $bits) -band 31])
+        }
+    }
+    if ($bits -gt 0) {
+        [void]$builder.Append($alphabet[($buffer -shl (5 - $bits)) -band 31])
+    }
+    return $builder.ToString()
+}
+
+$publisherId = Get-PublisherId $Publisher
+$packageFullName = "$IdentityName`_$packageVersion`_$Architecture`__$publisherId"
+Write-Host "Package full name: $packageFullName" -ForegroundColor DarkGray
+
 $makepri = Find-SdkTool "makepri.exe"
 if ($makepri) {
     & $makepri new /pr $stage /cf "packaging\priconfig.xml" `
-        /mn (Join-Path $stage "AppxManifest.xml") `
+        /in $packageFullName `
         /of (Join-Path $stage "resources.pri") /o | Out-Null
     if ($LASTEXITCODE -ne 0) {
         throw "MakePri failed while generating resources.pri."
