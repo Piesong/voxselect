@@ -154,13 +154,8 @@ powershell -ExecutionPolicy Bypass -File .\scripts\test.ps1
 
 VoxSelect 完全免费，使用 MIT 许可证。如果它为你节省了时间，欢迎支持开发：
 
-- **GitHub Sponsors：** https://github.com/sponsors/YOUR_GITHUB_USERNAME
-- **项目仓库：** https://github.com/YOUR_GITHUB_USERNAME/voxselect
-
-> 发布你自己的版本前，请把 `Branding.cs`、`README.md`、`README.zh-CN.md`、
-> `docs/GITHUB_ABOUT.md`、`.github/ISSUE_TEMPLATE/config.yml` 和
-> `installer/VoxSelect.iss` 中的 `YOUR_GITHUB_USERNAME` 替换为你的 GitHub 用户名。详细步骤见
-> [GitHub 发布流程](docs/GITHUB_UPLOAD_GUIDE.md)。
+- **赞助开发者：** https://ko-fi.com/piesong
+- **项目仓库：** https://github.com/Piesong/voxselect
 
 ## 许可证
 

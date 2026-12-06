@@ -33,8 +33,8 @@ portable ZIP or the per-user installer that never asks for administrator rights.
 VoxSelect is free and open source. If it saves you time, you can support its
 development:
 
-- GitHub Sponsors: https://github.com/sponsors/YOUR_GITHUB_USERNAME
-- Repository: https://github.com/YOUR_GITHUB_USERNAME/voxselect
+- Sponsors: https://ko-fi.com/piesong
+- Repository: https://github.com/Piesong/voxselect
 ```
 
 Replace the placeholder before publishing. GitHub's About field is plain text;

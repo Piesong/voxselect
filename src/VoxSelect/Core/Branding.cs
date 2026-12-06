@@ -14,11 +14,11 @@ public static class Branding
     public static string Version { get; } = ReadVersion();
 
     // PERSONALIZE BEFORE PUBLISHING: your GitHub account and repository.
-    public const string GitHubOwner = "YOUR_GITHUB_USERNAME";
+    public const string GitHubOwner = "Piesong";
     public const string GitHubRepo = "voxselect";
 
     // PERSONALIZE BEFORE PUBLISHING: your real sponsorship page (GitHub Sponsors, Ko-fi, etc.).
-    public const string DonateUrl = "https://github.com/sponsors/YOUR_GITHUB_USERNAME";
+    public const string DonateUrl = "https://ko-fi.com/piesong";
 
     public const string LicenseName = "MIT";
 

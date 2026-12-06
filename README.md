@@ -182,13 +182,8 @@ privacy-preserving.
 VoxSelect is free and MIT-licensed. If it saves you time, you can support its
 development:
 
-- **GitHub Sponsors:** https://github.com/sponsors/YOUR_GITHUB_USERNAME
-- **Repository:** https://github.com/YOUR_GITHUB_USERNAME/voxselect
-
-> Before publishing your fork, replace `YOUR_GITHUB_USERNAME` in `Branding.cs`,
-> `README.md`, `README.zh-CN.md`, `docs/GITHUB_ABOUT.md`,
-> `.github/ISSUE_TEMPLATE/config.yml`, and `installer/VoxSelect.iss`. See the
-> [GitHub publishing guide](docs/GITHUB_UPLOAD_GUIDE.md).
+- **Sponsors:** https://ko-fi.com/piesong
+- **Repository:** https://github.com/Piesong/voxselect
 
 ## License
 

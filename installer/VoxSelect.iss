@@ -8,7 +8,7 @@
 
 #define MyAppName "VoxSelect"
 #define MyAppPublisher "VoxSelect contributors"
-#define MyAppURL "https://github.com/YOUR_GITHUB_USERNAME/voxselect"
+#define MyAppURL "https://github.com/Piesong/voxselect"
 #define MyAppExeName "VoxSelect.exe"
 
 [Setup]
