@@ -15,12 +15,13 @@ public sealed class ReadingProfile
 
 public sealed class AppSettings
 {
-    public const int CurrentSchemaVersion = 1;
+    public const int CurrentSchemaVersion = 2;
 
     public int SchemaVersion { get; set; } = CurrentSchemaVersion;
     public bool Enabled { get; set; } = true;
     public string ReadHotkey { get; set; } = "Ctrl+Alt+S";
     public string StopHotkey { get; set; } = "Ctrl+Alt+X";
+    public string NextVoiceHotkey { get; set; } = "Ctrl+Alt+L";
     public bool ClipboardFallback { get; set; } = true;
     public bool AutoCheckUpdates { get; set; } = true;
     public string LastUpdateCheckUtc { get; set; } = string.Empty;
@@ -29,6 +30,7 @@ public sealed class AppSettings
     public bool StartMinimized { get; set; } = true;
     public string UiLanguage { get; set; } = "system";
     public string SelectedVoice { get; set; } = string.Empty;
+    public Dictionary<string, string> VoiceByCulture { get; set; } = new(StringComparer.OrdinalIgnoreCase);
     public Dictionary<string, ReadingProfile> Profiles { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>
@@ -39,6 +41,7 @@ public sealed class AppSettings
         SchemaVersion = CurrentSchemaVersion;
         ReadHotkey = NormalizeHotkey(ReadHotkey, "Ctrl+Alt+S");
         StopHotkey = NormalizeHotkey(StopHotkey, "Ctrl+Alt+X");
+        NextVoiceHotkey = NormalizeHotkey(NextVoiceHotkey, "Ctrl+Alt+L");
         if (string.Equals(ReadHotkey, StopHotkey, StringComparison.OrdinalIgnoreCase))
         {
             StopHotkey = "Ctrl+Alt+X";
@@ -48,8 +51,36 @@ public sealed class AppSettings
             }
         }
 
-        UiLanguage = UiLanguage is "en-US" or "zh-CN" ? UiLanguage : "system";
+        if (string.Equals(NextVoiceHotkey, ReadHotkey, StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(NextVoiceHotkey, StopHotkey, StringComparison.OrdinalIgnoreCase))
+        {
+            NextVoiceHotkey = "Ctrl+Alt+L";
+            if (string.Equals(NextVoiceHotkey, ReadHotkey, StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(NextVoiceHotkey, StopHotkey, StringComparison.OrdinalIgnoreCase))
+            {
+                NextVoiceHotkey = "Ctrl+Shift+L";
+            }
+        }
+
+        UiLanguage = LanguageCatalog.IsSupported(UiLanguage) ? UiLanguage : "system";
         SelectedVoice = Truncate(SelectedVoice, 300);
+
+        var voiceByCulture = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        if (VoiceByCulture != null)
+        {
+            foreach (var pair in VoiceByCulture.Take(64))
+            {
+                if (string.IsNullOrWhiteSpace(pair.Key) || pair.Key.Length > 32 ||
+                    string.IsNullOrWhiteSpace(pair.Value) || pair.Value.Length > 300)
+                {
+                    continue;
+                }
+
+                voiceByCulture[pair.Key.Trim()] = pair.Value.Trim();
+            }
+        }
+
+        VoiceByCulture = voiceByCulture;
 
         var profiles = new Dictionary<string, ReadingProfile>(StringComparer.OrdinalIgnoreCase);
         if (Profiles != null)
@@ -104,6 +135,26 @@ public sealed class AppSettings
             Pitch = Clamp(pitch, -10, 10),
             Volume = Clamp(volume, 0, 100)
         };
+    }
+
+    public string GetVoiceForCulture(string cultureName)
+    {
+        if (string.IsNullOrWhiteSpace(cultureName))
+        {
+            return string.Empty;
+        }
+
+        return VoiceByCulture.TryGetValue(cultureName, out var name) ? name : string.Empty;
+    }
+
+    public void SetVoiceForCulture(string cultureName, string voiceName)
+    {
+        if (string.IsNullOrWhiteSpace(cultureName) || string.IsNullOrWhiteSpace(voiceName))
+        {
+            return;
+        }
+
+        VoiceByCulture[cultureName] = voiceName;
     }
 
     private static string NormalizeHotkey(string value, string fallback) =>

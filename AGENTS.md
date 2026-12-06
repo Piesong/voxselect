@@ -15,6 +15,10 @@ packages. Portable and no-UAC per-user installer.
 # Build + tests + portable zip + installer
 powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1
 
+# Optional MSIX (unsigned Store submission, signed sideload)
+powershell -ExecutionPolicy Bypass -File .\packaging\make-msix.ps1 -Mode Store `
+  -IdentityName "StoreIdentity" -Publisher "CN=PartnerCenterPublisher"
+
 # Tests only
 powershell -ExecutionPolicy Bypass -File .\scripts\test.ps1
 
@@ -42,13 +46,17 @@ Local-only toolchain used during development (ignored by git):
 | Hotkeys | `Services/HotkeyService.cs` |
 | Tray menu | `Services/TrayService.cs` |
 | Theme / localization | `Services/ThemeService.cs`, `LocalizationService.cs` |
-| Update check | `Services/UpdateService.cs` |
+| Supported UI languages | `Core/LanguageCatalog.cs` |
+| Update check and signed manifest | `Services/UpdateService.cs`, `Core/ReleaseManifest.cs` |
+| Contributors/sponsors data | `Core/Credits.cs` |
 | Main state and commands | `ViewModels/MainViewModel.cs` |
 | UI | `Views/*.xaml`, `Themes/Controls.xaml` |
-| Strings | `Assets/Localization/en-US.json`, `zh-CN.json` |
+| Strings | `Assets/Localization/*.json` (10 languages) |
 | Tests | `tests/VoxSelect.Tests/Program.cs` |
-| Installer | `installer/VoxSelect.iss` |
-| Release scripts | `scripts/build.ps1` |
+| Installer | `installer/VoxSelect.iss`, `installer/languages/` |
+| Release scripts | `scripts/build.ps1`, `scripts/create-release-manifest.ps1` |
+| MSIX | `packaging/AppxManifest.template.xml`, `packaging/make-msix.ps1` |
+| Store/signing docs | `docs/MSIX_AND_STORE.md`, `docs/UPDATE_MANIFEST.md` |
 
 ## Invariants — do not break
 
@@ -64,8 +72,9 @@ Local-only toolchain used during development (ignored by git):
    backup is impossible, do not touch it.
 6. **Settings are untrusted.** `AppSettings.Normalize()` clamps/validates. Keep
    atomic save + `.bak` recovery.
-7. **Every UI string exists in both `en-US.json` and `zh-CN.json`.** The test
-   harness fails on key mismatch.
+7. **Every UI string exists in all ten locale files.** The test harness fails on
+   any key mismatch across `Assets/Localization/*.json`. Do not add an English
+   key without translating it, or explicitly accepting fallback for all locales.
 8. **No auto-download/execute of updates.** The updater may only check the
    GitHub API and open a validated HTTPS release page.
 9. **Only `RegisterHotKey`** for shortcuts. No low-level keyboard hook.
@@ -76,7 +85,8 @@ Local-only toolchain used during development (ignored by git):
 
 1. Add the field to `AppSettings` and clamp it in `Normalize()`.
 2. Add the property + save call to `MainViewModel`.
-3. Add a `DynamicResource` string key to both JSON files.
+3. Add a `DynamicResource` string key to every locale file in
+   `Assets/Localization/` (the test harness enforces parity).
 4. Add the control to the relevant page; use existing `Card`, `SettingTitleStyle`,
    `SettingDescriptionStyle`, `ToggleSwitchStyle`, `FluentSliderStyle`.
 5. Add a test if the value is parsed/clamped/persisted.
@@ -110,7 +120,8 @@ settings JSON. Keep the `ReadingProfile` contract (rate/pitch/volume per culture
 
 ## Personalization before publishing
 
-Replace `YOUR_GITHUB_USERNAME` in `Branding.cs`, both READMEs,
-`docs/GITHUB_ABOUT.md`, `.github/ISSUE_TEMPLATE/config.yml`, and
-`installer/VoxSelect.iss`; replace the donation URL in `Branding.cs` and the
-READMEs. See `docs/GITHUB_UPLOAD_GUIDE.md`.
+The repository is already personalized for `Piesong/voxselect` and Ko-fi
+(`https://ko-fi.com/piesong`). Preserve those values. If you fork or rebrand,
+update `Branding.cs`, both READMEs, `docs/GITHUB_ABOUT.md`,
+`.github/ISSUE_TEMPLATE/config.yml`, `installer/VoxSelect.iss`, the contribution
+links, and the Store identity. See `docs/GITHUB_UPLOAD_GUIDE.md`.

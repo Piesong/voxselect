@@ -20,6 +20,11 @@ public static class Branding
     // PERSONALIZE BEFORE PUBLISHING: your real sponsorship page (GitHub Sponsors, Ko-fi, etc.).
     public const string DonateUrl = "https://ko-fi.com/piesong";
 
+    // Optional RSA public key XML for update-manifest.sig verification.
+    // Generate a key pair with scripts\generate-update-key.ps1 and paste the public key here.
+    // Leave empty to disable detached-manifest verification.
+    public const string UpdateManifestPublicKeyXml = "";
+
     public const string LicenseName = "MIT";
 
     public static string GitHubUrl => $"https://github.com/{GitHubOwner}/{GitHubRepo}";

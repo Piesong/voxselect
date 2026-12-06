@@ -17,6 +17,8 @@ namespace VoxSelect.Services;
 public sealed class UpdateService : IDisposable
 {
     private const int MaxResponseBytes = 256 * 1024;
+    private const int MaxManifestBytes = 64 * 1024;
+    private const int MaxSignatureBytes = 16 * 1024;
     private readonly ILogService _log;
     private readonly HttpClient _client;
     private readonly bool _ownsClient;
@@ -86,6 +88,7 @@ public sealed class UpdateService : IDisposable
             }
 
             var version = tag.TrimStart('v', 'V');
+            var manifest = await TryReadManifestAsync(data, version, cancellationToken).ConfigureAwait(false);
             return UpdateCheckResult.Available(new UpdateInfo
             {
                 Version = version,
@@ -95,7 +98,10 @@ public sealed class UpdateService : IDisposable
                 ReleaseUrl = releaseUri.AbsoluteUri,
                 PublishedAt = DateTimeOffset.TryParse(GetString(data, "published_at"), out var published)
                     ? published
-                    : null
+                    : null,
+                ManifestVerified = manifest.Verified,
+                ManifestError = manifest.Error,
+                AssetHashes = manifest.Assets
             });
         }
         catch (OperationCanceledException)
@@ -107,6 +113,160 @@ public sealed class UpdateService : IDisposable
             _log.Warn("Update check failed.", ex);
             return UpdateCheckResult.Failed("Could not reach the release server.");
         }
+    }
+
+    private async Task<ManifestResult> TryReadManifestAsync(
+        IReadOnlyDictionary<string, object> release,
+        string version,
+        CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrWhiteSpace(Branding.UpdateManifestPublicKeyXml))
+        {
+            return new ManifestResult(false, null, null);
+        }
+
+        try
+        {
+            var assets = GetAssets(release);
+            if (!assets.TryGetValue("update-manifest.json", out var manifestUrl) ||
+                !assets.TryGetValue("update-manifest.sig", out var signatureUrl))
+            {
+                return new ManifestResult(false, "Signed update manifest is missing.", null);
+            }
+
+            if (!IsAllowedAssetUrl(manifestUrl) || !IsAllowedAssetUrl(signatureUrl))
+            {
+                return new ManifestResult(false, "Update manifest URL was not trusted.", null);
+            }
+
+            var manifestBytes = await DownloadLimitedAsync(manifestUrl, MaxManifestBytes, cancellationToken)
+                .ConfigureAwait(false);
+            var signatureText = await DownloadStringLimitedAsync(signatureUrl, MaxSignatureBytes, cancellationToken)
+                .ConfigureAwait(false);
+            byte[] signature;
+            try
+            {
+                signature = Convert.FromBase64String(signatureText.Trim());
+            }
+            catch (FormatException)
+            {
+                return new ManifestResult(false, "Update manifest signature was not valid base64.", null);
+            }
+
+            if (!ReleaseManifestVerifier.Verify(manifestBytes, signature, Branding.UpdateManifestPublicKeyXml))
+            {
+                return new ManifestResult(false, "Update manifest signature verification failed.", null);
+            }
+
+            var manifest = _serializer.Deserialize<ReleaseManifest>(Encoding.UTF8.GetString(manifestBytes));
+            if (manifest == null ||
+                !string.Equals(manifest.Version.TrimStart('v', 'V'), version, StringComparison.OrdinalIgnoreCase))
+            {
+                return new ManifestResult(false, "Update manifest version did not match the release.", null);
+            }
+
+            _log.Info("Signed update manifest verified.");
+            return new ManifestResult(
+                true,
+                null,
+                new Dictionary<string, string>(manifest.Assets, StringComparer.OrdinalIgnoreCase));
+        }
+        catch (Exception ex)
+        {
+            _log.Warn("Could not verify the signed update manifest.", ex);
+            return new ManifestResult(false, "Update manifest could not be verified.", null);
+        }
+    }
+
+    private static Dictionary<string, string> GetAssets(IReadOnlyDictionary<string, object> release)
+    {
+        var result = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        if (!release.TryGetValue("assets", out var value) || value is not object[] assets)
+        {
+            return result;
+        }
+
+        foreach (var item in assets)
+        {
+            if (item is not Dictionary<string, object> asset)
+            {
+                continue;
+            }
+
+            var name = asset.TryGetValue("name", out var nameValue) ? nameValue as string : null;
+            var url = asset.TryGetValue("browser_download_url", out var urlValue) ? urlValue as string : null;
+            if (!string.IsNullOrWhiteSpace(name) && !string.IsNullOrWhiteSpace(url))
+            {
+                result[name!] = url!;
+            }
+        }
+
+        return result;
+    }
+
+    private static bool IsAllowedAssetUrl(string value)
+    {
+        if (!Uri.TryCreate(value, UriKind.Absolute, out var uri) ||
+            uri.Scheme != Uri.UriSchemeHttps)
+        {
+            return false;
+        }
+
+        return uri.Host.Equals("github.com", StringComparison.OrdinalIgnoreCase) ||
+               uri.Host.EndsWith(".githubusercontent.com", StringComparison.OrdinalIgnoreCase);
+    }
+
+    private async Task<byte[]> DownloadLimitedAsync(
+        string url,
+        int maxBytes,
+        CancellationToken cancellationToken)
+    {
+        using var response = await _client
+            .GetAsync(url, HttpCompletionOption.ResponseHeadersRead, cancellationToken)
+            .ConfigureAwait(false);
+        if (!response.IsSuccessStatusCode)
+        {
+            throw new InvalidDataException("Manifest download failed with HTTP " + (int)response.StatusCode + ".");
+        }
+
+        using var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+        using var memory = new MemoryStream();
+        var buffer = new byte[4096];
+        while (true)
+        {
+            var read = await stream.ReadAsync(buffer, 0, buffer.Length, cancellationToken).ConfigureAwait(false);
+            if (read == 0)
+            {
+                break;
+            }
+            if (memory.Length + read > maxBytes)
+            {
+                throw new InvalidDataException("Manifest response was too large.");
+            }
+            memory.Write(buffer, 0, read);
+        }
+
+        return memory.ToArray();
+    }
+
+    private async Task<string> DownloadStringLimitedAsync(
+        string url,
+        int maxBytes,
+        CancellationToken cancellationToken) =>
+        Encoding.UTF8.GetString(await DownloadLimitedAsync(url, maxBytes, cancellationToken).ConfigureAwait(false));
+
+    private readonly struct ManifestResult
+    {
+        public ManifestResult(bool verified, string? error, IReadOnlyDictionary<string, string>? assets)
+        {
+            Verified = verified;
+            Error = error;
+            Assets = assets;
+        }
+
+        public bool Verified { get; }
+        public string? Error { get; }
+        public IReadOnlyDictionary<string, string>? Assets { get; }
     }
 
     private static async Task<string> ReadLimitedAsync(HttpResponseMessage response, CancellationToken cancellationToken)

@@ -113,6 +113,7 @@ public partial class App : Application
         _hotkeys = new HotkeyService(_log!);
         _hotkeys.ReadPressed += (_, _) => _ = SafeReadSelectionAsync();
         _hotkeys.StopPressed += (_, _) => _tts?.Stop();
+        _hotkeys.NextVoicePressed += (_, _) => _viewModel?.NextVoice();
         _startup = new StartupService();
         _shell = new ShellService(_log!);
         _updates = new UpdateService(_log!);
@@ -131,6 +132,7 @@ public partial class App : Application
             _log!,
             System.Diagnostics.Process.GetCurrentProcess().MainModule?.FileName ?? string.Empty,
             SafeReadSelectionAsync,
+            SafeReadClipboardAsync,
             () => _tts?.Stop(),
             ExitApplication);
 
@@ -141,6 +143,8 @@ public partial class App : Application
         _tray = new TrayService(_log!, _loc);
         _tray.ToggleEnabledRequested += (_, _) => _viewModel.IsReadingEnabled = !_viewModel.IsReadingEnabled;
         _tray.SpeakRequested += (_, _) => _ = SafeReadSelectionAsync();
+        _tray.ReadClipboardRequested += (_, _) => _ = SafeReadClipboardAsync();
+        _tray.NextVoiceRequested += (_, _) => _viewModel.NextVoice();
         _tray.StopRequested += (_, _) => _tts?.Stop();
         _tray.SettingsRequested += (_, _) => ShowSettings();
         _tray.CheckUpdatesRequested += (_, _) =>
@@ -186,6 +190,70 @@ public partial class App : Application
             _log?.Error("Reading the selection failed.", ex);
             _viewModel?.SetStatus(_loc?.Get("L.Status.Error") ?? "Something went wrong");
         }
+    }
+
+    private async Task SafeReadClipboardAsync()
+    {
+        try
+        {
+            await ReadClipboardAsync().ConfigureAwait(true);
+        }
+        catch (Exception ex)
+        {
+            _log?.Error("Reading the clipboard failed.", ex);
+            _viewModel?.SetStatus(_loc?.Get("L.Status.Error") ?? "Something went wrong");
+        }
+    }
+
+    private Task ReadClipboardAsync()
+    {
+        if (_viewModel == null || _tts == null || _settings == null)
+        {
+            return Task.CompletedTask;
+        }
+
+        if (!_settings.Enabled)
+        {
+            _viewModel.SetStatus(_loc!.Get("L.Status.Disabled"));
+            return Task.CompletedTask;
+        }
+
+        string? text = null;
+        try
+        {
+            if (Clipboard.ContainsText(TextDataFormat.UnicodeText))
+            {
+                text = Clipboard.GetText(TextDataFormat.UnicodeText);
+            }
+            else if (Clipboard.ContainsText())
+            {
+                text = Clipboard.GetText();
+            }
+        }
+        catch (Exception ex)
+        {
+            _log?.Warn("Could not read clipboard text.", ex);
+        }
+
+        var sanitized = SsmlBuilder.Sanitize(text, SsmlBuilder.MaxTextLength);
+        if (sanitized.Length == 0)
+        {
+            _viewModel.SetStatus(_loc!.Get("L.Status.ClipboardEmpty"));
+            return Task.CompletedTask;
+        }
+
+        _tts.Stop();
+        if (_viewModel.SelectedVoice != null)
+        {
+            _tts.SelectVoice(_viewModel.SelectedVoice.Name);
+        }
+        _tts.Configure(_viewModel.CurrentProfile);
+        if (!_tts.Speak(sanitized))
+        {
+            _viewModel.SetStatus(_loc!.Get("L.Status.Error"));
+        }
+
+        return Task.CompletedTask;
     }
 
     private async Task ReadSelectionAsync()

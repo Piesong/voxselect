@@ -25,6 +25,9 @@ src/VoxSelect/
     HotkeyGesture.cs           Strict shortcut parsing/formatting
     SsmlBuilder.cs             Escaped SSML, chunking, pitch mapping
     VersionComparer.cs         Update version comparison
+    LanguageCatalog.cs         Supported UI languages and culture metadata
+    Credits.cs                 Contributor/sponsor data for the Credits page
+    ReleaseManifest.cs         Detached RSA-SHA256 update-manifest verifier
     LogService.cs              Rolling logs, crash reports
     NativeMethods.cs           Small user32/dwmapi P/Invoke surface
   Services/
@@ -37,17 +40,18 @@ src/VoxSelect/
     StartupService.cs          HKCU Run entry
     ThemeService.cs            Light/dark/high-contrast resources, accent, DWM chrome
     LocalizationService.cs     Embedded JSON -> WPF DynamicResource dictionaries
-    UpdateService.cs           GitHub Releases API check
+    UpdateService.cs           GitHub Releases API check + signed manifest assets
     DiagnosticsService.cs      Logs + environment archive
-    ShellService.cs            HTTPS/folder opening
+    ShellService.cs            HTTPS/folder/settings opening
   ViewModels/                  Presentation state and commands
-  Views/                       SettingsWindow + five pages
+  Views/                       SettingsWindow + six pages (incl. Credits)
   Controls/                    HotkeyBox
   Themes/                      Colors and reusable Fluent styles
-  Assets/                      Icon + en-US/zh-CN string tables
+  Assets/                      Icon + ten localized string tables
 tests/VoxSelect.Tests/         Dependency-free console test harness
-installer/VoxSelect.iss        No-UAC per-user Inno Setup script
-scripts/                       Bootstrap, build, test, icon generation
+installer/VoxSelect.iss        No-UAC per-user Inno Setup script + 10 languages
+packaging/                     MSIX manifest, tile assets, MakeAppx/SignTool script
+scripts/                       Bootstrap, build, test, signing, update manifest
 ```
 
 ## Runtime structure
@@ -66,7 +70,7 @@ App (composition root)
  ├─ UpdateService ── GitHub API
  ├─ DiagnosticsService
  ├─ TrayService
- └─ MainViewModel ── SettingsWindow (5 pages)
+ └─ MainViewModel ── SettingsWindow (6 pages)
 ```
 
 The composition root is `App.xaml.cs`. The window has no service-locator and
@@ -108,23 +112,61 @@ the active profile and schedules a debounced save. Saving is atomic (temp file,
 `File.Replace`, `.bak`), and a corrupt file is quarantined and recovered from the
 backup when possible.
 
-### Localization and theme
+### Localization, fonts, and RTL
 
-- Localization JSON is embedded as WPF resources. `LocalizationService` merges a
+- Ten JSON tables are embedded as WPF resources. `LocalizationService` merges a
   `ResourceDictionary` with `L.*` keys; XAML uses `{DynamicResource L.Key}`.
   Language changes update the resource dictionary live.
+- The language picker is a stable `LanguageOption` list; the system entry's label
+  is updated in place, so `SelectedValue` is not reset when the language changes.
+- `LanguageCatalog` is the single list of supported codes. `Resolve` maps system
+  cultures (including `zh-Hant`) to a supported code.
+- Font stacks are language-specific: Microsoft YaHei UI for Chinese, Yu Gothic UI
+  for Japanese, Segoe UI/Tahoma for Arabic, and Segoe UI Variable for Latin.
+  They are exposed as `AppFont`/`DisplayFont` dynamic resources with ClearType.
+- Arabic sets `FlowDirection=RightToLeft` on the settings window and mirrors the
+  tray menu; native-language names stay in the picker.
 - `ThemeService` reads `AppsUseLightTheme`, merges `Light.xaml`/`Dark.xaml`, and
   computes accessible accent brushes. It also sets DWM dark-titlebar and rounded
   corner attributes. `SystemEvents.UserPreferenceChanged` triggers a live update.
 - High contrast falls back to `SystemColors` resources.
 
-### Update check
+### Reading-language switch
+
+`NextVoiceHotkey` is a third `RegisterHotKey` binding. `MainViewModel.NextVoice`
+collects the distinct cultures of installed voices, chooses the next one, restores
+`VoiceByCulture[culture]` when possible, and applies that culture's
+`ReadingProfile`. It never installs a voice or changes the UI language.
+
+### Microsoft voice discovery
+
+`MicrosoftVoiceCatalog` lists common Microsoft SAPI voices with culture metadata.
+`RefreshVoices` appends catalog entries that are not installed as `IsInstallable`
+options. Selecting one opens `ms-settings:speech`; Windows owns the download and
+license. The app never injects or extracts voice files.
+
+### Update check and signed manifest
 
 `UpdateService` performs one HTTPS GET to the GitHub Releases API with a 12-second
 timeout and a 256 KB response cap. It validates the release URL host/path and
 only accepts stable releases. VoxSelect never downloads or executes an update;
 the UI opens the release page in the default browser. The check can run manually
 or at most once per 24 hours at startup.
+
+When `Branding.UpdateManifestPublicKeyXml` is configured, the service also
+downloads `update-manifest.json` and `update-manifest.sig` from the same release,
+verifies the detached RSA-SHA256 signature over the exact manifest bytes, checks
+the version, and exposes the asset SHA-256 dictionary. A missing/invalid manifest
+does not block the ordinary release-page flow; it only marks the result
+unverified. See [UPDATE_MANIFEST.md](UPDATE_MANIFEST.md).
+
+### MSIX packaging
+
+`packaging/make-msix.ps1` stages the built payload plus `packaging/Assets`, fills
+`AppxManifest.template.xml`, and calls `MakeAppx`. `-Mode Store` leaves the
+package unsigned for Partner Center ingestion; `-Mode Sideload` signs with a
+provided PFX or a throwaway test certificate. The Store and sideload identities
+are intentionally different. See [MSIX_AND_STORE.md](MSIX_AND_STORE.md).
 
 ### Shutdown and crash handling
 
@@ -187,7 +229,8 @@ split. Do not put Windows-only P/Invoke in `Core/` models or view models.
 
 - Read `AGENTS.md` first; it contains the compact map and invariants.
 - Prefer adding a small service + a test over touching `App.xaml.cs`.
-- Add every user-visible string to **both** `en-US.json` and `zh-CN.json`.
+- Add every user-visible string to **all ten** locale files; the test harness
+  enforces exact key parity.
 - Do not log selection text, clipboard text, or full settings contents.
 - Do not add a runtime NuGet package without updating `THIRD-PARTY-NOTICES.md`
   and this document.

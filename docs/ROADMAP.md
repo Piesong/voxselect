@@ -3,7 +3,7 @@
 The roadmap is directional, not a promise. Security and accessibility fixes take
 priority over new features.
 
-## v1.0 — Windows foundation (current)
+## v1.0 — Windows foundation (released)
 
 - [x] WPF Fluent settings window with five pages
 - [x] Global read/stop shortcuts with capture and conflict handling
@@ -17,16 +17,39 @@ priority over new features.
 - [x] Logs, crash reports, diagnostics export
 - [x] Dependency-free test harness and release scripts
 
-## v1.1 — Release hardening
+## v1.1 — Release hardening (current)
 
-- [ ] Code-sign the executable and installer
-- [ ] Signed update manifest with SHA-256 verification (still user-initiated)
-- [ ] More UI languages (Japanese, German, Spanish, Traditional Chinese)
-- [ ] Read-selected-text from browser PDF viewers and Electron apps: improve UIA
-      coverage before falling back to the clipboard
-- [ ] Optional “read clipboard now” action for apps with no selection
-- [ ] Automated UI smoke test on a Windows 11 VM
-- [ ] Accessibility audit (Narrator, keyboard-only flow, high contrast)
+- [x] More UI languages: Traditional Chinese, Japanese, German, Spanish,
+      French, Polish, Czech, Arabic (with RTL).
+- [x] Localized tray menu, installer languages, and no English leaks in the
+      English UI.
+- [x] High-DPI Chinese font stack (Microsoft YaHei UI + ClearType).
+- [x] Third global shortcut to switch reading voice/language; per-culture voice
+      memory.
+- [x] Microsoft voice discovery with an official Windows Settings install flow.
+- [x] Credits page for contributors and sponsors.
+- [x] “Read clipboard now” tray action.
+- [x] UIA document fallback for Chromium/Electron/PDF-style apps.
+- [x] Signed update manifest with SHA-256 asset hashes.
+- [x] MSIX packaging and Microsoft Store submission workflow.
+- [x] UI smoke-test script and accessibility audit documentation.
+- [ ] Code-sign the EXE/installer with a public certificate (requires a
+      certificate purchase; MSIX Store signing is separate).
+- [ ] Full manual PDF/Electron validation across Acrobat, Edge, Chrome, VS Code.
+- [ ] Automated UI smoke test on a Windows 11 VM in CI (desktop automation is
+      not available on standard headless runners).
+
+## v1.2 — Distribution and polish
+
+- [ ] Signed sideload MSIX with a public certificate (not self-signed).
+- [ ] MSIX `.msixbundle` for x64 + ARM64.
+- [ ] Store `windows.startupTask` instead of the HKCU Run key inside MSIX.
+- [ ] More languages: Portuguese, Italian, Korean, Russian, Turkish.
+- [ ] Optional auto language detection (offline heuristic) in addition to the
+      switch shortcut.
+- [ ] Download + verify update asset, still user-initiated and never executed.
+- [ ] Accessibility fixes from the Narrator audit.
+- [ ] Automated desktop smoke test on a self-hosted Windows 11 runner.
 
 ## v2.0 — Cross-platform core
 

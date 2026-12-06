@@ -11,57 +11,87 @@ Windows. No telemetry, no account, no reading history.
 [![.NET Framework 4.8](https://img.shields.io/badge/.NET%20Framework-4.8-512BD4)](https://dotnet.microsoft.com/download/dotnet-framework)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![No telemetry](https://img.shields.io/badge/telemetry-none-success)](docs/PRIVACY.md)
+[![MSIX ready](https://img.shields.io/badge/MSIX-Store%20%2B%20sideload-0078D4)](docs/MSIX_AND_STORE.md)
 
 [简体中文](README.zh-CN.md)
 
-![VoxSelect General settings](docs/assets/ui-general-en-1440.png)
+![VoxSelect General settings](docs/assets/v11-general-en-1400.png)
 
 <details>
 <summary>More screenshots</summary>
 
 | Reading | Shortcuts |
 |---|---|
-| ![Reading](docs/assets/ui-reading-1440.png) | ![Shortcuts](docs/assets/ui-shortcuts-1440.png) |
+| ![Reading](docs/assets/v11-reading-1400.png) | ![Shortcuts](docs/assets/v11-shortcuts-1400.png) |
 
-| Updates | About |
+| Updates | Credits |
 |---|---|
-| ![Updates](docs/assets/ui-updates-1440.png) | ![About](docs/assets/ui-about-1440.png) |
+| ![Updates](docs/assets/v11-updates-1400.png) | ![Credits](docs/assets/v11-credits-1400.png) |
 
-Light theme: ![Light theme](docs/assets/ui-general-light-1400.png)
+Arabic RTL: ![Arabic UI](docs/assets/v11-ar.png)
 
 </details>
+
+## What's new in 1.1
+
+- **Nine UI languages** plus Arabic RTL: English, Simplified and Traditional
+  Chinese, Japanese, German, Spanish, French, Polish, Czech, and Arabic.
+- **Localized installer** for the same language set.
+- **Switch reading language** with a third global shortcut; each language
+  remembers its own voice and reading profile.
+- **Install missing Microsoft voices** from the Reading voice list. Windows
+  performs the download through its official Speech settings.
+- **Read clipboard now** tray action for PDF/Electron apps that do not expose a
+  selection.
+- **Credits page** for code contributors and sponsors.
+- **MSIX packaging** for Microsoft Store submission and signed sideload builds.
+- **Signed update manifest** with SHA-256 asset hashes (still user-initiated and
+  never auto-executed).
+- **Better CJK typography** on high-DPI displays and a fully localized tray menu.
 
 ## Why VoxSelect?
 
 Windows can read text with Narrator, but using it as a selection reader is
 awkward. eSpeak-ng has no usable desktop GUI, and many closed-source readers
-handle highly private clipboard data without clear privacy terms. VoxSelect is
-a small native Windows app with a focused Fluent UI, an auditable codebase, and
-a portable build that runs without installation or administrator rights.
+handle highly private clipboard data without clear privacy terms. VoxSelect is a
+small native Windows app with a focused Fluent UI, an auditable codebase, and a
+portable build that runs without installation or administrator rights.
 
 ## Features
 
-- **Global read/stop shortcuts** with a click-to-capture shortcut field.
-- **Windows SAPI voices** — choose the installed voice language and speaker.
+- **Global read/stop shortcuts** with click-to-capture fields.
+- **Language-switch shortcut** that cycles installed voice languages and restores
+  each language's last voice.
+- **Microsoft voice discovery** — missing voices appear in the picker and open
+  the official Windows Speech settings for installation.
+- **Windows SAPI voices** — choose any installed voice language and speaker.
 - **Per-language reading profiles** — speed, pitch, and volume are saved
-  separately for each voice language.
-- **Clipboard-aware selection reading** — UI Automation first; optional
-  clipboard fallback that restores your clipboard.
-- **Native Fluent design** — Segoe UI Variable, rounded surfaces, light/dark
-  theme following Windows, and high-contrast resources.
-- **Notification-area control** — enable/disable reading, speak now, stop,
-  settings, updates, about, donate, and exit.
+  separately for each culture.
+- **UI Automation first**, with a guarded clipboard fallback that restores the
+  previous clipboard. A "read clipboard now" action is available in the tray.
+- **Native Fluent design** — Segoe UI Variable / Microsoft YaHei UI, rounded
+  surfaces, light/dark/high-contrast resources, and Arabic RTL layout.
+- **Notification-area control** — enable/disable, speak, read clipboard, switch
+  voice, stop, settings, updates, about, donate, and exit.
 - **Per-user startup** — optional `HKCU` Run entry, no administrator rights.
 - **Close to tray or exit** — your choice.
 - **Automatic or manual update checks** — GitHub Releases only; never
   auto-downloads or executes an update.
+- **Signed update manifest** — optional RSA-SHA256 verification of asset hashes.
 - **Local-first privacy** — no telemetry, no selected-text logging, no cloud
   speech by default.
-- **Two release forms** — a no-UAC per-user installer and a portable ZIP.
+- **Portable ZIP, no-UAC installer, and MSIX** distribution.
 
 ## Install
 
-### Portable (no installation, no UAC)
+### Microsoft Store
+
+The Store listing is built from an MSIX submission. Microsoft signs the package
+during Store ingestion and delivers it to users. See
+[MSIX and Store](docs/MSIX_AND_STORE.md) for the identity and submission flow.
+Do not install the unsigned Store submission package directly.
+
+### Portable ZIP (no installation, no UAC)
 
 1. Download `VoxSelect-Portable-<version>.zip` from Releases.
 2. Extract it to a folder you can write to (for example `Documents\VoxSelect`).
@@ -77,12 +107,18 @@ portable mode enabled.
    for administrator rights.
 3. The installer creates a Start menu shortcut and an optional desktop shortcut.
 
-> The current build is not code-signed. Until a signing certificate is
-> configured, Windows SmartScreen may show an "unknown publisher" warning. You
-> can verify the SHA-256 checksum published with each release.
+> The current EXE installer is not code-signed. Until a public signing
+> certificate is configured, SmartScreen may show an "unknown publisher"
+> warning. Verify the SHA-256 checksum published with each release.
 >
-> The setup wizard is currently English-only; the installed application itself
-> supports English and Simplified Chinese.
+> The setup wizard is localized; the installed app uses the same language set.
+
+### Sideload MSIX
+
+A signed sideload MSIX can be attached to GitHub Releases. It uses a **separate
+package identity** from the Store build and must be signed with a certificate
+whose subject matches the manifest Publisher. See
+[MSIX and Store](docs/MSIX_AND_STORE.md).
 
 ### Requirements
 
@@ -97,13 +133,25 @@ portable mode enabled.
 1. Select text in any application.
 2. Press **Ctrl+Alt+S** (default) to read it.
 3. Press **Ctrl+Alt+X** (default) to stop.
-4. Change shortcuts, voice, speed, pitch, volume, interface language, startup,
+4. Press **Ctrl+Alt+L** (default) to switch to the next reading language.
+5. Change shortcuts, voice, speed, pitch, volume, interface language, startup,
    close behavior, and updates in the Settings window.
-5. Right-click the VoxSelect icon in the notification area for quick actions.
+6. Right-click the VoxSelect icon in the notification area for quick actions,
+   including **Read clipboard now**.
 
 The app starts in the notification area when launched with Windows if **Start
 minimized** is enabled. Closing the window keeps it running when **Close to the
 notification area** is enabled.
+
+## Languages
+
+UI and installer: English, 简体中文, 繁體中文, 日本語, Deutsch, Español, Français,
+Polski, Čeština, العربية.
+
+The Reading voice picker lists every installed Windows SAPI voice. Microsoft
+voices that are not installed appear as "Install …" entries; selecting one opens
+Windows Settings, where Windows performs the download. VoxSelect never installs
+system components silently.
 
 ## Privacy and security
 
@@ -114,6 +162,8 @@ notification area** is enabled.
 - The updater only checks GitHub Releases and opens the release page. It does
   not download or run an installer automatically.
 - VoxSelect runs with normal user permissions and never asks for elevation.
+- A signed update manifest can verify SHA-256 asset hashes; see
+  [the manifest guide](docs/UPDATE_MANIFEST.md).
 
 Read [the privacy policy](docs/PRIVACY.md) and [the security policy](SECURITY.md).
 
@@ -131,17 +181,26 @@ powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1
 
 # Tests only
 powershell -ExecutionPolicy Bypass -File .\scripts\test.ps1
+
+# Optional MSIX (unsigned Store submission package)
+powershell -ExecutionPolicy Bypass -File .\packaging\make-msix.ps1 `
+  -Mode Store -IdentityName "YourStoreIdentity" -Publisher "CN=Your Publisher DN"
+
+# Optional signed sideload MSIX (public code-signing certificate)
+powershell -ExecutionPolicy Bypass -File .\packaging\make-msix.ps1 `
+  -Mode Sideload -IdentityName "VoxSelect.Sideload" -Publisher "CN=Your Name" `
+  -CertificatePath .\codesign.pfx
 ```
 
 Outputs land in `dist/`. The app targets .NET Framework 4.8 so it starts with no
 bundled runtime and stays small (about 250 KB before packaging). See
-[docs/BUILDING.md](docs/BUILDING.md) for details and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
-for the code map.
+[docs/BUILDING.md](docs/BUILDING.md), [docs/MSIX_AND_STORE.md](docs/MSIX_AND_STORE.md),
+and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-The test suite is a dependency-free console harness:
+The test harness is dependency-free:
 
 ```powershell
-dotnet build tests\VoxSelect.Tests\VoxSelect.Tests.csproj -c Release
+dotnet build VoxSelect.sln -c Release -m:1
 tests\VoxSelect.Tests\bin\Release\net48\VoxSelect.Tests.exe
 ```
 
@@ -149,41 +208,51 @@ tests\VoxSelect.Tests\bin\Release\net48\VoxSelect.Tests.exe
 
 - [Architecture and extension points](docs/ARCHITECTURE.md)
 - [Building and packaging](docs/BUILDING.md)
+- [MSIX and Microsoft Store](docs/MSIX_AND_STORE.md)
+- [Signed update manifest](docs/UPDATE_MANIFEST.md)
 - [Testing](docs/TESTING.md)
+- [UI smoke test](scripts/ui-smoke.ps1) and [accessibility audit](docs/ACCESSIBILITY.md)
 - [Maintenance and dependency policy](docs/MAINTENANCE.md)
 - [Compatibility](docs/COMPATIBILITY.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Troubleshooting](docs/TROUBLESHOOTING.md)
 - [Third-party notices](THIRD-PARTY-NOTICES.md)
+- [Contributors](CONTRIBUTORS.md) and [sponsors](SPONSORS.md)
 - [AI agent / token-saving guide](AGENTS.md)
 - [GitHub publishing guide (Chinese)](docs/GITHUB_UPLOAD_GUIDE.md)
+- [VoxSelect 1.1 release and improvement guide (Chinese)](docs/V1.1_RELEASE_AND_IMPROVEMENT_GUIDE.md)
 
 ## Design goals
 
 - **High cohesion, low coupling**: platform services sit behind small interfaces
   (`ITtsService`, `IStartupService`, `UpdateService`, `SelectionService`), while
-  the view model contains presentation state and the XAML contains styling.
-- **Future Linux support**: the speech/selection/platform boundaries are explicit.
-  A future Avalonia or GTK host can reuse the settings, profile, SSML, and update
+  the view model contains presentation state and XAML contains styling.
+- **Future Linux support**: speech/selection/platform boundaries are explicit. A
+  future Avalonia or GTK host can reuse settings, profiles, SSML, and update
   logic without rewriting the UI.
 - **Future cloud or local-GPU voices**: `ITtsService` is the seam for Azure,
   AWS, or a local model backend.
 - **AI-friendly maintenance**: no generated code, no NuGet UI framework, a
-  compact repo map, deterministic build, and a single test harness.
+  compact repo map, deterministic build, and one test harness.
 
 ## Contributing
 
 Issues and pull requests are welcome. Please read
 [CONTRIBUTING.md](CONTRIBUTING.md) and keep changes small, tested, and
-privacy-preserving.
+privacy-preserving. The in-app Credits page is generated from
+[`Credits.cs`](src/VoxSelect/Core/Credits.cs); add yourself to
+[CONTRIBUTORS.md](CONTRIBUTORS.md) in the same pull request.
 
 ## Support VoxSelect
 
 VoxSelect is free and MIT-licensed. If it saves you time, you can support its
 development:
 
-- **Sponsors:** https://ko-fi.com/piesong
+- **Ko-fi:** https://ko-fi.com/piesong
+- **GitHub Sponsors:** https://github.com/sponsors/Piesong
 - **Repository:** https://github.com/Piesong/voxselect
+
+Sponsors are listed in [SPONSORS.md](SPONSORS.md) and on the in-app Credits page.
 
 ## License
 

@@ -3,7 +3,7 @@
 ; installs into %LOCALAPPDATA% and never requests elevation.
 
 #ifndef MyAppVersion
-  #define MyAppVersion "1.0.0"
+  #define MyAppVersion "1.1.0"
 #endif
 
 #define MyAppName "VoxSelect"
@@ -43,9 +43,16 @@ VersionInfoDescription={#MyAppName} per-user installer
 VersionInfoCompany={#MyAppPublisher}
 
 [Languages]
-; Inno Setup 6 does not ship a Simplified Chinese translation; the setup wizard
-; stays in English while the app itself supports 简体中文.
 Name: "english"; MessagesFile: "compiler:Default.isl"
+Name: "chinesesimplified"; MessagesFile: "languages\ChineseSimplified.isl"
+Name: "chinesetraditional"; MessagesFile: "languages\ChineseTraditional.isl"
+Name: "japanese"; MessagesFile: "compiler:Languages\Japanese.isl"
+Name: "german"; MessagesFile: "compiler:Languages\German.isl"
+Name: "spanish"; MessagesFile: "compiler:Languages\Spanish.isl"
+Name: "french"; MessagesFile: "compiler:Languages\French.isl"
+Name: "polish"; MessagesFile: "compiler:Languages\Polish.isl"
+Name: "czech"; MessagesFile: "compiler:Languages\Czech.isl"
+Name: "arabic"; MessagesFile: "compiler:Languages\Arabic.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked

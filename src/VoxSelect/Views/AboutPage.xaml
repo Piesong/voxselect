@@ -18,7 +18,7 @@
                            Source="/Assets/VoxSelect.png"
                            RenderOptions.BitmapScalingMode="HighQuality" />
                     <StackPanel Grid.Column="1" Margin="20,0,0,0">
-                        <TextBlock FontFamily="{StaticResource DisplayFont}"
+                        <TextBlock FontFamily="{DynamicResource DisplayFont}"
                                    FontSize="24"
                                    FontWeight="SemiBold"
                                    Text="VoxSelect" />
@@ -56,6 +56,10 @@
                                 Style="{StaticResource SecondaryButtonStyle}"
                                 Content="{DynamicResource L.About.Privacy}"
                                 Command="{Binding OpenPrivacyCommand}" />
+                        <Button Margin="0,0,8,8"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                Content="{DynamicResource L.Credits.Title}"
+                                Command="{Binding NavigateCreditsCommand}" />
                     </WrapPanel>
                 </StackPanel>
             </Border>

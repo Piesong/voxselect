@@ -7,9 +7,9 @@ analytics, advertising, or cloud speech service.
 
 Installed build:
 
-- `%APPDATA%\VoxSelect\settings.json` — voice choice, hotkeys, UI language,
-  per-language speed/pitch/volume profiles, update preference, and last update
-  check time.
+- `%APPDATA%\VoxSelect\settings.json` — voice choice, per-culture voice memory,
+  three hotkeys, UI language, per-language speed/pitch/volume profiles, update
+  preference, and last update check time.
 - `%LOCALAPPDATA%\VoxSelect\logs\` — rolling application event and error logs.
 
 Portable build (`portable.marker` next to the executable):
@@ -44,8 +44,24 @@ maintainer has configured the GitHub repository:
 - HTTPS `GET https://api.github.com/repos/<owner>/<repo>/releases/latest`
 - A User-Agent identifying VoxSelect and its version.
 
-The request contains no reading content or personal data. Clicking the donation
-or GitHub buttons opens the default browser; that site's privacy policy applies.
+If a signed update manifest is configured, the app may also fetch
+`update-manifest.json` and `update-manifest.sig` from the same release. These
+requests contain no reading content or personal data; they are only used to
+verify SHA-256 asset hashes. Clicking the donation or GitHub buttons opens the
+default browser; that site's privacy policy applies.
+
+## Microsoft voices
+
+Choosing an "Install …" entry opens the official Windows Speech settings. Windows
+performs the download and licensing. VoxSelect does not download, extract, or
+inject voice files, and does not know when Windows finishes; click **Refresh
+voices** after installing.
+
+## Microsoft Store
+
+If you install from the Microsoft Store, Microsoft may collect Store-related
+telemetry under its own privacy statement. VoxSelect itself still has no
+telemetry and no reading history.
 
 ## Deleting your data
 

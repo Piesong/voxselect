@@ -43,7 +43,7 @@
                     <Image Width="20" Height="20" Source="/Assets/VoxSelect.png" RenderOptions.BitmapScalingMode="HighQuality" />
                     <TextBlock Margin="10,0,0,0"
                                VerticalAlignment="Center"
-                               FontFamily="{StaticResource DisplayFont}"
+                               FontFamily="{DynamicResource DisplayFont}"
                                FontSize="13"
                                FontWeight="SemiBold"
                                Text="VoxSelect" />
@@ -150,6 +150,7 @@
                     <views:ShortcutsPage Visibility="{Binding SelectedPage, Converter={StaticResource PageVisibility}, ConverterParameter=Shortcuts}" />
                     <views:UpdatesPage Visibility="{Binding SelectedPage, Converter={StaticResource PageVisibility}, ConverterParameter=Updates}" />
                     <views:AboutPage Visibility="{Binding SelectedPage, Converter={StaticResource PageVisibility}, ConverterParameter=About}" />
+                    <views:CreditsPage Visibility="{Binding SelectedPage, Converter={StaticResource PageVisibility}, ConverterParameter=Credits}" />
                 </Grid>
             </Grid>
         </Grid>

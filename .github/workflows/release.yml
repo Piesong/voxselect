@@ -44,9 +44,12 @@ jobs:
           files: |
             dist/VoxSelect-Setup-*.exe
             dist/VoxSelect-Portable-*.zip
+            dist/*.msix
+            dist/update-manifest.json
+            dist/update-manifest.sig
             dist/SHA256SUMS.txt
           generate_release_notes: true
-          fail_on_unmatched_files: true
+          fail_on_unmatched_files: false
           draft: false
           prerelease: false
         env:

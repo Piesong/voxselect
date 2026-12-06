@@ -9,6 +9,8 @@ namespace VoxSelect.Services;
 
 /// <summary>
 /// Native notification-area icon and menu. Kept deliberately small and independent of the window.
+/// Every label is resolved from L.Tray.* at build time so switching the UI language rebuilds
+/// the menu rather than leaving a stale English or raw-key menu behind.
 /// </summary>
 public sealed class TrayService : IDisposable
 {
@@ -17,6 +19,7 @@ public sealed class TrayService : IDisposable
     private readonly Forms.NotifyIcon _icon;
     private Forms.ContextMenuStrip? _menu;
     private Forms.ToolStripMenuItem? _enabledItem;
+    private Forms.ToolStripMenuItem? _speakItem;
     private Forms.ToolStripMenuItem? _stopItem;
     private bool _enabled;
     private bool _speaking;
@@ -24,6 +27,8 @@ public sealed class TrayService : IDisposable
     public event EventHandler? ToggleEnabledRequested;
     public event EventHandler? SpeakRequested;
     public event EventHandler? StopRequested;
+    public event EventHandler? ReadClipboardRequested;
+    public event EventHandler? NextVoiceRequested;
     public event EventHandler? SettingsRequested;
     public event EventHandler? CheckUpdatesRequested;
     public event EventHandler? AboutRequested;
@@ -59,12 +64,18 @@ public sealed class TrayService : IDisposable
         {
             _enabledItem.Checked = enabled;
         }
+        if (_speakItem != null)
+        {
+            _speakItem.Enabled = enabled;
+        }
         if (_stopItem != null)
         {
             _stopItem.Enabled = speaking;
         }
 
-        _icon.Text = Truncate($"{Branding.ProductName} — {_loc.Get(enabled ? "L.Tray.Tooltip.On" : "L.Tray.Tooltip.Off")}", 63);
+        _icon.Text = Truncate(
+            $"{Branding.ProductName} — {_loc.Get(enabled ? "L.Tray.Tooltip.On" : "L.Tray.Tooltip.Off")}",
+            63);
     }
 
     public void RebuildMenu()
@@ -73,42 +84,51 @@ public sealed class TrayService : IDisposable
         var menu = new Forms.ContextMenuStrip
         {
             ShowImageMargin = false,
-            Font = new Font("Segoe UI", 9f),
-            Renderer = new Forms.ToolStripProfessionalRenderer()
+            Font = CreateMenuFont(),
+            Renderer = new Forms.ToolStripProfessionalRenderer(),
+            RightToLeft = _loc.IsRightToLeft ? Forms.RightToLeft.Yes : Forms.RightToLeft.No
         };
 
-        _enabledItem = new Forms.ToolStripMenuItem(_loc.Get("Tray.Enable"))
+        _enabledItem = new Forms.ToolStripMenuItem(_loc.Get("L.Tray.Enable"))
         {
             Checked = _enabled,
             CheckOnClick = false
         };
         _enabledItem.Click += (_, _) => ToggleEnabledRequested?.Invoke(this, EventArgs.Empty);
 
-        var speak = new Forms.ToolStripMenuItem(_loc.Get("Tray.Speak"));
-        speak.Click += (_, _) => SpeakRequested?.Invoke(this, EventArgs.Empty);
+        _speakItem = new Forms.ToolStripMenuItem(_loc.Get("L.Tray.Speak")) { Enabled = _enabled };
+        _speakItem.Click += (_, _) => SpeakRequested?.Invoke(this, EventArgs.Empty);
 
-        _stopItem = new Forms.ToolStripMenuItem(_loc.Get("Tray.Stop")) { Enabled = _speaking };
+        var readClipboard = new Forms.ToolStripMenuItem(_loc.Get("L.Tray.ReadClipboard"));
+        readClipboard.Click += (_, _) => ReadClipboardRequested?.Invoke(this, EventArgs.Empty);
+
+        var nextVoice = new Forms.ToolStripMenuItem(_loc.Get("L.Tray.NextVoice"));
+        nextVoice.Click += (_, _) => NextVoiceRequested?.Invoke(this, EventArgs.Empty);
+
+        _stopItem = new Forms.ToolStripMenuItem(_loc.Get("L.Tray.Stop")) { Enabled = _speaking };
         _stopItem.Click += (_, _) => StopRequested?.Invoke(this, EventArgs.Empty);
 
-        var settings = new Forms.ToolStripMenuItem(_loc.Get("Tray.Settings"));
+        var settings = new Forms.ToolStripMenuItem(_loc.Get("L.Tray.Settings"));
         settings.Click += (_, _) => SettingsRequested?.Invoke(this, EventArgs.Empty);
 
-        var updates = new Forms.ToolStripMenuItem(_loc.Get("Tray.CheckUpdates"));
+        var updates = new Forms.ToolStripMenuItem(_loc.Get("L.Tray.CheckUpdates"));
         updates.Click += (_, _) => CheckUpdatesRequested?.Invoke(this, EventArgs.Empty);
 
-        var about = new Forms.ToolStripMenuItem(_loc.Get("Tray.About"));
+        var about = new Forms.ToolStripMenuItem(_loc.Get("L.Tray.About"));
         about.Click += (_, _) => AboutRequested?.Invoke(this, EventArgs.Empty);
 
-        var donate = new Forms.ToolStripMenuItem(_loc.Get("Tray.Donate"));
+        var donate = new Forms.ToolStripMenuItem(_loc.Get("L.Tray.Donate"));
         donate.Click += (_, _) => DonateRequested?.Invoke(this, EventArgs.Empty);
 
-        var exit = new Forms.ToolStripMenuItem(_loc.Get("Tray.Exit"));
+        var exit = new Forms.ToolStripMenuItem(_loc.Get("L.Tray.Exit"));
         exit.Click += (_, _) => ExitRequested?.Invoke(this, EventArgs.Empty);
 
         menu.Items.AddRange(new Forms.ToolStripItem[]
         {
             _enabledItem,
-            speak,
+            _speakItem,
+            readClipboard,
+            nextVoice,
             _stopItem,
             new Forms.ToolStripSeparator(),
             settings,
@@ -120,11 +140,11 @@ public sealed class TrayService : IDisposable
         });
 
         _icon.ContextMenuStrip = menu;
+        _icon.Text = Truncate(
+            $"{Branding.ProductName} — {_loc.Get(_enabled ? "L.Tray.Tooltip.On" : "L.Tray.Tooltip.Off")}",
+            63);
         _menu = menu;
-        if (old != null)
-        {
-            old.Dispose();
-        }
+        old?.Dispose();
     }
 
     public void ShowBalloon(string title, string message, Forms.ToolTipIcon icon = Forms.ToolTipIcon.Info)
@@ -136,6 +156,26 @@ public sealed class TrayService : IDisposable
         catch (Exception ex)
         {
             _log.Warn("Could not show a tray notification.", ex);
+        }
+    }
+
+    private Font CreateMenuFont()
+    {
+        try
+        {
+            if (_loc.CurrentLanguage.StartsWith("zh-", StringComparison.OrdinalIgnoreCase))
+            {
+                return new Font("Microsoft YaHei UI", 9f);
+            }
+            if (_loc.CurrentLanguage.StartsWith("ja-", StringComparison.OrdinalIgnoreCase))
+            {
+                return new Font("Yu Gothic UI", 9f);
+            }
+            return new Font("Segoe UI", 9f);
+        }
+        catch
+        {
+            return System.Drawing.SystemFonts.MenuFont;
         }
     }
 

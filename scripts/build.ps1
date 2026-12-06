@@ -14,7 +14,16 @@ param(
     [switch]$SkipTests,
     [switch]$NoInstaller,
     [string]$DotnetPath = "",
-    [string]$NuGetConfig = ""
+    [string]$NuGetConfig = "",
+    [string]$UpdatePrivateKeyPath = "",
+    [ValidateSet("None", "Store", "Sideload")]
+    [string]$MsixMode = "None",
+    [string]$StoreIdentityName = "",
+    [string]$StorePublisher = "",
+    [string]$StorePublisherDisplayName = "VoxSelect",
+    [string]$MsixArchitecture = "x64",
+    [string]$MsixCertificatePath = "",
+    [switch]$MsixSelfSign
 )
 
 $ErrorActionPreference = "Stop"
@@ -98,6 +107,34 @@ if (-not $NoInstaller) {
         }
     }
 }
+
+if ($MsixMode -ne "None") {
+    Write-Host "Building MSIX ($MsixMode)" -ForegroundColor Cyan
+    $msixArgs = @{
+        Mode = $MsixMode
+        Version = $Version
+        Architecture = $MsixArchitecture
+        OutputDirectory = "dist"
+        PublisherDisplayName = $StorePublisherDisplayName
+    }
+    if ($StoreIdentityName) { $msixArgs.IdentityName = $StoreIdentityName }
+    if ($StorePublisher) { $msixArgs.Publisher = $StorePublisher }
+    if ($MsixCertificatePath) { $msixArgs.CertificatePath = (Resolve-Path $MsixCertificatePath).Path }
+    if ($MsixSelfSign) { $msixArgs.SelfSign = $true }
+    & "packaging\make-msix.ps1" @msixArgs
+    if ($LASTEXITCODE -ne 0) { throw "MSIX packaging failed." }
+}
+
+Write-Host "Creating update manifest" -ForegroundColor Cyan
+$manifestArgs = @{
+    Version = $Version
+    OutputDirectory = $dist
+}
+if ($UpdatePrivateKeyPath) {
+    $manifestArgs.PrivateKeyPath = (Resolve-Path $UpdatePrivateKeyPath).Path
+}
+& "scripts\create-release-manifest.ps1" @manifestArgs
+if ($LASTEXITCODE -ne 0) { throw "Update manifest creation failed." }
 
 $checksums = Join-Path $dist "SHA256SUMS.txt"
 Get-ChildItem $dist -File |
