@@ -1,9 +1,7 @@
-VoxSelect 1.1.0
+VoxSelect 1.2.0
 
-• Huit nouvelles langues d’interface : chinois traditionnel, japonais, allemand, espagnol, français, polonais, tchèque et arabe (RTL).
-• Nouveau raccourci Ctrl+Alt+L pour changer de langue de lecture ; chaque langue mémorise sa voix et son profil.
-• Installez les voix Microsoft manquantes depuis la liste des voix de lecture (le téléchargement est effectué par Windows).
-• Nouvelle page Crédits et action « Lire le presse-papiers maintenant » dans la zone de notification.
-• Manifeste de mise à jour signé facultatif avec les empreintes SHA-256 des fichiers.
-• Typographie chinoise et japonaise améliorée sur les écrans à haute résolution, et menu de la zone de notification entièrement localisé.
-• Meilleure couverture d’UI Automation pour les applications de type document, avec des noms d’accessibilité pour les curseurs et les champs de raccourci.
+• Nouveau réglage Apparence et nouveau menu de la zone de notification : Suivre Windows, Clair ou Sombre.
+• Gérez les voix depuis la page Lecture : ouvrez les paramètres de parole ou de langue de Windows, actualisez les voix installées et ouvrez les paramètres du Narrateur.
+• La liste des voix de lecture affiche désormais uniquement les voix SAPI installées.
+• Les voix naturelles du Narrateur ne sont pas exposées via SAPI ; VoxSelect explique cette limitation.
+• Tous les nouveaux textes sont traduits dans les dix langues de l’interface.

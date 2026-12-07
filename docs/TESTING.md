@@ -63,7 +63,13 @@ restricted CI process.
 | Voice test | Click Test voice | Speech plays; no SAPI error in log |
 | Pitch | Set pitch +6, test | Speech has higher pitch; no SSML error |
 | Per-language | Select an English and a Chinese voice, set different rates | Values reload per voice language |
-| Voice install | Open the voice list, choose an "Install…" entry | Official Windows Speech settings opens; no silent install |
+| Voice manager | Reading → Manage voices | Dialog lists installed SAPI voices; Speech/Language/Narrator buttons open the correct Settings pages; Refresh updates the list |
+| No install catalogue | Open the Reading voice dropdown | Only installed SAPI voices; no "Install…" entries |
+| Theme System | Choose Follow Windows, change Windows light/dark | VoxSelect follows the OS |
+| Theme manual | Choose Light, then Dark | Theme changes immediately; changing Windows theme does not override the manual choice |
+| Theme tray | Right-click tray → Theme → Light/Dark/Follow Windows | Same setting as General; checkmark follows the choice |
+| Theme persisted | Restart after choosing Dark | Dark is restored |
+| Narrator note | Open Manage voices | Explains that Narrator natural voices are not exposed to SAPI; no claim that VoxSelect can use/delete them |
 | UI language | Switch all ten languages | All pages, tray, and status update immediately; no raw keys |
 | English leak check | Switch to English, inspect every page | No Chinese text in labels, dates, or culture names |
 | RTL | Switch to العربية | Layout mirrors; text remains readable; controls usable |
@@ -117,6 +123,7 @@ Do not tag a release until:
 - the installer is tested without UAC in at least English and Chinese;
 - the read, stop, and next-voice shortcuts work in Notepad and a browser;
 - all ten UI languages have been opened once;
+- the theme choices and voice manager are tested in the current OS language;
 - no placeholder strings remain except intentional store/certificate values;
 - `SHA256SUMS.txt` matches the uploaded files;
 - the Store MSIX is unsigned, and the sideload MSIX (if published) is signed

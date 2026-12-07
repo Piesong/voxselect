@@ -62,12 +62,12 @@ The manifest contains:
 
 ```json
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "channel": "stable",
   "publishedAt": "2026-12-06T...",
   "assets": {
-    "VoxSelect-Portable-1.1.0.zip": "sha256...",
-    "VoxSelect-Setup-1.1.0.exe": "sha256..."
+    "VoxSelect-Portable-1.2.0.zip": "sha256...",
+    "VoxSelect-Setup-1.2.0.exe": "sha256..."
   }
 }
 ```
@@ -80,7 +80,7 @@ bytes**. Upload both files to the GitHub release along with the binaries.
 ```powershell
 Get-Content dist\update-manifest.json -Raw
 Get-Content dist\update-manifest.sig
-Get-FileHash dist\VoxSelect-Setup-1.1.0.exe -Algorithm SHA256
+Get-FileHash dist\VoxSelect-Setup-1.2.0.exe -Algorithm SHA256
 ```
 
 Compare the asset hash with the manifest and `SHA256SUMS.txt`.

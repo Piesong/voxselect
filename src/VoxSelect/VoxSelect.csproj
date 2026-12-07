@@ -12,9 +12,9 @@
     <ApplicationIcon>Assets\VoxSelect.ico</ApplicationIcon>
     <AssemblyName>VoxSelect</AssemblyName>
     <RootNamespace>VoxSelect</RootNamespace>
-    <Version>1.1.0</Version>
-    <FileVersion>1.1.0.0</FileVersion>
-    <AssemblyVersion>1.1.0.0</AssemblyVersion>
+    <Version>1.2.0</Version>
+    <FileVersion>1.2.0.0</FileVersion>
+    <AssemblyVersion>1.2.0.0</AssemblyVersion>
     <Company>VoxSelect contributors</Company>
     <Product>VoxSelect</Product>
     <Description>Select text anywhere on Windows and hear it read aloud with a global shortcut.</Description>

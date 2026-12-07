@@ -38,7 +38,7 @@ Useful switches:
 ```powershell
 .\scripts\build.ps1 -SkipTests
 .\scripts\build.ps1 -NoInstaller
-.\scripts\build.ps1 -Version 1.1.1
+.\scripts\build.ps1 -Version 1.2.1
 .\scripts\build.ps1 -MsixMode Store -StoreIdentityConfig .\packaging\store-identity.json
 .\scripts\build.ps1 -MsixMode Sideload -MsixCertificatePath .\codesign.pfx
 .\scripts\build.ps1 -UpdatePrivateKeyPath .\dist\update-keys\voxselect-update-private.xml
@@ -73,7 +73,7 @@ dotnet build VoxSelect.sln -c Release -m:1
 The installer is `installer\VoxSelect.iss` and is compiled by Inno Setup:
 
 ```powershell
-& "C:\Users\Public\InnoSetup6\ISCC.exe" /DMyAppVersion=1.1.0 installer\VoxSelect.iss
+& "C:\Users\Public\InnoSetup6\ISCC.exe" /DMyAppVersion=1.2.0 installer\VoxSelect.iss
 ```
 
 Key properties:
@@ -171,7 +171,7 @@ signtool sign /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 `
   dist\VoxSelect-install\VoxSelect.exe
 signtool sign /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 `
   /f certificate.pfx /p $env:CERT_PASSWORD `
-  dist\VoxSelect-Setup-1.1.0.exe
+  dist\VoxSelect-Setup-1.2.0.exe
 ```
 
 Sign the executable **before** compiling the installer so both the app and

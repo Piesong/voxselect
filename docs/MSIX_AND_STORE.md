@@ -1,4 +1,4 @@
-# MSIX, Microsoft Store, and signing
+﻿# MSIX, Microsoft Store, and signing
 
 VoxSelect is a full-trust WPF desktop app. It can be distributed as:
 
@@ -91,13 +91,13 @@ Build the Store MSIX:
 powershell -ExecutionPolicy Bypass -File .\packaging\make-msix.ps1 `
   -Mode Store `
   -IdentityConfig .\packaging\store-identity.json `
-  -Version "1.1.0"
+  -Version "1.2.0"
 ```
 
 Output:
 
 ```text
-dist\VoxSelect-1.1.0-x64-store.msix
+dist\VoxSelect-1.2.0-x64-store.msix
 ```
 
 This file is intentionally unsigned. Do not install it directly on a normal
@@ -109,7 +109,7 @@ Run the local preflight before uploading:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\validate-store-package.ps1 `
-  -Msix .\dist\VoxSelect-1.1.0-x64-store.msix `
+  -Msix .\dist\VoxSelect-1.2.0-x64-store.msix `
   -IdentityName "12345Piesong.VoxSelect" `
   -Publisher "CN=12345678-1234-1234-1234-123456789012" `
   -PublisherDisplayName "Piesong"
@@ -200,13 +200,13 @@ a certificate whose **subject exactly matches the manifest Publisher**.
 powershell -ExecutionPolicy Bypass -File .\packaging\make-msix.ps1 `
   -Mode Sideload `
   -SelfSign `
-  -Version "1.1.0"
+  -Version "1.2.0"
 ```
 
 This creates:
 
 ```text
-dist\VoxSelect-1.1.0-x64-sideload.msix
+dist\VoxSelect-1.2.0-x64-sideload.msix
 dist\VoxSelect-dev-test.pfx
 dist\VoxSelect-dev-test.cer
 ```
@@ -214,7 +214,7 @@ dist\VoxSelect-dev-test.cer
 Trust the `.cer` in **Trusted People** on the test machine, then:
 
 ```powershell
-Add-AppxPackage .\dist\VoxSelect-1.1.0-x64-sideload.msix
+Add-AppxPackage .\dist\VoxSelect-1.2.0-x64-sideload.msix
 ```
 
 **Never publish the self-signed PFX or use it for a public download.** Windows
@@ -238,7 +238,7 @@ powershell -ExecutionPolicy Bypass -File .\packaging\make-msix.ps1 `
   -Publisher "CN=VoxSelect" `
   -CertificatePath .\codesign.pfx `
   -CertificatePassword (Read-Host -AsSecureString "PFX password") `
-  -Version "1.1.0"
+  -Version "1.2.0"
 ```
 
 The resulting `.msix` can be attached to GitHub Releases. Users still need the
@@ -311,4 +311,3 @@ desktop WPF program that reads the selection via UI Automation and SAPI.
 - [Sign your MSIX package](https://learn.microsoft.com/windows/msix/package/sign-msix-package-guide)
 - [Package a desktop app](https://learn.microsoft.com/windows/apps/desktop/)
 - [Microsoft Store publishing](https://learn.microsoft.com/windows/apps/publish/)
-

@@ -26,6 +26,7 @@ src/VoxSelect/
     SsmlBuilder.cs             Escaped SSML, chunking, pitch mapping
     VersionComparer.cs         Update version comparison
     LanguageCatalog.cs         Supported UI languages and culture metadata
+    ThemeModes.cs              system/light/dark preference values
     Credits.cs                 Contributor/sponsor data for the Credits page
     ReleaseManifest.cs         Detached RSA-SHA256 update-manifest verifier
     LogService.cs              Rolling logs, crash reports
@@ -44,7 +45,7 @@ src/VoxSelect/
     DiagnosticsService.cs      Logs + environment archive
     ShellService.cs            HTTPS/folder/settings opening
   ViewModels/                  Presentation state and commands
-  Views/                       SettingsWindow + six pages (incl. Credits)
+  Views/                       SettingsWindow + six pages + VoiceManagerWindow
   Controls/                    HotkeyBox
   Themes/                      Colors and reusable Fluent styles
   Assets/                      Icon + ten localized string tables
@@ -112,6 +113,24 @@ the active profile and schedules a debounced save. Saving is atomic (temp file,
 `File.Replace`, `.bak`), and a corrupt file is quarantined and recovered from the
 backup when possible.
 
+### Appearance
+
+`ThemeService` applies one of three user choices: `system`, `light`, or `dark`.
+High contrast always overrides all three. In system mode it listens for Windows
+personalization changes; in manual modes it ignores color/style changes but still
+honors high-contrast changes. The Settings page and tray menu both write the same
+`ThemeMode` setting, and the theme is applied before the main window is created.
+
+### Voices and the voice manager
+
+`SapiTtsService` lists only installed SAPI 5 voices. The Reading page no longer
+shows a catalogue of missing voices. **Manage voices** opens
+`VoiceManagerWindow`, which lists the installed voices and opens the official
+Windows pages for Speech, Language & region, and Narrator. Windows owns install,
+download, and removal; VoxSelect never silently installs or deletes system
+components. Narrator natural voices are not exposed through SAPI; see
+[NARRATOR_AND_VOICES.md](NARRATOR_AND_VOICES.md).
+
 ### Localization, fonts, and RTL
 
 - Ten JSON tables are embedded as WPF resources. `LocalizationService` merges a
@@ -126,9 +145,11 @@ backup when possible.
   They are exposed as `AppFont`/`DisplayFont` dynamic resources with ClearType.
 - Arabic sets `FlowDirection=RightToLeft` on the settings window and mirrors the
   tray menu; native-language names stay in the picker.
-- `ThemeService` reads `AppsUseLightTheme`, merges `Light.xaml`/`Dark.xaml`, and
-  computes accessible accent brushes. It also sets DWM dark-titlebar and rounded
-  corner attributes. `SystemEvents.UserPreferenceChanged` triggers a live update.
+- `ThemeService` reads `AppsUseLightTheme` in system mode, merges
+  `Light.xaml`/`Dark.xaml` (or `HighContrast.xaml`), and computes accessible
+  accent brushes. It also sets DWM dark-titlebar and rounded corner attributes.
+  `SystemEvents.UserPreferenceChanged` triggers a live update only when the user
+  chose system mode, except high-contrast changes which always apply.
 - High contrast falls back to `SystemColors` resources.
 
 ### Reading-language switch
@@ -138,12 +159,13 @@ collects the distinct cultures of installed voices, chooses the next one, restor
 `VoiceByCulture[culture]` when possible, and applies that culture's
 `ReadingProfile`. It never installs a voice or changes the UI language.
 
-### Microsoft voice discovery
+### Voice management
 
-`MicrosoftVoiceCatalog` lists common Microsoft SAPI voices with culture metadata.
-`RefreshVoices` appends catalog entries that are not installed as `IsInstallable`
-options. Selecting one opens `ms-settings:speech`; Windows owns the download and
-license. The app never injects or extracts voice files.
+`VoiceManagerWindow` lists only the installed SAPI voices. Its buttons open the
+official Windows Speech, Language & region, and Narrator settings pages; Windows
+owns the download, removal, and license. The app never injects, extracts, or
+deletes voice files. Narrator natural voices are not exposed to SAPI; see
+[NARRATOR_AND_VOICES.md](NARRATOR_AND_VOICES.md).
 
 ### Update check and signed manifest
 

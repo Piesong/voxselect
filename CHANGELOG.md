@@ -4,6 +4,34 @@ All notable changes to VoxSelect are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] — 2026-12-07
+
+### Added
+
+- Manual **Follow Windows / Light / Dark** appearance in Settings and the tray
+  menu. High contrast remains an automatic override.
+- **Manage voices** dialog on the Reading page with links to Windows Speech,
+  Language & region, and Narrator voice settings, plus a refresh action.
+- Clear guidance that Narrator natural voices are not exposed through SAPI and
+  that individual system voices cannot be removed by a normal app.
+- Roadmap explanations for manual PDF/Electron validation and self-hosted
+  Windows 11 desktop smoke tests.
+
+### Changed
+
+- The Reading dropdown now lists **only installed SAPI voices**. The “install”
+  catalogue was removed; installation/removal is handled by Windows Settings.
+- Settings schema version 3 adds `ThemeMode`.
+- Store-only signing policy: no Authenticode certificate purchase for now.
+- Deferred update asset download/verification; update checks remain
+  informational and never execute an installer.
+
+### Fixed
+
+- Theme changes no longer overwrite a manual choice when Windows color settings
+  change (high-contrast changes are still honored).
+- Voice-manager and theme labels are localized in all ten UI languages.
+
 ## [1.1.0] — 2026-12-06
 
 ### Added

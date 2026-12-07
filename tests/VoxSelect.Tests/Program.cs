@@ -90,6 +90,9 @@ internal static class Program
         Assert.Equal("zh-TW", LocalizationService.Resolve("zh-TW"), "Traditional Chinese exact");
         Assert.Equal("ja-JP", LocalizationService.Resolve("ja-JP"), "Japanese exact");
         Assert.Equal("ar-SA", LocalizationService.Resolve("ar-SA"), "Arabic exact");
+        Assert.Equal("dark", ThemeModes.Normalize("DARK"), "Dark theme normalized");
+        Assert.Equal("light", ThemeModes.Normalize("light"), "Light theme normalized");
+        Assert.Equal("system", ThemeModes.Normalize("not-a-theme"), "Unknown theme falls back to system");
     }
 
     private static void SettingsNormalization()
@@ -100,6 +103,7 @@ internal static class Program
             StopHotkey = "garbage",
             NextVoiceHotkey = "garbage",
             UiLanguage = "xx-XX",
+            ThemeMode = "neon",
             SelectedVoice = new string('x', 500),
             Profiles = new Dictionary<string, ReadingProfile>
             {
@@ -115,6 +119,7 @@ internal static class Program
         Assert.True(settings.ReadHotkey.Length <= 64, "Hotkey bounded");
         Assert.True(settings.SelectedVoice.Length <= 300, "Voice bounded");
         Assert.Equal("system", settings.UiLanguage, "Unknown UI language falls back to system");
+        Assert.Equal("system", settings.ThemeMode, "Unknown theme falls back to system");
         Assert.False(string.Equals(settings.ReadHotkey, settings.StopHotkey, StringComparison.OrdinalIgnoreCase),
             "Read and stop differ");
         Assert.False(string.Equals(settings.ReadHotkey, settings.NextVoiceHotkey, StringComparison.OrdinalIgnoreCase),
@@ -133,7 +138,7 @@ internal static class Program
             var path = Path.Combine(directory, "settings.json");
             var log = new MemoryLog();
             var service = new SettingsService(path, log);
-            var settings = new AppSettings { AutoCheckUpdates = false }.Normalize();
+            var settings = new AppSettings { AutoCheckUpdates = false, ThemeMode = "dark" }.Normalize();
             settings.SetProfile("zh-CN", 3, -2, 70);
             settings.ReadHotkey = "Ctrl+Shift+R";
             settings.SetVoiceForCulture("zh-TW", "Microsoft Yating Desktop");
@@ -145,6 +150,7 @@ internal static class Program
             Assert.Equal(3, loaded.Profiles["zh-CN"].Rate, "Chinese rate restored");
             Assert.Equal(-2, loaded.Profiles["zh-CN"].Pitch, "Chinese pitch restored");
             Assert.Equal("Microsoft Yating Desktop", loaded.GetVoiceForCulture("zh-TW"), "Voice memory restored");
+            Assert.Equal("dark", loaded.ThemeMode, "Theme restored");
             Assert.False(loaded.AutoCheckUpdates, "Bool restored");
         }
         finally
@@ -237,7 +243,9 @@ internal static class Program
             Assert.True(table.ContainsKey("L.Nav.General"), language + " has nav key");
             Assert.True(table.ContainsKey("L.Status.Ready"), language + " has status key");
             Assert.True(table.ContainsKey("L.Credits.Title"), language + " has credits key");
-            Assert.True(table.ContainsKey("L.Reading.Voice.InstallFormat"), language + " has install key");
+            Assert.True(table.ContainsKey("L.General.Theme.Dark"), language + " has theme key");
+            Assert.True(table.ContainsKey("L.Reading.Voice.Manage"), language + " has manage voices key");
+            Assert.True(table.ContainsKey("L.VoiceManager.Narrator.Desc"), language + " has Narrator note");
             Assert.True(table.ContainsKey("L.Tray.NextVoice"), language + " has tray voice key");
             Assert.True(table.ContainsKey("L.Shortcuts.Next.Title"), language + " has language switch key");
             Assert.True(table.ContainsKey("L.Language.System"), language + " has system language key");

@@ -1,9 +1,7 @@
-VoxSelect 1.1.0
+VoxSelect 1.2.0
 
-• Osm nových jazyků rozhraní: tradiční čínština, japonština, němčina, španělština, francouzština, polština, čeština a arabština (RTL).
-• Nová zkratka Ctrl+Alt+L přepíná jazyk čtení; každý jazyk si pamatuje hlas a profil.
-• Chybějící hlasy Microsoft lze nainstalovat přímo ze seznamu hlasů pro čtení (stahování provádí Windows).
-• Nová stránka Poděkování a akce „Přečíst schránku nyní“ v oznamovací oblasti.
-• Volitelný podepsaný manifest aktualizací s hashi SHA-256.
-• Lepší typografie čínštiny a japonštiny na displejích s vysokým DPI a plně lokalizovaná nabídka v oznamovací oblasti.
-• Lepší pokrytí UI Automation u dokumentových aplikací a názvy pro usnadnění přístupu u posuvníků a polí zkratek.
+• Nové nastavení Vzhled a nabídka v oznamovací oblasti: Podle systému Windows, Světlý nebo Tmavý.
+• Správa hlasů na stránce Čtení: otevřete nastavení řeči nebo jazyka Windows, obnovte nainstalované hlasy a otevřete nastavení Předčítání.
+• Seznam hlasů pro čtení nyní zobrazuje pouze nainstalované hlasy SAPI.
+• Přirozené hlasy Předčítání nejsou zpřístupněny přes SAPI; VoxSelect toto omezení vysvětluje.
+• Všechen nový text je lokalizován do deseti jazyků rozhraní.

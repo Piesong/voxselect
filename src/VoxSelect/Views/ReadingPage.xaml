@@ -15,6 +15,7 @@
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <ComboBox Style="{StaticResource FluentComboBoxStyle}"
                                   ItemsSource="{Binding Voices}"
@@ -24,6 +25,11 @@
                                   AutomationProperties.Name="{DynamicResource L.Reading.Voice.Title}"
                                   AutomationProperties.HelpText="{DynamicResource L.Reading.Voice.Desc}" />
                         <Button Grid.Column="1"
+                                Margin="10,0,0,0"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                Content="{DynamicResource L.Reading.Voice.Manage}"
+                                Command="{Binding ManageVoicesCommand}" />
+                        <Button Grid.Column="2"
                                 Margin="10,0,0,0"
                                 Style="{StaticResource SecondaryButtonStyle}"
                                 Content="{DynamicResource L.Reading.Voice.Refresh}"
@@ -38,7 +44,7 @@
 
                     <TextBlock Margin="0,8,0,0"
                                Style="{StaticResource CaptionStyle}"
-                               Text="{DynamicResource L.Reading.Voice.InstallHint}" />
+                               Text="{DynamicResource L.Reading.Voice.ManageHint}" />
 
                     <TextBlock Margin="0,8,0,0"
                                Style="{StaticResource CaptionStyle}"

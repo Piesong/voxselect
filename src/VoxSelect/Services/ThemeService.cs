@@ -23,19 +23,31 @@ public sealed class ThemeService : IDisposable
     }
 
     public bool IsDark { get; private set; }
+    public bool IsHighContrast => SystemParameters.HighContrast;
+    public string Mode { get; private set; } = ThemeModes.System;
     public event EventHandler? ThemeChanged;
 
-    public void Initialize()
+    public void Initialize(string? themeMode)
     {
+        Mode = ThemeModes.Normalize(themeMode);
         Microsoft.Win32.SystemEvents.UserPreferenceChanged += OnUserPreferenceChanged;
-        ApplySystemTheme(raiseEvent: false);
+        Apply(Mode, raiseEvent: false);
         _initialized = true;
     }
 
-    public void ApplySystemTheme(bool raiseEvent = true)
+    /// <summary>
+    /// Applies system/light/dark while preserving the Windows high-contrast override.
+    /// </summary>
+    public void Apply(string? themeMode, bool raiseEvent = true)
     {
-        var dark = IsDarkTheme();
+        Mode = ThemeModes.Normalize(themeMode);
         var highContrast = SystemParameters.HighContrast;
+        var dark = Mode switch
+        {
+            ThemeModes.Dark => true,
+            ThemeModes.Light => false,
+            _ => IsDarkTheme()
+        };
         IsDark = dark;
 
         if (Application.Current == null)
@@ -203,16 +215,24 @@ public sealed class ThemeService : IDisposable
     private void OnUserPreferenceChanged(object sender, UserPreferenceChangedEventArgs e)
     {
         if (e.Category is UserPreferenceCategory.General or UserPreferenceCategory.VisualStyle or
-            UserPreferenceCategory.Color)
+            UserPreferenceCategory.Color or UserPreferenceCategory.Accessibility)
         {
+            // Manual light/dark must not be overwritten by Windows color changes,
+            // but high-contrast changes must still be honored.
+            if (e.Category != UserPreferenceCategory.Accessibility &&
+                !string.Equals(Mode, ThemeModes.System, StringComparison.OrdinalIgnoreCase))
+            {
+                return;
+            }
+
             var dispatcher = Application.Current?.Dispatcher;
             if (dispatcher != null && !dispatcher.CheckAccess())
             {
-                dispatcher.BeginInvoke(new Action(() => ApplySystemTheme()));
+                dispatcher.BeginInvoke(new Action(() => Apply(Mode)));
             }
             else
             {
-                ApplySystemTheme();
+                Apply(Mode);
             }
         }
     }

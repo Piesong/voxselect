@@ -21,14 +21,17 @@ public sealed class TrayService : IDisposable
     private Forms.ToolStripMenuItem? _enabledItem;
     private Forms.ToolStripMenuItem? _speakItem;
     private Forms.ToolStripMenuItem? _stopItem;
+    private readonly System.Collections.Generic.List<Forms.ToolStripMenuItem> _themeItems = new();
     private bool _enabled;
     private bool _speaking;
+    private string _themeMode = ThemeModes.System;
 
     public event EventHandler? ToggleEnabledRequested;
     public event EventHandler? SpeakRequested;
     public event EventHandler? StopRequested;
     public event EventHandler? ReadClipboardRequested;
     public event EventHandler? NextVoiceRequested;
+    public event Action<string>? ThemeModeRequested;
     public event EventHandler? SettingsRequested;
     public event EventHandler? CheckUpdatesRequested;
     public event EventHandler? AboutRequested;
@@ -54,6 +57,15 @@ public sealed class TrayService : IDisposable
         };
         _icon.DoubleClick += (_, _) => SettingsRequested?.Invoke(this, EventArgs.Empty);
         RebuildMenu();
+    }
+
+    public void UpdateTheme(string? mode)
+    {
+        _themeMode = ThemeModes.Normalize(mode);
+        foreach (var item in _themeItems)
+        {
+            item.Checked = string.Equals(item.Tag as string, _themeMode, StringComparison.OrdinalIgnoreCase);
+        }
     }
 
     public void UpdateState(bool enabled, bool speaking)
@@ -108,6 +120,26 @@ public sealed class TrayService : IDisposable
         _stopItem = new Forms.ToolStripMenuItem(_loc.Get("L.Tray.Stop")) { Enabled = _speaking };
         _stopItem.Click += (_, _) => StopRequested?.Invoke(this, EventArgs.Empty);
 
+        var theme = new Forms.ToolStripMenuItem(_loc.Get("L.Tray.Theme"));
+        _themeItems.Clear();
+        foreach (var (code, key) in new[]
+                 {
+                     (ThemeModes.System, "L.General.Theme.System"),
+                     (ThemeModes.Light, "L.General.Theme.Light"),
+                     (ThemeModes.Dark, "L.General.Theme.Dark")
+                 })
+        {
+            var item = new Forms.ToolStripMenuItem(_loc.Get(key))
+            {
+                Tag = code,
+                Checked = string.Equals(code, _themeMode, StringComparison.OrdinalIgnoreCase),
+                CheckOnClick = false
+            };
+            item.Click += (_, _) => ThemeModeRequested?.Invoke(code);
+            _themeItems.Add(item);
+            theme.DropDownItems.Add(item);
+        }
+
         var settings = new Forms.ToolStripMenuItem(_loc.Get("L.Tray.Settings"));
         settings.Click += (_, _) => SettingsRequested?.Invoke(this, EventArgs.Empty);
 
@@ -131,6 +163,7 @@ public sealed class TrayService : IDisposable
             nextVoice,
             _stopItem,
             new Forms.ToolStripSeparator(),
+            theme,
             settings,
             updates,
             about,

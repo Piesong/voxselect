@@ -52,10 +52,10 @@ default browser; that site's privacy policy applies.
 
 ## Microsoft voices
 
-Choosing an "Install …" entry opens the official Windows Speech settings. Windows
-performs the download and licensing. VoxSelect does not download, extract, or
-inject voice files, and does not know when Windows finishes; click **Refresh
-voices** after installing.
+Choosing **Manage voices** opens the official Windows Speech/Language settings.
+Windows performs the download, removal, and licensing. VoxSelect does not
+download, extract, inject, or delete voice files, and does not know when Windows
+finishes; click **Refresh list** after installing or removing a voice.
 
 ## Microsoft Store
 

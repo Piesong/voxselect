@@ -17,7 +17,7 @@
     "Sin telemetría, sin cuenta y sin historial de lectura; el texto seleccionado nunca se registra ni se envía.",
     "ZIP portátil e instalador por usuario sin UAC; sin derechos de administrador."
   ],
-  "releaseNotes": "VoxSelect 1.1.0\n\n• Ocho nuevos idiomas de interfaz: chino tradicional, japonés, alemán, español, francés, polaco, checo y árabe (RTL).\n• El nuevo atajo Ctrl+Alt+L cambia el idioma de lectura; cada idioma recuerda su voz y su perfil.\n• Instale las voces de Microsoft que falten desde la lista de voces de lectura (la descarga la realiza Windows).\n• Nueva página de Créditos y acción «Leer el Portapapeles ahora» en el área de notificación.\n• Manifiesto de actualización firmado opcional con hashes SHA-256 de los archivos.\n• Mejor tipografía china y japonesa en pantallas de alto DPI y un menú del área de notificación totalmente localizado.\n• Mejor cobertura de UI Automation en aplicaciones basadas en documentos, además de nombres de accesibilidad para los controles deslizantes y los campos de atajo.",
+  "releaseNotes": "VoxSelect 1.2.0\n\n• Nuevo ajuste de Apariencia y menú del área de notificación: Seguir Windows, Claro u Oscuro.\n• Administre las voces desde la página Lectura: abra Voz de Windows o Idioma y región, actualice las voces instaladas y abra la configuración del Narrador.\n• La lista de voces de lectura ahora solo muestra las voces SAPI instaladas.\n• Las voces naturales del Narrador no se exponen a través de SAPI; VoxSelect explica esta limitación.\n• Todos los textos nuevos están localizados en diez idiomas de interfaz.",
   "keywords": [
     "texto a voz",
     "TTS",

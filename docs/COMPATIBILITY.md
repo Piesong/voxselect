@@ -46,8 +46,8 @@
 - **Clipboard formats**: if the clipboard contains a format that cannot be
   backed up safely, the fallback leaves the clipboard untouched and reports it.
 - **Windows Voice availability**: voice quality and language coverage depend on
-  the voices installed by the user/OEM. The "Install …" entries only open Windows
-  Settings; Windows decides whether a voice is downloadable.
+  the voices installed by the user/OEM. Use **Manage voices** to open Windows Settings; Windows decides whether a voice
+  is downloadable/removable, and VoxSelect only lists installed SAPI voices.
 - **MSIX portable marker**: `portable.marker` is not used by the MSIX; packaged
   builds always use AppData. The Store and sideload identities do not share
   settings.

@@ -99,6 +99,24 @@
             </Border>
 
             <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource CardTitleStyle}" Text="{DynamicResource L.General.Theme.Title}" />
+                    <TextBlock Style="{StaticResource SettingDescriptionStyle}" Text="{DynamicResource L.General.Theme.Desc}" />
+                    <ComboBox Width="230"
+                              HorizontalAlignment="Left"
+                              Margin="0,14,0,0"
+                              Style="{StaticResource FluentComboBoxStyle}"
+                              SelectedValue="{Binding ThemeMode}"
+                              SelectedValuePath="Tag"
+                              AutomationProperties.Name="{DynamicResource L.General.Theme.Title}">
+                        <ComboBoxItem Content="{DynamicResource L.General.Theme.System}" Tag="system" />
+                        <ComboBoxItem Content="{DynamicResource L.General.Theme.Light}" Tag="light" />
+                        <ComboBoxItem Content="{DynamicResource L.General.Theme.Dark}" Tag="dark" />
+                    </ComboBox>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />

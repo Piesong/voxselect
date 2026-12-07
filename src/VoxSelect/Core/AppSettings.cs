@@ -15,7 +15,7 @@ public sealed class ReadingProfile
 
 public sealed class AppSettings
 {
-    public const int CurrentSchemaVersion = 2;
+    public const int CurrentSchemaVersion = 3;
 
     public int SchemaVersion { get; set; } = CurrentSchemaVersion;
     public bool Enabled { get; set; } = true;
@@ -29,6 +29,7 @@ public sealed class AppSettings
     public bool CloseToTray { get; set; } = true;
     public bool StartMinimized { get; set; } = true;
     public string UiLanguage { get; set; } = "system";
+    public string ThemeMode { get; set; } = ThemeModes.System;
     public string SelectedVoice { get; set; } = string.Empty;
     public Dictionary<string, string> VoiceByCulture { get; set; } = new(StringComparer.OrdinalIgnoreCase);
     public Dictionary<string, ReadingProfile> Profiles { get; set; } = new(StringComparer.OrdinalIgnoreCase);
@@ -63,6 +64,7 @@ public sealed class AppSettings
         }
 
         UiLanguage = LanguageCatalog.IsSupported(UiLanguage) ? UiLanguage : "system";
+        ThemeMode = ThemeModes.Normalize(ThemeMode);
         SelectedVoice = Truncate(SelectedVoice, 300);
 
         var voiceByCulture = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);

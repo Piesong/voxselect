@@ -71,6 +71,8 @@ public sealed class MainViewModel : ObservableObject, IDisposable
     private readonly UpdateService _updates;
     private readonly DiagnosticsService _diagnostics;
     private readonly ShellService _shell;
+    private readonly ThemeService _theme;
+    private readonly Action _showVoiceManager;
     private readonly ILogService _log;
     private readonly string _executablePath;
     private readonly Func<Task> _readSelection;
@@ -107,6 +109,8 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         UpdateService updates,
         DiagnosticsService diagnostics,
         ShellService shell,
+        ThemeService theme,
+        Action showVoiceManager,
         ILogService log,
         string executablePath,
         Func<Task> readSelection,
@@ -123,6 +127,8 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         _updates = updates;
         _diagnostics = diagnostics;
         _shell = shell;
+        _theme = theme;
+        _showVoiceManager = showVoiceManager;
         _log = log;
         _executablePath = executablePath;
         _readSelection = readSelection;
@@ -157,6 +163,10 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         StopCommand = new RelayCommand(_stop);
         TestVoiceCommand = new RelayCommand(TestVoice, () => HasVoices);
         RefreshVoicesCommand = new RelayCommand(RefreshVoices);
+        ManageVoicesCommand = new RelayCommand(_showVoiceManager);
+        OpenSpeechSettingsCommand = new RelayCommand(() => OpenWindowsSettings("speech"));
+        OpenLanguageSettingsCommand = new RelayCommand(() => OpenWindowsSettings("regionlanguage"));
+        OpenNarratorSettingsCommand = new RelayCommand(() => OpenWindowsSettings("easeofaccess-narrator"));
         CheckUpdatesCommand = new AsyncRelayCommand(() => CheckForUpdatesAsync(false));
         OpenUpdateCommand = new RelayCommand(OpenUpdate);
         OpenLogsCommand = new RelayCommand(OpenLogs);
@@ -191,7 +201,7 @@ public sealed class MainViewModel : ObservableObject, IDisposable
     public ObservableCollection<CreditDisplayItem> Contributors => _contributors;
     public ObservableCollection<CreditDisplayItem> Sponsors => _sponsors;
     public IReadOnlyList<LanguageOption> Languages => _loc.Languages;
-    public bool HasVoices => _voices.Any(v => !v.IsInstallable);
+    public bool HasVoices => _voices.Count > 0;
     public bool HasVoiceChoices => _voices.Count > 0;
     public bool HasSponsors => _sponsors.Count > 0;
     public bool IsRightToLeft => _loc.IsRightToLeft;
@@ -207,6 +217,10 @@ public sealed class MainViewModel : ObservableObject, IDisposable
     public RelayCommand StopCommand { get; }
     public RelayCommand TestVoiceCommand { get; }
     public RelayCommand RefreshVoicesCommand { get; }
+    public RelayCommand ManageVoicesCommand { get; }
+    public RelayCommand OpenSpeechSettingsCommand { get; }
+    public RelayCommand OpenLanguageSettingsCommand { get; }
+    public RelayCommand OpenNarratorSettingsCommand { get; }
     public AsyncRelayCommand CheckUpdatesCommand { get; }
     public RelayCommand OpenUpdateCommand { get; }
     public RelayCommand OpenLogsCommand { get; }
@@ -388,6 +402,24 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         }
     }
 
+    public string ThemeMode
+    {
+        get => _settings.ThemeMode;
+        set
+        {
+            var normalized = ThemeModes.Normalize(value);
+            if (string.Equals(_settings.ThemeMode, normalized, StringComparison.OrdinalIgnoreCase))
+            {
+                return;
+            }
+
+            _settings.ThemeMode = normalized;
+            _theme.Apply(normalized);
+            OnPropertyChanged();
+            ScheduleSave();
+        }
+    }
+
     public string ReadHotkey
     {
         get => _settings.ReadHotkey;
@@ -413,13 +445,6 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         {
             if (value == null)
             {
-                return;
-            }
-
-            if (value.IsInstallable)
-            {
-                OpenVoiceInstall(value);
-                OnPropertyChanged(nameof(SelectedVoice));
                 return;
             }
 
@@ -644,7 +669,6 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         OnPropertyChanged(nameof(NextVoiceHotkey));
         RefreshCredits();
         UpdateLastCheckedText();
-        UpdateVoiceLabels();
         if (IsCheckingUpdate)
         {
             UpdateStatusText = _loc.Get("L.Updates.Checking");
@@ -756,25 +780,6 @@ public sealed class MainViewModel : ObservableObject, IDisposable
             _voices.Add(option);
         }
 
-        var installedNames = new HashSet<string>(
-            installed.Select(v => v.Name), StringComparer.OrdinalIgnoreCase);
-        foreach (var descriptor in MicrosoftVoiceCatalog.All)
-        {
-            if (installedNames.Contains(descriptor.Name))
-            {
-                continue;
-            }
-
-            var label = _loc.Format("L.Reading.Voice.InstallFormat", descriptor.DisplayName, descriptor.CultureName);
-            _voices.Add(new VoiceOption(
-                "__install__:" + descriptor.CultureName + ":" + descriptor.Name,
-                label,
-                descriptor.CultureName,
-                string.Empty,
-                isInstallable: true,
-                installName: descriptor.Name));
-        }
-
         var preferredLanguage = _loc.CurrentLanguage;
         _selectedVoice = installed.FirstOrDefault(v =>
                             string.Equals(v.Name, saved, StringComparison.OrdinalIgnoreCase)) ??
@@ -808,7 +813,7 @@ public sealed class MainViewModel : ObservableObject, IDisposable
 
     public void NextVoice()
     {
-        var installed = _voices.Where(v => !v.IsInstallable).ToList();
+        var installed = _voices.ToList();
         var cultures = installed
             .Select(v => v.CultureName)
             .Distinct(StringComparer.OrdinalIgnoreCase)
@@ -835,17 +840,6 @@ public sealed class MainViewModel : ObservableObject, IDisposable
 
         SelectedVoice = nextVoice;
         SetStatus(_loc.Format("L.Status.VoiceSwitched", nextVoice.Label));
-    }
-
-    private void OpenVoiceInstall(VoiceOption option)
-    {
-        if (!_shell.OpenWindowsSettings("speech", out var error))
-        {
-            SetStatus(_loc.Format("L.Dialog.OpenFailed", error));
-            return;
-        }
-
-        SetStatus(_loc.Format("L.Reading.Voice.InstallOpened", option.DisplayName));
     }
 
     private void TestVoice()
@@ -1005,6 +999,14 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         }
     }
 
+    private void OpenWindowsSettings(string page)
+    {
+        if (!_shell.OpenWindowsSettings(page, out var error))
+        {
+            SetStatus(_loc.Format("L.Dialog.OpenFailed", error));
+        }
+    }
+
     private void OpenConfiguredUrl(string url)
     {
         if (!Branding.IsRepositoryConfigured)
@@ -1044,22 +1046,6 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         }
 
         LastCheckedText = _loc.Format("L.Updates.LastChecked", _loc.FormatDate(checkedAt));
-    }
-
-    private void UpdateVoiceLabels()
-    {
-        foreach (var voice in _voices.Where(v => v.IsInstallable))
-        {
-            var descriptor = MicrosoftVoiceCatalog.All.FirstOrDefault(d =>
-                string.Equals(d.Name, voice.InstallName, StringComparison.OrdinalIgnoreCase));
-            if (descriptor != null)
-            {
-                voice.DisplayName = _loc.Format(
-                    "L.Reading.Voice.InstallFormat",
-                    descriptor.DisplayName,
-                    descriptor.CultureName);
-            }
-        }
     }
 
     private void OnLanguageChanged(object? sender, EventArgs e) => RefreshLocalization();

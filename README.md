@@ -32,15 +32,21 @@ Arabic RTL: ![Arabic UI](docs/assets/v11-ar.png)
 
 </details>
 
-## What's new in 1.1
+## What's new in 1.2
 
 - **Nine UI languages** plus Arabic RTL: English, Simplified and Traditional
   Chinese, Japanese, German, Spanish, French, Polish, Czech, and Arabic.
 - **Localized installer** for the same language set.
 - **Switch reading language** with a third global shortcut; each language
   remembers its own voice and reading profile.
-- **Install missing Microsoft voices** from the Reading voice list. Windows
-  performs the download through its official Speech settings.
+- **Manage voices** from the Reading page: install language packs or remove
+  voices in Windows Settings, refresh the installed SAPI list, and open Narrator
+  voice settings. VoxSelect never installs or deletes system components.
+- **Manual appearance**: Follow Windows, Light, or Dark, in Settings and the tray
+  menu. High contrast still wins.
+
+## What's new in 1.1
+
 - **Read clipboard now** tray action for PDF/Electron apps that do not expose a
   selection.
 - **Credits page** for code contributors and sponsors.
@@ -62,15 +68,16 @@ portable build that runs without installation or administrator rights.
 - **Global read/stop shortcuts** with click-to-capture fields.
 - **Language-switch shortcut** that cycles installed voice languages and restores
   each language's last voice.
-- **Microsoft voice discovery** — missing voices appear in the picker and open
-  the official Windows Speech settings for installation.
+- **Voice manager** — install/remove voices through the official Windows settings;
+  only installed SAPI voices are listed. Narrator natural voices are not exposed
+  to SAPI (see [the voice note](docs/NARRATOR_AND_VOICES.md)).
 - **Windows SAPI voices** — choose any installed voice language and speaker.
 - **Per-language reading profiles** — speed, pitch, and volume are saved
   separately for each culture.
 - **UI Automation first**, with a guarded clipboard fallback that restores the
   previous clipboard. A "read clipboard now" action is available in the tray.
 - **Native Fluent design** — Segoe UI Variable / Microsoft YaHei UI, rounded
-  surfaces, light/dark/high-contrast resources, and Arabic RTL layout.
+  surfaces, manual light/dark or Follow Windows, high contrast, and Arabic RTL.
 - **Notification-area control** — enable/disable, speak, read clipboard, switch
   voice, stop, settings, updates, about, donate, and exit.
 - **Per-user startup** — optional `HKCU` Run entry, no administrator rights.
@@ -212,6 +219,8 @@ tests\VoxSelect.Tests\bin\Release\net48\VoxSelect.Tests.exe
 - [Signed update manifest](docs/UPDATE_MANIFEST.md)
 - [Testing](docs/TESTING.md)
 - [UI smoke test](scripts/ui-smoke.ps1) and [accessibility audit](docs/ACCESSIBILITY.md)
+- [Windows voices, Narrator, and removal](docs/NARRATOR_AND_VOICES.md)
+- [Roadmap items explained](docs/ROADMAP_EXPLAINED.md)
 - [Maintenance and dependency policy](docs/MAINTENANCE.md)
 - [Compatibility](docs/COMPATIBILITY.md)
 - [Roadmap](docs/ROADMAP.md)
@@ -221,7 +230,8 @@ tests\VoxSelect.Tests\bin\Release\net48\VoxSelect.Tests.exe
 - [AI agent / token-saving guide](AGENTS.md)
 - [GitHub publishing guide (Chinese)](docs/GITHUB_UPLOAD_GUIDE.md)
 - [Microsoft Store listing kit](store/README.md) (ten languages, screenshots, images)
-- [VoxSelect 1.1 release and improvement guide (Chinese)](docs/V1.1_RELEASE_AND_IMPROVEMENT_GUIDE.md)
+- [VoxSelect 1.2 release and improvement guide (Chinese)](docs/V1.2_RELEASE_AND_IMPROVEMENT_GUIDE.md)
+- [VoxSelect 1.1 release guide (historical)](docs/V1.1_RELEASE_AND_IMPROVEMENT_GUIDE.md)
 
 ## Design goals
 

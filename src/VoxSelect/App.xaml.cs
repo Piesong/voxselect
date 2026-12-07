@@ -88,7 +88,7 @@ public partial class App : Application
         };
 
         _theme = new ThemeService(_log!);
-        _theme.Initialize();
+        _theme.Initialize(_settings.ThemeMode);
 
         try
         {
@@ -129,6 +129,8 @@ public partial class App : Application
             _updates,
             _diagnostics,
             _shell,
+            _theme,
+            ShowVoiceManager,
             _log!,
             System.Diagnostics.Process.GetCurrentProcess().MainModule?.FileName ?? string.Empty,
             SafeReadSelectionAsync,
@@ -145,6 +147,7 @@ public partial class App : Application
         _tray.SpeakRequested += (_, _) => _ = SafeReadSelectionAsync();
         _tray.ReadClipboardRequested += (_, _) => _ = SafeReadClipboardAsync();
         _tray.NextVoiceRequested += (_, _) => _viewModel.NextVoice();
+        _tray.ThemeModeRequested += mode => _viewModel.ThemeMode = mode;
         _tray.StopRequested += (_, _) => _tts?.Stop();
         _tray.SettingsRequested += (_, _) => ShowSettings();
         _tray.CheckUpdatesRequested += (_, _) =>
@@ -161,6 +164,7 @@ public partial class App : Application
         _tray.DonateRequested += (_, _) => _viewModel.DonateCommand.Execute(null);
         _tray.ExitRequested += (_, _) => ExitApplication();
         _tray.UpdateState(_viewModel.IsReadingEnabled, false);
+        _tray.UpdateTheme(_viewModel.ThemeMode);
 
         _singleInstance!.ActivationRequested += (_, _) => Dispatcher.BeginInvoke(new Action(ShowSettings));
         _singleInstance.Listen();
@@ -338,6 +342,10 @@ public partial class App : Application
         {
             UpdateTrayState();
         }
+        else if (e.PropertyName == nameof(MainViewModel.ThemeMode) && _viewModel != null)
+        {
+            _tray?.UpdateTheme(_viewModel.ThemeMode);
+        }
     }
 
     private void UpdateTrayState()
@@ -367,6 +375,21 @@ public partial class App : Application
         }
 
         _window?.ShowFromTray();
+    }
+
+    private void ShowVoiceManager()
+    {
+        if (_isExiting || _viewModel == null || _theme == null || _loc == null)
+        {
+            return;
+        }
+
+        var window = new VoiceManagerWindow(_viewModel, _theme, _loc);
+        if (_window != null && _window.IsVisible)
+        {
+            window.Owner = _window;
+        }
+        window.ShowDialog();
     }
 
     private void ShowTrayHintOnce()

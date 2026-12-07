@@ -29,12 +29,15 @@ VoxSelect 是一款轻量、开源的 Windows 10/11 文字朗读工具。它常�
 
 </details>
 
-## 1.1 新功能
+## 1.2 新功能
 
 - **九种界面语言 + 阿拉伯语 RTL**：English、简体中文、繁體中文、日本語、Deutsch、Español、Français、Polski、Čeština、العربية。
 - **安装程序同步支持这些语言**，不再只有英文向导。
 - **切换朗读语言**：新增第三个全局快捷键，在已安装语音的语言之间循环；每种语言记住自己的语音、语速和音调。
-- **直接安装微软语音**：朗读页的语音下拉框会列出未安装的微软语音，选择后打开 Windows 官方语音设置，由 Windows 完成下载。
+- **语音管理**：朗读页的“管理语音”可打开 Windows 语音/语言和区域设置，安装语言包或删除语音，并刷新已安装 SAPI 语音列表；也可打开讲述人语音设置。VoxSelect 不会自行安装或删除系统组件。
+- **手动外观**：设置和托盘菜单都可选择跟随 Windows、浅色、深色；高对比度始终优先。
+
+## 1.1 新功能
 - **立即朗读剪贴板**：托盘菜单新增动作，适合不向 UI Automation 暴露选区的 PDF/Electron 应用。
 - **致谢页面**：列出代码贡献者、赞助者和支持入口。
 - **MSIX 打包**：支持 Microsoft Store 提交和签名的侧载安装包。
@@ -49,7 +52,7 @@ Windows 自带的讲述人也能朗读，但作为“选中即读”的工具并
 
 - **全局朗读/停止快捷键**，点击输入框即可重新录制。
 - **切换语言快捷键**：循环已安装语音的语言，并恢复该语言上次使用的语音。
-- **微软语音发现**：缺失的语音以“安装”项出现在下拉框，选择后打开官方 Windows 语音设置。
+- **语音管理器**：通过 Windows 官方设置安装/删除语音；下拉框只列出已安装的 SAPI 语音。讲述人自然语音不通过 SAPI 暴露（见[语音说明](docs/NARRATOR_AND_VOICES.md)）。
 - **Windows SAPI 语音**：使用系统已安装的任何语音和发音人。
 - **按语言保存朗读配置**：每种语言的语速、音调、音量独立保存。
 - **优先 UI Automation**，失败时使用带备份/恢复的剪贴板回退；托盘提供“立即朗读剪贴板”。
@@ -112,7 +115,7 @@ ZIP 内含 `portable.marker`。保留它才能继续使用便携模式。
 
 界面和安装程序：English、简体中文、繁體中文、日本語、Deutsch、Español、Français、Polski、Čeština、العربية。
 
-朗读页会列出所有已安装的 Windows SAPI 语音。未安装的微软语音显示为“安装 …”项；选择后打开 Windows 设置，由 Windows 下载。VoxSelect 不会静默安装系统组件。
+朗读页只列出已安装的 Windows SAPI 语音。用“管理语音”打开 Windows 语音/语言设置安装或删除语音；VoxSelect 不会静默安装或删除系统组件。讲述人自然语音使用独立 API，VoxSelect 无法直接调用。
 
 ## 隐私与安全
 
@@ -167,6 +170,8 @@ tests\VoxSelect.Tests\bin\Release\net48\VoxSelect.Tests.exe
 - [签名更新清单](docs/UPDATE_MANIFEST.md)
 - [测试](docs/TESTING.md)
 - [UI 冒烟测试](scripts/ui-smoke.ps1) 与 [无障碍审计](docs/ACCESSIBILITY.md)
+- [Windows 语音、讲述人与删除](docs/NARRATOR_AND_VOICES.md)
+- [ROADMAP 未完成项解释](docs/ROADMAP_EXPLAINED.md)
 - [维护与依赖策略](docs/MAINTENANCE.md)
 - [兼容性](docs/COMPATIBILITY.md)
 - [路线图](docs/ROADMAP.md)
@@ -175,7 +180,8 @@ tests\VoxSelect.Tests\bin\Release\net48\VoxSelect.Tests.exe
 - [贡献者](CONTRIBUTORS.md) 与 [赞助者](SPONSORS.md)
 - [GitHub 发布指南](docs/GITHUB_UPLOAD_GUIDE.md)
 - [Microsoft Store 商店一览素材包](store/README.md)（十种语言、截图、图像）
-- [VoxSelect 1.1 发布与后续改进说明书](docs/V1.1_RELEASE_AND_IMPROVEMENT_GUIDE.md)
+- [VoxSelect 1.2 发布与后续改进说明书](docs/V1.2_RELEASE_AND_IMPROVEMENT_GUIDE.md)
+- [VoxSelect 1.1 发布说明书（历史）](docs/V1.1_RELEASE_AND_IMPROVEMENT_GUIDE.md)
 
 ## 设计目标
 

@@ -6,8 +6,8 @@ short. Read `docs/ARCHITECTURE.md` only for the area you are changing.
 ## What this is
 
 A ~250 KB WPF app targeting **.NET Framework 4.8**. It reads the current text
-selection with a global shortcut, using Windows SAPI voices. No runtime NuGet
-packages. Portable and no-UAC per-user installer.
+selection with a global shortcut, using installed Windows SAPI voices. No runtime
+NuGet packages. Portable and no-UAC per-user installer. Current release: **1.2**.
 
 ## Fast commands
 
@@ -46,7 +46,10 @@ Local-only toolchain used during development (ignored by git):
 | Hotkeys | `Services/HotkeyService.cs` |
 | Tray menu | `Services/TrayService.cs` |
 | Theme / localization | `Services/ThemeService.cs`, `LocalizationService.cs` |
+| Theme choices | `Core/ThemeModes.cs` |
 | Supported UI languages | `Core/LanguageCatalog.cs` |
+| Voice manager / Settings links | `Views/VoiceManagerWindow.xaml`, `Services/ShellService.cs` |
+| Narrator voice limitations | `docs/NARRATOR_AND_VOICES.md` |
 | Update check and signed manifest | `Services/UpdateService.cs`, `Core/ReleaseManifest.cs` |
 | Contributors/sponsors data | `Core/Credits.cs` |
 | Main state and commands | `ViewModels/MainViewModel.cs` |
@@ -80,6 +83,11 @@ Local-only toolchain used during development (ignored by git):
 9. **Only `RegisterHotKey`** for shortcuts. No low-level keyboard hook.
 10. **Portable mode is triggered only by `portable.marker` or `--portable`.**
     Portable data lives in `data\`; installed data uses AppData.
+11. **Never install or delete Windows speech voices/language packs from the
+    app.** Windows Settings owns those actions; VoxSelect only opens the official
+    pages and refreshes its installed-SAPI list.
+12. **Do not claim Narrator natural voices are usable through SAPI.** They are
+    not exposed by a supported API; see `docs/NARRATOR_AND_VOICES.md`.
 
 ## How to add a UI setting
 

@@ -17,7 +17,7 @@
     "Keine Telemetrie, kein Konto, kein Vorleseverlauf; ausgewählter Text wird nie protokolliert oder gesendet.",
     "Portables ZIP und UAC-freier Installer pro Benutzer; keine Administratorrechte."
   ],
-  "releaseNotes": "VoxSelect 1.1.0\n\n• Acht neue Oberflächensprachen: Traditionelles Chinesisch, Japanisch, Deutsch, Spanisch, Französisch, Polnisch, Tschechisch und Arabisch (RTL).\n• Neue Tastenkombination Ctrl+Alt+L wechselt die Vorlesesprache; jede Sprache merkt sich Stimme und Profil.\n• Fehlende Microsoft-Stimmen lassen sich direkt in der Liste der Vorlesestimmen installieren (der Download erfolgt durch Windows).\n• Neue Seite „Mitwirkende“ und Aktion „Zwischenablage jetzt vorlesen“ im Infobereich.\n• Optionales signiertes Update-Manifest mit SHA-256-Hashes der Assets.\n• Verbesserte chinesische und japanische Typografie auf Displays mit hohem DPI-Wert und ein vollständig lokalisiertes Infobereichsmenü.\n• Bessere UI Automation-Abdeckung für dokumentorientierte Apps sowie Barrierefreiheitsnamen für Schieberegler und Felder für Tastenkombinationen.",
+  "releaseNotes": "VoxSelect 1.2.0\n\n• Neue Einstellung „Darstellung“ und Infobereichsmenü: Systemeinstellung folgen, Hell oder Dunkel.\n• Stimmen jetzt auf der Seite „Vorlesen“ verwalten: Spracheinstellungen oder „Sprache und Region“ öffnen, installierte Stimmen aktualisieren und die Erzählereinstellungen öffnen.\n• Die Stimmauswahl beim Vorlesen zeigt jetzt nur installierte SAPI-Stimmen.\n• Natürliche Erzählerstimmen werden nicht über SAPI bereitgestellt; VoxSelect erklärt diese Einschränkung.\n• Alle neuen Texte sind in zehn Oberflächensprachen lokalisiert.",
   "keywords": [
     "Text zu Sprache",
     "TTS",

@@ -17,7 +17,7 @@
     "No telemetry, no account, no reading history; selected text is never logged or sent.",
     "Portable ZIP and no-UAC per-user installer; no administrator rights."
   ],
-  "releaseNotes": "VoxSelect 1.1.0\n\n• Eight new UI languages: Traditional Chinese, Japanese, German, Spanish, French, Polish, Czech and Arabic (RTL).\n• New Ctrl+Alt+L shortcut switches reading language; each language remembers its voice and profile.\n• Install missing Microsoft voices from the Reading voice list (Windows performs the download).\n• New Credits page and \"Read clipboard now\" tray action.\n• Optional signed update manifest with SHA-256 asset hashes.\n• Improved Chinese/Japanese typography on high-DPI displays and a fully localized tray menu.\n• Better UI Automation coverage for document-style apps, plus accessibility names for sliders and shortcut fields.",
+  "releaseNotes": "VoxSelect 1.2.0\n\n• New Appearance setting and tray menu: Follow Windows, Light or Dark.\n• Manage voices from the Reading page: open Windows Speech or Language settings, refresh installed voices, and open Narrator settings.\n• The Reading voice list now shows only installed SAPI voices.\n• Narrator natural voices are not exposed through SAPI; VoxSelect explains this limitation.\n• All new text is localized in ten UI languages.",
   "keywords": [
     "text to speech",
     "TTS",
