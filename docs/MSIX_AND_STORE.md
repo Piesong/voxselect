@@ -1,4 +1,4 @@
-﻿# MSIX, Microsoft Store, and signing
+# MSIX, Microsoft Store, and signing
 
 VoxSelect is a full-trust WPF desktop app. It can be distributed as:
 
@@ -62,11 +62,14 @@ powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1 -NoInstaller
 The easiest path is the interactive helper:
 
 ```powershell
-.\scripts\build-store-msix.ps1
+.\scripts\build-store-msix.ps1 -Version 1.2.0
 ```
 
 It asks for the three values, writes the gitignored identity file, builds the
-unsigned package, and runs the local preflight. The manual path is below.
+unsigned package, and runs the local preflight. `-Version` is optional; when
+omitted the helper reads `<Version>` from `src\VoxSelect\VoxSelect.csproj`. The
+old default of `1.1.0` was removed because it could package a newer payload with
+a stale file name. The manual path is below.
 
 ```powershell
 Copy-Item .\packaging\store-identity.example.json .\packaging\store-identity.json

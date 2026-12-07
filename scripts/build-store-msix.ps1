@@ -14,7 +14,7 @@ param(
     [string]$IdentityName = "",
     [string]$Publisher = "",
     [string]$PublisherDisplayName = "Piesong",
-    [string]$Version = "1.1.0"
+    [string]$Version = ""
 )
 
 $ErrorActionPreference = "Stop"
@@ -24,6 +24,17 @@ Set-Location $root
 if (-not (Test-Path "dist\VoxSelect-install\VoxSelect.exe")) {
     throw "Build the payload first: .\scripts\build.ps1 -NoInstaller"
 }
+
+# Read the version from the csproj unless the caller explicitly overrides it.
+# Never hard-code a release version here: the previous default caused a 1.2.0
+# payload to be packaged as VoxSelect-1.1.0-x64-store.msix.
+if (-not $Version) {
+    $project = Get-Content "src\VoxSelect\VoxSelect.csproj" -Raw
+    $match = [regex]::Match($project, "<Version>([^<]+)</Version>")
+    if (-not $match.Success) { throw "Could not read <Version> from the csproj." }
+    $Version = $match.Groups[1].Value
+}
+Write-Host "Packaging version: $Version" -ForegroundColor DarkGray
 
 if (-not $IdentityName) {
     $IdentityName = Read-Host "Partner Center > Product identity > Package/Identity/Name"
