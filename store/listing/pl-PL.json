@@ -17,7 +17,7 @@
     "Bez telemetrii, konta i historii czytania; zaznaczony tekst nigdy nie jest zapisywany w dzienniku ani wysyłany.",
     "Przenośna paczka ZIP i instalator dla użytkownika bez UAC; bez uprawnień administratora."
   ],
-  "releaseNotes": "VoxSelect 1.2.0\n\n• Nowe ustawienie Wygląd i nowe menu obszaru powiadomień: System Windows, Jasny lub Ciemny.\n• Zarządzaj głosami na stronie Czytanie: otwieraj ustawienia mowy lub języka systemu Windows, odświeżaj zainstalowane głosy i otwieraj ustawienia Narratora.\n• Lista głosów do czytania pokazuje teraz tylko zainstalowane głosy SAPI.\n• Naturalne głosy Narratora nie są udostępniane przez SAPI; VoxSelect wyjaśnia to ograniczenie.\n• Wszystkie nowe teksty są przetłumaczone na dziesięć języków interfejsu.",
+  "releaseNotes": "VoxSelect 1.3.0\n\n• Mniejsze zużycie pamięci w spoczynku: automatyczne przycinanie zestawu roboczego, gdy okno jest ukryte lub zminimalizowane; pomijane podczas czytania.\n• Natywne animacje minimalizowania, przywracania i zamykania dla niestandardowego paska tytułu.\n• Wersja z Microsoft Store korzysta teraz z zadania uruchamiania z pakietu i po jego włączeniu pojawia się w Menedżerze zadań → Aplikacje startowe.\n• Uruchamianie przy logowaniu w wersji Store i w instalatorze korzysta teraz z mechanizmu właściwego dla danego modelu pakowania.\n• Prywatność się nie zmienia: bez telemetrii, konta, historii czytania i automatycznego uruchamiania aktualizacji.",
   "keywords": [
     "synteza mowy",
     "TTS",

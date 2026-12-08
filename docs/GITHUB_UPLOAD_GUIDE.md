@@ -26,17 +26,17 @@ Get-Content .\dist\SHA256SUMS.txt
 # 3. 提交并打标签
 git status --short
 git add .
-git commit -m "Release VoxSelect 1.2.0"
-git tag -a v1.2.0 -m "VoxSelect 1.2.0"
+git commit -m "Release VoxSelect 1.3.0"
+git tag -a v1.3.0 -m "VoxSelect 1.3.0"
 git push origin main
-git push origin v1.2.0
+git push origin v1.3.0
 
 # 4. 创建 Release（或使用 GitHub Desktop / 网页）
-gh release create v1.2.0 `
-  .\dist\VoxSelect-Portable-1.2.0.zip `
-  .\dist\VoxSelect-Setup-1.2.0.exe `
+gh release create v1.3.0 `
+  .\dist\VoxSelect-Portable-1.3.0.zip `
+  .\dist\VoxSelect-Setup-1.3.0.exe `
   .\dist\SHA256SUMS.txt `
-  --title "VoxSelect 1.2.0" --notes-file .\CHANGELOG.md
+  --title "VoxSelect 1.3.0" --notes-file .\CHANGELOG.md
 ```
 
 ## 重要边界

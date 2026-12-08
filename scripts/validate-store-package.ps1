@@ -69,6 +69,12 @@ try {
     if (-not (Test-Path (Join-Path $stage "resources.pri"))) {
         $errors.Add("resources.pri is missing; Desktop Bridge packages need it for language/image resolution.")
     }
+    if (-not (Test-Path (Join-Path $stage "VoxSelectStartup.exe"))) {
+        $errors.Add("VoxSelectStartup.exe is missing; packaged startupTask cannot launch.")
+    }
+    if (-not (Test-Path (Join-Path $stage "VoxSelectStartup.exe.config"))) {
+        $errors.Add("VoxSelectStartup.exe.config is missing.")
+    }
 
     $resources = @($manifest.Package.Resources.Resource)
     if ($resources.Count -eq 0) {

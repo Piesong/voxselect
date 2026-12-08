@@ -92,6 +92,19 @@ if (-not (Test-Path (Join-Path $payload "VoxSelect.exe"))) {
 Copy-Item "$payload\*" $stage -Recurse -Force
 Copy-Item "packaging\Assets" $stage -Recurse -Force
 
+# MSIX startupTask cannot pass command-line arguments. A second copy of the
+# executable acts as the startup launcher; App.xaml.cs detects its file name and
+# injects --autostart.
+if (Test-Path (Join-Path $stage "VoxSelect.exe")) {
+    Copy-Item (Join-Path $stage "VoxSelect.exe") (Join-Path $stage "VoxSelectStartup.exe") -Force
+    if (Test-Path (Join-Path $stage "VoxSelect.exe.config")) {
+        Copy-Item (Join-Path $stage "VoxSelect.exe.config") (Join-Path $stage "VoxSelectStartup.exe.config") -Force
+    }
+}
+else {
+    throw "VoxSelect.exe is missing from the MSIX payload."
+}
+
 $requiredAssets = @(
     "StoreLogo.png",
     "Square44x44Logo.png",

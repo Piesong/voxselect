@@ -62,7 +62,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1 -NoInstaller
 The easiest path is the interactive helper:
 
 ```powershell
-.\scripts\build-store-msix.ps1 -Version 1.2.0
+.\scripts\build-store-msix.ps1 -Version 1.3.0
 ```
 
 It asks for the three values, writes the gitignored identity file, builds the
@@ -94,13 +94,13 @@ Build the Store MSIX:
 powershell -ExecutionPolicy Bypass -File .\packaging\make-msix.ps1 `
   -Mode Store `
   -IdentityConfig .\packaging\store-identity.json `
-  -Version "1.2.0"
+  -Version "1.3.0"
 ```
 
 Output:
 
 ```text
-dist\VoxSelect-1.2.0-x64-store.msix
+dist\VoxSelect-1.3.0-x64-store.msix
 ```
 
 This file is intentionally unsigned. Do not install it directly on a normal
@@ -112,7 +112,7 @@ Run the local preflight before uploading:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\validate-store-package.ps1 `
-  -Msix .\dist\VoxSelect-1.2.0-x64-store.msix `
+  -Msix .\dist\VoxSelect-1.3.0-x64-store.msix `
   -IdentityName "12345Piesong.VoxSelect" `
   -Publisher "CN=12345678-1234-1234-1234-123456789012" `
   -PublisherDisplayName "Piesong"
@@ -203,13 +203,13 @@ a certificate whose **subject exactly matches the manifest Publisher**.
 powershell -ExecutionPolicy Bypass -File .\packaging\make-msix.ps1 `
   -Mode Sideload `
   -SelfSign `
-  -Version "1.2.0"
+  -Version "1.3.0"
 ```
 
 This creates:
 
 ```text
-dist\VoxSelect-1.2.0-x64-sideload.msix
+dist\VoxSelect-1.3.0-x64-sideload.msix
 dist\VoxSelect-dev-test.pfx
 dist\VoxSelect-dev-test.cer
 ```
@@ -217,7 +217,7 @@ dist\VoxSelect-dev-test.cer
 Trust the `.cer` in **Trusted People** on the test machine, then:
 
 ```powershell
-Add-AppxPackage .\dist\VoxSelect-1.2.0-x64-sideload.msix
+Add-AppxPackage .\dist\VoxSelect-1.3.0-x64-sideload.msix
 ```
 
 **Never publish the self-signed PFX or use it for a public download.** Windows
@@ -241,7 +241,7 @@ powershell -ExecutionPolicy Bypass -File .\packaging\make-msix.ps1 `
   -Publisher "CN=VoxSelect" `
   -CertificatePath .\codesign.pfx `
   -CertificatePassword (Read-Host -AsSecureString "PFX password") `
-  -Version "1.2.0"
+  -Version "1.3.0"
 ```
 
 The resulting `.msix` can be attached to GitHub Releases. Users still need the

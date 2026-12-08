@@ -17,7 +17,7 @@
     "Sin telemetría, sin cuenta y sin historial de lectura; el texto seleccionado nunca se registra ni se envía.",
     "ZIP portátil e instalador por usuario sin UAC; sin derechos de administrador."
   ],
-  "releaseNotes": "VoxSelect 1.2.0\n\n• Nuevo ajuste de Apariencia y menú del área de notificación: Seguir Windows, Claro u Oscuro.\n• Administre las voces desde la página Lectura: abra Voz de Windows o Idioma y región, actualice las voces instaladas y abra la configuración del Narrador.\n• La lista de voces de lectura ahora solo muestra las voces SAPI instaladas.\n• Las voces naturales del Narrador no se exponen a través de SAPI; VoxSelect explica esta limitación.\n• Todos los textos nuevos están localizados en diez idiomas de interfaz.",
+  "releaseNotes": "VoxSelect 1.3.0\n\n• Menor consumo de memoria en reposo: recorte automático del conjunto de trabajo cuando la ventana está oculta o minimizada, omitido mientras se está leyendo.\n• Animaciones nativas de minimizar, restaurar y cerrar para la barra de título personalizada.\n• La compilación de Microsoft Store ahora usa la tarea de inicio empaquetada y aparece en el Administrador de tareas → Aplicaciones de inicio después de activarla.\n• El inicio de la versión de Store y del instalador ahora usa el mecanismo correcto para cada modelo de empaquetado.\n• La privacidad no cambia: sin telemetría, sin cuenta, sin historial de lectura y sin ejecución automática de actualizaciones.",
   "keywords": [
     "texto a voz",
     "TTS",

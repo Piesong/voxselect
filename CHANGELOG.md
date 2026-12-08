@@ -4,6 +4,42 @@ All notable changes to VoxSelect are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.3.0] — 2026-12-09
+
+### Added
+
+- Idle **memory trimming**: after startup settles, when hidden/minimized, and
+  every ten minutes while idle. Aggressive GC/`EmptyWorkingSet` is skipped while
+  speech is active and throttled to avoid page-fault churn.
+- Packaged **windows.startupTask** support for the Microsoft Store MSIX. Store
+  builds no longer rely on `HKCU\Run`, which Windows ignores for packaged apps.
+  The startup launcher adds the autostart argument and respects Start minimized.
+- Native DWM transitions for the custom window chrome; close-to-tray uses a short
+  fade instead of disappearing abruptly.
+
+### Changed
+
+- Added a build-time-only `Microsoft.Windows.SDK.Contracts` reference for the
+  WinRT `StartupTask` API. No runtime DLL is shipped.
+- Store and unpackaged startup use separate implementations: packaged startup
+  task for MSIX, HKCU Run for portable/installer.
+- Documented the path migration to `I:\deepseek-harness\windows_app_dev` and the
+  correct cleanup procedure for the old directory.
+
+### Fixed
+
+- Store v1.2 did not appear in Task Manager → Startup apps and did not start at
+  login because packaged apps cannot use `HKCU\Run`.
+- Minimize/restore animations were suppressed by `WindowStyle=None`; DWM
+  transitions are now explicitly enabled.
+- Long-running idle working set can be reduced significantly; private bytes may
+  remain higher because of WPF/.NET runtime overhead.
+
+### Deferred
+
+- Download/verify update assets remains cancelled for this iteration.
+- Authenticode signing for GitHub EXE/ZIP remains deferred; Store signs MSIX.
+
 ## [1.2.0] — 2026-12-07
 
 ### Added

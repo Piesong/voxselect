@@ -1,7 +1,7 @@
-VoxSelect 1.2.0
+VoxSelect 1.3.0
 
-• Neue Einstellung „Darstellung“ und Infobereichsmenü: Systemeinstellung folgen, Hell oder Dunkel.
-• Stimmen jetzt auf der Seite „Vorlesen“ verwalten: Spracheinstellungen oder „Sprache und Region“ öffnen, installierte Stimmen aktualisieren und die Erzählereinstellungen öffnen.
-• Die Stimmauswahl beim Vorlesen zeigt jetzt nur installierte SAPI-Stimmen.
-• Natürliche Erzählerstimmen werden nicht über SAPI bereitgestellt; VoxSelect erklärt diese Einschränkung.
-• Alle neuen Texte sind in zehn Oberflächensprachen lokalisiert.
+• Geringerer Speicherverbrauch im Leerlauf: automatisches Kürzen des Arbeitssatzes, wenn das Fenster ausgeblendet oder minimiert ist – während der Sprachausgabe wird darauf verzichtet.
+• Native Animationen zum Minimieren, Wiederherstellen und Schließen für die eigene Titelleiste.
+• Die Microsoft-Store-Version nutzt jetzt die gepackte Startaufgabe und erscheint nach dem Aktivieren im Task-Manager unter „Start-Apps“.
+• Store- und Installerversion verwenden beim Start jetzt jeweils den richtigen Mechanismus für ihr Paketmodell.
+• Der Datenschutz bleibt unverändert: keine Telemetrie, kein Konto, kein Vorleseverlauf und keine automatische Ausführung von Updates.

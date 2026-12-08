@@ -167,6 +167,27 @@ owns the download, removal, and license. The app never injects, extracts, or
 deletes voice files. Narrator natural voices are not exposed to SAPI; see
 [NARRATOR_AND_VOICES.md](NARRATOR_AND_VOICES.md).
 
+### Performance and window lifetime
+
+`MemoryTrimService` runs only while speech is idle and the settings window is
+hidden/minimized. It performs a full GC and `EmptyWorkingSet`, logs the before/
+after working set and private bytes, and is throttled to avoid page-fault churn.
+It is a mitigation for WPF/.NET baseline memory, not a native-memory rewrite; see
+[MEMORY.md](MEMORY.md).
+
+`SettingsWindow` uses custom `WindowChrome` with `WindowStyle=None`. Windows
+disables DWM transitions for that style, so `ThemeService.ApplyWindowTheme`
+explicitly enables `DWMWA_TRANSITIONS_FORCEDISABLED=0`. Minimize/maximize use
+`SystemCommands`; close-to-tray uses a short opacity fade.
+
+### Packaged startup
+
+Unpackaged builds use `StartupService` (HKCU Run). Packaged Store builds cannot
+use HKCU Run; they declare a `windows.startupTask` extension and launch
+`VoxSelectStartup.exe`, a copy of the main executable that injects the autostart
+argument. `PackagedStartupService` uses the WinRT `StartupTask` API. See
+[PACKAGED_STARTUP.md](PACKAGED_STARTUP.md).
+
 ### Update check and signed manifest
 
 `UpdateService` performs one HTTPS GET to the GitHub Releases API with a 12-second

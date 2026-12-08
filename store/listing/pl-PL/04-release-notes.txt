@@ -1,7 +1,7 @@
-VoxSelect 1.2.0
+VoxSelect 1.3.0
 
-• Nowe ustawienie Wygląd i nowe menu obszaru powiadomień: System Windows, Jasny lub Ciemny.
-• Zarządzaj głosami na stronie Czytanie: otwieraj ustawienia mowy lub języka systemu Windows, odświeżaj zainstalowane głosy i otwieraj ustawienia Narratora.
-• Lista głosów do czytania pokazuje teraz tylko zainstalowane głosy SAPI.
-• Naturalne głosy Narratora nie są udostępniane przez SAPI; VoxSelect wyjaśnia to ograniczenie.
-• Wszystkie nowe teksty są przetłumaczone na dziesięć języków interfejsu.
+• Mniejsze zużycie pamięci w spoczynku: automatyczne przycinanie zestawu roboczego, gdy okno jest ukryte lub zminimalizowane; pomijane podczas czytania.
+• Natywne animacje minimalizowania, przywracania i zamykania dla niestandardowego paska tytułu.
+• Wersja z Microsoft Store korzysta teraz z zadania uruchamiania z pakietu i po jego włączeniu pojawia się w Menedżerze zadań → Aplikacje startowe.
+• Uruchamianie przy logowaniu w wersji Store i w instalatorze korzysta teraz z mechanizmu właściwego dla danego modelu pakowania.
+• Prywatność się nie zmienia: bez telemetrii, konta, historii czytania i automatycznego uruchamiania aktualizacji.

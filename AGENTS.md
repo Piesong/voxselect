@@ -7,7 +7,7 @@ short. Read `docs/ARCHITECTURE.md` only for the area you are changing.
 
 A ~250 KB WPF app targeting **.NET Framework 4.8**. It reads the current text
 selection with a global shortcut, using installed Windows SAPI voices. No runtime
-NuGet packages. Portable and no-UAC per-user installer. Current release: **1.2**.
+NuGet packages. Portable and no-UAC per-user installer. Current release: **1.3**.
 
 ## Fast commands
 
@@ -50,6 +50,8 @@ Local-only toolchain used during development (ignored by git):
 | Supported UI languages | `Core/LanguageCatalog.cs` |
 | Voice manager / Settings links | `Views/VoiceManagerWindow.xaml`, `Services/ShellService.cs` |
 | Narrator voice limitations | `docs/NARRATOR_AND_VOICES.md` |
+| Memory trim | `Services/MemoryTrimService.cs`, `docs/MEMORY.md` |
+| Packaged startup task | `Services/PackagedStartupService.cs`, `docs/PACKAGED_STARTUP.md` |
 | Update check and signed manifest | `Services/UpdateService.cs`, `Core/ReleaseManifest.cs` |
 | Contributors/sponsors data | `Core/Credits.cs` |
 | Main state and commands | `ViewModels/MainViewModel.cs` |
@@ -66,7 +68,9 @@ Local-only toolchain used during development (ignored by git):
 1. **Target `net48`; no `System.Range`/`Index` syntax, no APIs absent from .NET
    Framework 4.8, no third-party runtime package.**
 2. **No UAC.** Manifest is `asInvoker`; installer is `PrivilegesRequired=lowest`
-   and installs under `{localappdata}`. Startup uses `HKCU` only.
+   and installs under `{localappdata}`. Unpackaged startup uses `HKCU`; packaged
+   Store builds use the `windows.startupTask` manifest extension instead (MSIX
+   ignores `HKCU\Run`).
 3. **Never log or persist selected text or clipboard contents.** Log lengths and
    source (`UiAutomation`/`Clipboard`) only.
 4. **Escape all speech text.** `SsmlBuilder` must remain the only place that
@@ -112,8 +116,9 @@ settings JSON. Keep the `ReadingProfile` contract (rate/pitch/volume per culture
   normal medium-integrity desktop folder for speech tests.
 - `CopyFromScreen` on a 200% DPI display captures a virtualized/cropped image.
   Call `SetProcessDpiAwarenessContext(-4)` in the capture process.
-- Inno Setup 6.7+ may be installed at `C:\Users\Public\InnoSetup6\ISCC.exe` during
-  development; the build script also searches standard per-user locations.
+- Inno Setup 6.7+ may be installed per-user (`%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe`)
+  or in a local development folder; the build script searches both standard locations.
+  Do not hard-code a username or a machine-specific path.
 - The repository `.tools/` and `dist/` folders are gitignored.
 
 ## Token-saving rules for AI agents

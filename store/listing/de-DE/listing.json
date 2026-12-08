@@ -17,7 +17,7 @@
     "Keine Telemetrie, kein Konto, kein Vorleseverlauf; ausgewählter Text wird nie protokolliert oder gesendet.",
     "Portables ZIP und UAC-freier Installer pro Benutzer; keine Administratorrechte."
   ],
-  "releaseNotes": "VoxSelect 1.2.0\n\n• Neue Einstellung „Darstellung“ und Infobereichsmenü: Systemeinstellung folgen, Hell oder Dunkel.\n• Stimmen jetzt auf der Seite „Vorlesen“ verwalten: Spracheinstellungen oder „Sprache und Region“ öffnen, installierte Stimmen aktualisieren und die Erzählereinstellungen öffnen.\n• Die Stimmauswahl beim Vorlesen zeigt jetzt nur installierte SAPI-Stimmen.\n• Natürliche Erzählerstimmen werden nicht über SAPI bereitgestellt; VoxSelect erklärt diese Einschränkung.\n• Alle neuen Texte sind in zehn Oberflächensprachen lokalisiert.",
+  "releaseNotes": "VoxSelect 1.3.0\n\n• Geringerer Speicherverbrauch im Leerlauf: automatisches Kürzen des Arbeitssatzes, wenn das Fenster ausgeblendet oder minimiert ist – während der Sprachausgabe wird darauf verzichtet.\n• Native Animationen zum Minimieren, Wiederherstellen und Schließen für die eigene Titelleiste.\n• Die Microsoft-Store-Version nutzt jetzt die gepackte Startaufgabe und erscheint nach dem Aktivieren im Task-Manager unter „Start-Apps“.\n• Store- und Installerversion verwenden beim Start jetzt jeweils den richtigen Mechanismus für ihr Paketmodell.\n• Der Datenschutz bleibt unverändert: keine Telemetrie, kein Konto, kein Vorleseverlauf und keine automatische Ausführung von Updates.",
   "keywords": [
     "Text zu Sprache",
     "TTS",

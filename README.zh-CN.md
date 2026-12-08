@@ -29,6 +29,13 @@ VoxSelect 是一款轻量、开源的 Windows 10/11 文字朗读工具。它常�
 
 </details>
 
+## 1.3 新功能
+
+- **降低空闲内存**：启动稳定后、最小化/隐藏时以及每 10 分钟空闲时自动收缩工作集；朗读中或设置窗口可见时不执行。权衡见[内存说明](docs/MEMORY.md)。
+- **原生窗口动画**：自定义标题栏不再关闭 Windows 的最小化/恢复/关闭过渡；关闭到托盘使用短暂淡出。
+- **商店版开机启动**：打包版改用 `windows.startupTask`，不再依赖被 MSIX 忽略的 `HKCU\Run`；用户启用后会出现在任务管理器“启动应用”中。
+- **迁移清理**：仓库已迁移到 `I:\deepseek-harness\windows_app_dev`，见[迁移说明](docs/MIGRATION_I_DRIVE.md)。
+
 ## 1.2 新功能
 
 - **九种界面语言 + 阿拉伯语 RTL**：English、简体中文、繁體中文、日本語、Deutsch、Español、Français、Polski、Čeština、العربية。
@@ -175,12 +182,16 @@ tests\VoxSelect.Tests\bin\Release\net48\VoxSelect.Tests.exe
 - [维护与依赖策略](docs/MAINTENANCE.md)
 - [兼容性](docs/COMPATIBILITY.md)
 - [路线图](docs/ROADMAP.md)
+- [内存与空闲收缩](docs/MEMORY.md)
+- [商店版开机启动](docs/PACKAGED_STARTUP.md)
+- [I: 盘迁移说明](docs/MIGRATION_I_DRIVE.md)
 - [故障排查](docs/TROUBLESHOOTING.md)
 - [第三方声明](THIRD-PARTY-NOTICES.md)
 - [贡献者](CONTRIBUTORS.md) 与 [赞助者](SPONSORS.md)
 - [GitHub 发布指南](docs/GITHUB_UPLOAD_GUIDE.md)
 - [Microsoft Store 商店一览素材包](store/README.md)（十种语言、截图、图像）
-- [VoxSelect 1.2 发布与后续改进说明书](docs/V1.2_RELEASE_AND_IMPROVEMENT_GUIDE.md)
+- [VoxSelect 1.3 发布与后续改进说明书](docs/V1.3_RELEASE_AND_IMPROVEMENT_GUIDE.md)
+- [VoxSelect 1.2 发布说明书（历史）](docs/V1.2_RELEASE_AND_IMPROVEMENT_GUIDE.md)
 - [VoxSelect 1.1 发布说明书（历史）](docs/V1.1_RELEASE_AND_IMPROVEMENT_GUIDE.md)
 
 ## 设计目标

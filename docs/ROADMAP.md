@@ -39,7 +39,7 @@ priority over new features.
 - [ ] Automated UI smoke test on a Windows 11 VM in CI (desktop automation is
       not available on standard headless runners).
 
-## v1.2 — Themes, voices, and Store polish (current)
+## v1.2 — Themes, voices, and Store polish (released)
 
 - [x] Manual **Follow Windows / Light / Dark** appearance, in Settings and the
       tray menu.
@@ -54,7 +54,17 @@ priority over new features.
 - [x] Deferred: download + verify update assets (the app still only checks
       GitHub Releases and opens the release page).
 
-## v1.3 — Verification and distribution
+## v1.3 — Performance and packaged startup (current)
+
+- [x] Idle memory trim after startup, on hide/minimize, and periodically.
+- [x] Native DWM minimize/restore/close transitions for the custom chrome;
+      fade when hiding to the tray.
+- [x] Store/MSIX `windows.startupTask`; no HKCU Run in packaged builds.
+- [x] Startup launcher copy for the autostart argument.
+- [x] Repository migrated to `I:\deepseek-harness\windows_app_dev`; relative
+      NuGet config and old-directory cleanup guide.
+
+## v1.4 — Verification and distribution
 
 - [ ] Full manual PDF/Electron validation across Acrobat, Edge, Chrome, VS Code.
       See [ROADMAP_EXPLAINED.md](ROADMAP_EXPLAINED.md#1-full-manual-pdfelectron-validation-across-acrobat-edge-chrome-vs-code).
@@ -62,7 +72,6 @@ priority over new features.
       See [ROADMAP_EXPLAINED.md](ROADMAP_EXPLAINED.md#2-automated-ui-smoke-test-on-a-windows-11-vm-in-ci).
 - [ ] Screenshot artifact and log upload from the desktop smoke workflow.
 - [ ] MSIX `.msixbundle` for x64 + ARM64.
-- [ ] Store `windows.startupTask` instead of the HKCU Run key inside MSIX.
 - [ ] More languages: Portuguese, Italian, Korean, Russian, Turkish.
 - [ ] Optional auto language detection (offline heuristic) in addition to the
       switch shortcut.

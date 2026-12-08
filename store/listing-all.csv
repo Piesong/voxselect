@@ -17,13 +17,13 @@ Make it yours:
 • Follow the Windows light/dark theme or use high-contrast mode.
 • Start with Windows, close to the notification area, or run the portable ZIP.
 
-Updates are optional and privacy-preserving: VoxSelect only checks GitHub Releases and opens the release page. It never downloads or runs an installer automatically.","VoxSelect 1.2.0
+Updates are optional and privacy-preserving: VoxSelect only checks GitHub Releases and opens the release page. It never downloads or runs an installer automatically.","VoxSelect 1.3.0
 
-• New Appearance setting and tray menu: Follow Windows, Light or Dark.
-• Manage voices from the Reading page: open Windows Speech or Language settings, refresh installed voices, and open Narrator settings.
-• The Reading voice list now shows only installed SAPI voices.
-• Narrator natural voices are not exposed through SAPI; VoxSelect explains this limitation.
-• All new text is localized in ten UI languages.",© 2026 Piesong. VoxSelect is not affiliated with Microsoft.,MIT License. The full license text is available at https://github.com/Piesong/voxselect/blob/main/LICENSE.,Piesong,text to speech | TTS | read aloud | accessibility | clipboard reader | Windows | productivity,Read selected text aloud with the global shortcut Ctrl+Alt+S (configurable).,"Switch reading languages with Ctrl+Alt+L; each language keeps its own voice, speed, pitch and volume.","Use any installed Windows SAPI voice, including offline voices.",Read clipboard text from the tray when an app does not expose a selection.,"Ten UI languages, including Arabic with right-to-left layout.","Light, dark and high-contrast themes with per-monitor DPI support.","No telemetry, no account, no reading history; selected text is never logged or sent.",Portable ZIP and no-UAC per-user installer; no administrator rights.
+• Lower idle memory: automatic working-set trimming when hidden or minimized, skipped while speech is active.
+• Native minimize, restore and close animations for the custom title bar.
+• The Microsoft Store build now uses the packaged startup task and appears in Task Manager → Startup apps after you enable it.
+• Store and installer startup now use the correct mechanism for each packaging model.
+• Privacy is unchanged: no telemetry, account, reading history or automatic update execution.",© 2026 Piesong. VoxSelect is not affiliated with Microsoft.,MIT License. The full license text is available at https://github.com/Piesong/voxselect/blob/main/LICENSE.,Piesong,text to speech | TTS | read aloud | accessibility | clipboard reader | Windows | productivity,Read selected text aloud with the global shortcut Ctrl+Alt+S (configurable).,"Switch reading languages with Ctrl+Alt+L; each language keeps its own voice, speed, pitch and volume.","Use any installed Windows SAPI voice, including offline voices.",Read clipboard text from the tray when an app does not expose a selection.,"Ten UI languages, including Arabic with right-to-left layout.","Light, dark and high-contrast themes with per-monitor DPI support.","No telemetry, no account, no reading history; selected text is never logged or sent.",Portable ZIP and no-UAC per-user installer; no administrator rights.
 zh-CN,简体中文,VoxSelect,VoxSelect,VoxSelect,VoxSelect 是一款轻量、开源的 Windows 10/11 文字朗读工具。在任意应用中选中文字，按全局快捷键，即可用 Windows 本地语音朗读。支持十种界面语言、按语言保存语音设置，无遥测、无账号。,"VoxSelect 让 Windows 朗读你选中的文字。
 
 在浏览器、PDF、Word、聊天窗口或任何向辅助功能暴露选区的应用中选中文字，按 Ctrl+Alt+S 即可用 Windows 本地语音朗读。按 Ctrl+Alt+X 停止，按 Ctrl+Alt+L 切换到下一种朗读语言。每种语言会记住自己的语音、语速、音调和音量。
@@ -42,13 +42,13 @@ zh-CN,简体中文,VoxSelect,VoxSelect,VoxSelect,VoxSelect 是一款轻量、开
 • 跟随 Windows 浅色/深色主题，或使用高对比度模式。
 • 可随 Windows 启动、关闭到通知区域，或使用便携 ZIP。
 
-更新完全可选且尊重隐私：VoxSelect 只检查 GitHub Releases 并打开 Release 页面，绝不会自动下载或运行安装程序。","VoxSelect 1.2.0
+更新完全可选且尊重隐私：VoxSelect 只检查 GitHub Releases 并打开 Release 页面，绝不会自动下载或运行安装程序。","VoxSelect 1.3.0
 
-• 新增“外观”设置和托盘菜单：跟随 Windows、浅色、深色。
-• 朗读页新增“管理语音”：打开 Windows 语音或语言设置、刷新已安装语音，并可打开讲述人设置。
-• 朗读语音列表现在只显示已安装的 SAPI 语音。
-• 讲述人自然语音不会通过 SAPI 暴露；VoxSelect 会说明这一限制。
-• 所有新增文字均已提供十种界面语言翻译。",© 2026 Piesong。VoxSelect 与 Microsoft 无隶属关系。,MIT 许可证。完整许可证文本见 https://github.com/Piesong/voxselect/blob/main/LICENSE。,Piesong,文字转语音 | TTS | 朗读 | 无障碍 | 剪贴板朗读 | Windows | 效率,使用全局快捷键 Ctrl+Alt+S（可自定义）朗读选中的文字。,使用 Ctrl+Alt+L 切换朗读语言；每种语言保留自己的语音、语速、音调和音量。,使用任意已安装的 Windows SAPI 语音，包括离线语音。,应用不暴露选区时，可从托盘直接朗读剪贴板文字。,十种界面语言，包括阿拉伯语 RTL 布局。,浅色、深色和高对比度主题，支持每显示器 DPI。,无遥测、无账号、不保存朗读历史；选中文字不会被记录或发送。,便携 ZIP 和无 UAC 的当前用户安装程序；不需要管理员权限。
+• 降低空闲内存：隐藏或最小化时自动收缩工作集，朗读中不执行。
+• 自定义标题栏恢复 Windows 原生最小化、恢复和关闭动画。
+• 微软商店版改用打包启动任务，启用后会出现在任务管理器“启动应用”中。
+• 商店版和安装版分别使用适合各自打包方式的开机启动机制。
+• 隐私原则不变：无遥测、无账号、不保存朗读历史，也不会自动执行更新。",© 2026 Piesong。VoxSelect 与 Microsoft 无隶属关系。,MIT 许可证。完整许可证文本见 https://github.com/Piesong/voxselect/blob/main/LICENSE。,Piesong,文字转语音 | TTS | 朗读 | 无障碍 | 剪贴板朗读 | Windows | 效率,使用全局快捷键 Ctrl+Alt+S（可自定义）朗读选中的文字。,使用 Ctrl+Alt+L 切换朗读语言；每种语言保留自己的语音、语速、音调和音量。,使用任意已安装的 Windows SAPI 语音，包括离线语音。,应用不暴露选区时，可从托盘直接朗读剪贴板文字。,十种界面语言，包括阿拉伯语 RTL 布局。,浅色、深色和高对比度主题，支持每显示器 DPI。,无遥测、无账号、不保存朗读历史；选中文字不会被记录或发送。,便携 ZIP 和无 UAC 的当前用户安装程序；不需要管理员权限。
 zh-TW,繁體中文,VoxSelect,VoxSelect,VoxSelect,VoxSelect 是一款輕量、開源的 Windows 10/11 文字朗讀工具。只要在任何應用程式中選取文字，按下全域快速鍵，就能用 Windows 本機語音朗讀。支援十種介面語言、依語言個別儲存語音設定，沒有遙測，也不需要帳號。,"VoxSelect 讓 Windows 朗讀您選取的文字。
 
 無論是瀏覽器、PDF、Word、聊天視窗，或任何會向協助工具公開選取範圍的應用程式，只要選取文字後按下 Ctrl+Alt+S，VoxSelect 就會用 Windows 本機語音朗讀。按 Ctrl+Alt+X 可停止朗讀，按 Ctrl+Alt+L 可切換到下一種朗讀語言。每種語言都會記住自己的語音、語速、音調與音量。
@@ -67,13 +67,13 @@ zh-TW,繁體中文,VoxSelect,VoxSelect,VoxSelect,VoxSelect 是一款輕量、開
 • 可跟隨 Windows 淺色/深色主題，或使用高對比模式。
 • 在「一般」設定頁面中，可選擇隨 Windows 啟動、關閉時縮到通知區域，或使用可攜版 ZIP。
 
-更新完全自由選擇，也兼顧隱私權：VoxSelect 只會檢查 GitHub Releases 並開啟發行頁面，絕不會自動下載或執行安裝程式。","VoxSelect 1.2.0
+更新完全自由選擇，也兼顧隱私權：VoxSelect 只會檢查 GitHub Releases 並開啟發行頁面，絕不會自動下載或執行安裝程式。","VoxSelect 1.3.0
 
-• 新增「外觀」設定與通知區域功能表：可選擇跟隨 Windows、淺色或深色。
-• 可從朗讀頁面管理語音：開啟 Windows 語音或語言設定、重新整理已安裝的語音，以及開啟朗讀程式設定。
-• 朗讀語音清單現在只會顯示已安裝的 SAPI 語音。
-• 朗讀程式的自然語音不會透過 SAPI 公開，VoxSelect 會說明這項限制。
-• 所有新增文字皆已提供十種介面語言的翻譯。",© 2026 Piesong。VoxSelect 與 Microsoft 並無隸屬關係。,MIT 授權。完整授權條文請見 https://github.com/Piesong/voxselect/blob/main/LICENSE。,Piesong,文字轉語音 | TTS | 朗讀 | 無障礙 | 剪貼簿朗讀 | Windows | 生產力,使用全域快速鍵 Ctrl+Alt+S（可自訂）朗讀選取的文字。,以 Ctrl+Alt+L 切換朗讀語言；每種語言各自保留語音、語速、音調與音量。,可使用任何已安裝的 Windows SAPI 語音，包括離線語音。,當應用程式不公開選取範圍時，可從通知區域直接朗讀剪貼簿文字。,十種介面語言，包括採用 RTL 版面配置的阿拉伯語。,淺色、深色與高對比主題，並支援每部顯示器的 DPI。,沒有遙測、沒有帳號、不保留朗讀記錄；選取的文字絕不會被記錄或傳送。,提供可攜版 ZIP 與免 UAC 的個別使用者安裝程式；不需要系統管理員權限。
+• 降低閒置時的記憶體用量：視窗隱藏或最小化時自動修剪工作集，朗讀進行中則不執行。
+• 為自訂標題列加入原生的最小化、還原與關閉動畫。
+• Microsoft Store 版本現在使用封裝式啟動工作，啟用後會顯示在工作管理員的「啟動應用程式」中。
+• Store 版與安裝程式版的啟動方式，現在各自採用適合其封裝模式的機制。
+• 隱私權維持不變：沒有遙測、沒有帳號、不保留朗讀記錄，也不會自動執行更新。",© 2026 Piesong。VoxSelect 與 Microsoft 並無隸屬關係。,MIT 授權。完整授權條文請見 https://github.com/Piesong/voxselect/blob/main/LICENSE。,Piesong,文字轉語音 | TTS | 朗讀 | 無障礙 | 剪貼簿朗讀 | Windows | 生產力,使用全域快速鍵 Ctrl+Alt+S（可自訂）朗讀選取的文字。,以 Ctrl+Alt+L 切換朗讀語言；每種語言各自保留語音、語速、音調與音量。,可使用任何已安裝的 Windows SAPI 語音，包括離線語音。,當應用程式不公開選取範圍時，可從通知區域直接朗讀剪貼簿文字。,十種介面語言，包括採用 RTL 版面配置的阿拉伯語。,淺色、深色與高對比主題，並支援每部顯示器的 DPI。,沒有遙測、沒有帳號、不保留朗讀記錄；選取的文字絕不會被記錄或傳送。,提供可攜版 ZIP 與免 UAC 的個別使用者安裝程式；不需要系統管理員權限。
 ja-JP,日本語,VoxSelect,VoxSelect,VoxSelect,VoxSelect は、Windows 10/11 向けの軽量でオープンソースなテキスト読み上げツールです。任意のアプリでテキストを選んでグローバル ショートカットを押すだけで、Windows にインストールされた音声が読み上げます。10 種類の表示言語と言語ごとの音声設定に対応し、テレメトリもアカウントも不要です。,"VoxSelect は、選んだテキストを Windows に読み上げさせるアプリです。
 
 ブラウザー、PDF、Word、チャットなど、選択範囲を公開しているアプリでテキストを選んで Ctrl+Alt+S を押すと、Windows にインストールされている音声で読み上げます。Ctrl+Alt+X で停止、Ctrl+Alt+L で次の読み上げ言語に切り替えられます。言語ごとに音声、速度、ピッチ、音量を個別に記憶します。
@@ -92,13 +92,13 @@ ja-JP,日本語,VoxSelect,VoxSelect,VoxSelect,VoxSelect は、Windows 10/11 向�
 • Windows のライト/ダーク テーマに従うか、ハイコントラスト モードを使用できます。
 • 設定の「全般」ページで、Windows と一緒に起動する、閉じるときに通知領域へ格納する、といった動作を選べます。ポータブル ZIP での実行にも対応しています。
 
-更新は任意で、プライバシーにも配慮しています。VoxSelect は GitHub Releases を確認してリリース ページを開くだけで、インストーラーを自動でダウンロードしたり実行したりすることはありません。","VoxSelect 1.2.0
+更新は任意で、プライバシーにも配慮しています。VoxSelect は GitHub Releases を確認してリリース ページを開くだけで、インストーラーを自動でダウンロードしたり実行したりすることはありません。","VoxSelect 1.3.0
 
-• 新しい「外観」設定と通知領域メニュー：Windows に合わせる、ライト、ダークから選択できます。
-• 読み上げページから音声を管理できるようになりました。Windows の音声設定または言語設定を開く、インストール済みの音声を更新する、ナレーターの設定を開く、といった操作ができます。
-• 読み上げの音声一覧には、インストール済みの SAPI 音声のみが表示されるようになりました。
-• ナレーターの自然な音声は SAPI では公開されないため、VoxSelect がその制限を説明します。
-• 新しいテキストはすべて 10 種類の表示言語にローカライズされています。",© 2026 Piesong。VoxSelect は Microsoft と提携していません。,MIT ライセンス。ライセンス全文は https://github.com/Piesong/voxselect/blob/main/LICENSE で確認できます。,Piesong,テキスト読み上げ | TTS | 読み上げ | アクセシビリティ | クリップボード読み上げ | Windows | 仕事効率化,グローバル ショートカット Ctrl+Alt+S（変更可能）で、選択したテキストを読み上げます。,Ctrl+Alt+L で読み上げ言語を切り替え。言語ごとに音声、速度、ピッチ、音量を保持します。,インストール済みの Windows SAPI 音声を、オフライン音声も含めて使用できます。,アプリが選択範囲を公開しない場合は、通知領域からクリップボードのテキストを読み上げられます。,10 種類の表示言語。右から左に表示するアラビア語にも対応しています。,ライト、ダーク、ハイコントラストのテーマと、モニターごとの DPI に対応しています。,テレメトリ、アカウント、読み上げ履歴はありません。選択したテキストは記録も送信もされません。,ポータブル ZIP と、UAC 不要のユーザー単位インストーラー。管理者権限は必要ありません。
+• 待機時のメモリ使用量を削減：非表示または最小化したときにワーキング セットを自動的にトリミングします（読み上げ中は実行しません）。
+• カスタム タイトル バーに、Windows 標準の最小化、復元、閉じるアニメーションを追加。
+• Microsoft Store 版はパッケージ対応のスタートアップ タスクを使用するようになりました。有効にすると、タスク マネージャーの「スタートアップ アプリ」に表示されます。
+• Store 版とインストーラー版のスタートアップが、それぞれのパッケージ形式に適した仕組みを使用するようになりました。
+• プライバシーは変わりません：テレメトリ、アカウント、読み上げ履歴、更新プログラムの自動実行は一切ありません。",© 2026 Piesong。VoxSelect は Microsoft と提携していません。,MIT ライセンス。ライセンス全文は https://github.com/Piesong/voxselect/blob/main/LICENSE で確認できます。,Piesong,テキスト読み上げ | TTS | 読み上げ | アクセシビリティ | クリップボード読み上げ | Windows | 仕事効率化,グローバル ショートカット Ctrl+Alt+S（変更可能）で、選択したテキストを読み上げます。,Ctrl+Alt+L で読み上げ言語を切り替え。言語ごとに音声、速度、ピッチ、音量を保持します。,インストール済みの Windows SAPI 音声を、オフライン音声も含めて使用できます。,アプリが選択範囲を公開しない場合は、通知領域からクリップボードのテキストを読み上げられます。,10 種類の表示言語。右から左に表示するアラビア語にも対応しています。,ライト、ダーク、ハイコントラストのテーマと、モニターごとの DPI に対応しています。,テレメトリ、アカウント、読み上げ履歴はありません。選択したテキストは記録も送信もされません。,ポータブル ZIP と、UAC 不要のユーザー単位インストーラー。管理者権限は必要ありません。
 de-DE,Deutsch,VoxSelect,VoxSelect,VoxSelect,"VoxSelect ist ein schlanker Open-Source-Textvorleser für Windows 10 und 11. Markieren Sie Text in einer beliebigen App, drücken Sie eine globale Tastenkombination und hören Sie mit einer lokalen Windows-Stimme zu. Zehn Oberflächensprachen, Stimmeinstellungen pro Sprache – ohne Telemetrie und ohne Konto.","VoxSelect lässt Windows den Text vorlesen, den Sie auswählen.
 
 Markieren Sie Text in einem Browser, in einem PDF, in Word, in einem Chat oder in einer beliebigen App, die eine Auswahl bereitstellt, und drücken Sie Ctrl+Alt+S. VoxSelect liest ihn mit einer in Windows installierten Stimme vor. Mit Ctrl+Alt+X halten Sie an, mit Ctrl+Alt+L wechseln Sie zur nächsten Vorlesesprache. Jede Sprache merkt sich ihre eigene Stimme, Geschwindigkeit, Tonhöhe und Lautstärke.
@@ -117,13 +117,13 @@ Nach Ihren Wünschen anpassbar:
 • Folgen Sie dem hellen oder dunklen Windows-Design oder verwenden Sie den Modus für hohen Kontrast.
 • Starten Sie mit Windows, schließen Sie in den Infobereich oder verwenden Sie das portable ZIP.
 
-Updates sind optional und datenschutzfreundlich: VoxSelect prüft nur GitHub Releases und öffnet die Release-Seite. Es lädt niemals automatisch einen Installer herunter oder führt ihn aus.","VoxSelect 1.2.0
+Updates sind optional und datenschutzfreundlich: VoxSelect prüft nur GitHub Releases und öffnet die Release-Seite. Es lädt niemals automatisch einen Installer herunter oder führt ihn aus.","VoxSelect 1.3.0
 
-• Neue Einstellung „Darstellung“ und Infobereichsmenü: Systemeinstellung folgen, Hell oder Dunkel.
-• Stimmen jetzt auf der Seite „Vorlesen“ verwalten: Spracheinstellungen oder „Sprache und Region“ öffnen, installierte Stimmen aktualisieren und die Erzählereinstellungen öffnen.
-• Die Stimmauswahl beim Vorlesen zeigt jetzt nur installierte SAPI-Stimmen.
-• Natürliche Erzählerstimmen werden nicht über SAPI bereitgestellt; VoxSelect erklärt diese Einschränkung.
-• Alle neuen Texte sind in zehn Oberflächensprachen lokalisiert.",© 2026 Piesong. VoxSelect steht in keiner Verbindung zu Microsoft.,MIT-Lizenz. Der vollständige Lizenztext ist unter https://github.com/Piesong/voxselect/blob/main/LICENSE verfügbar.,Piesong,Text zu Sprache | TTS | Vorlesen | Barrierefreiheit | Zwischenablage vorlesen | Windows | Produktivität,Liest ausgewählten Text über die globale Tastenkombination Ctrl+Alt+S vor (anpassbar).,"Wechselt mit Ctrl+Alt+L die Vorlesesprache; jede Sprache behält ihre eigene Stimme, Geschwindigkeit, Tonhöhe und Lautstärke.","Nutzt jede installierte Windows-SAPI-Stimme, auch Offline-Stimmen.","Liest Zwischenablage-Text über das Infobereichssymbol vor, wenn eine App keine Auswahl bereitstellt.","Zehn Oberflächensprachen, darunter Arabisch mit Layout von rechts nach links.","Helles, dunkles und kontrastreiches Design mit DPI-Unterstützung pro Monitor.","Keine Telemetrie, kein Konto, kein Vorleseverlauf; ausgewählter Text wird nie protokolliert oder gesendet.",Portables ZIP und UAC-freier Installer pro Benutzer; keine Administratorrechte.
+• Geringerer Speicherverbrauch im Leerlauf: automatisches Kürzen des Arbeitssatzes, wenn das Fenster ausgeblendet oder minimiert ist – während der Sprachausgabe wird darauf verzichtet.
+• Native Animationen zum Minimieren, Wiederherstellen und Schließen für die eigene Titelleiste.
+• Die Microsoft-Store-Version nutzt jetzt die gepackte Startaufgabe und erscheint nach dem Aktivieren im Task-Manager unter „Start-Apps“.
+• Store- und Installerversion verwenden beim Start jetzt jeweils den richtigen Mechanismus für ihr Paketmodell.
+• Der Datenschutz bleibt unverändert: keine Telemetrie, kein Konto, kein Vorleseverlauf und keine automatische Ausführung von Updates.",© 2026 Piesong. VoxSelect steht in keiner Verbindung zu Microsoft.,MIT-Lizenz. Der vollständige Lizenztext ist unter https://github.com/Piesong/voxselect/blob/main/LICENSE verfügbar.,Piesong,Text zu Sprache | TTS | Vorlesen | Barrierefreiheit | Zwischenablage vorlesen | Windows | Produktivität,Liest ausgewählten Text über die globale Tastenkombination Ctrl+Alt+S vor (anpassbar).,"Wechselt mit Ctrl+Alt+L die Vorlesesprache; jede Sprache behält ihre eigene Stimme, Geschwindigkeit, Tonhöhe und Lautstärke.","Nutzt jede installierte Windows-SAPI-Stimme, auch Offline-Stimmen.","Liest Zwischenablage-Text über das Infobereichssymbol vor, wenn eine App keine Auswahl bereitstellt.","Zehn Oberflächensprachen, darunter Arabisch mit Layout von rechts nach links.","Helles, dunkles und kontrastreiches Design mit DPI-Unterstützung pro Monitor.","Keine Telemetrie, kein Konto, kein Vorleseverlauf; ausgewählter Text wird nie protokolliert oder gesendet.",Portables ZIP und UAC-freier Installer pro Benutzer; keine Administratorrechte.
 es-ES,Español,VoxSelect,VoxSelect,VoxSelect,"VoxSelect es un lector de texto a voz ligero y de código abierto para Windows 10 y 11. Seleccione texto en cualquier aplicación, pulse un atajo global y escuche con una voz local de Windows. Diez idiomas de interfaz, ajustes de voz por idioma y sin telemetría ni cuenta.","VoxSelect hace que Windows lea el texto que selecciona.
 
 Seleccione texto en un navegador, un PDF, Word, un chat o cualquier aplicación que exponga una selección y pulse Ctrl+Alt+S. VoxSelect lo lee en voz alta con una voz instalada en Windows. Pulse Ctrl+Alt+X para detenerse o Ctrl+Alt+L para cambiar al siguiente idioma de lectura. Cada idioma recuerda su propia voz, velocidad, tono y volumen.
@@ -142,13 +142,13 @@ Adáptelo a su gusto:
 • Siga el tema claro u oscuro de Windows o use el modo de alto contraste.
 • Inicie con Windows, cierre en el área de notificación o use el ZIP portátil.
 
-Las actualizaciones son opcionales y respetan la privacidad: VoxSelect solo consulta GitHub Releases y abre la página de la versión. Nunca descarga ni ejecuta un instalador automáticamente.","VoxSelect 1.2.0
+Las actualizaciones son opcionales y respetan la privacidad: VoxSelect solo consulta GitHub Releases y abre la página de la versión. Nunca descarga ni ejecuta un instalador automáticamente.","VoxSelect 1.3.0
 
-• Nuevo ajuste de Apariencia y menú del área de notificación: Seguir Windows, Claro u Oscuro.
-• Administre las voces desde la página Lectura: abra Voz de Windows o Idioma y región, actualice las voces instaladas y abra la configuración del Narrador.
-• La lista de voces de lectura ahora solo muestra las voces SAPI instaladas.
-• Las voces naturales del Narrador no se exponen a través de SAPI; VoxSelect explica esta limitación.
-• Todos los textos nuevos están localizados en diez idiomas de interfaz.",© 2026 Piesong. VoxSelect no está afiliado a Microsoft.,Licencia MIT. El texto completo de la licencia está disponible en https://github.com/Piesong/voxselect/blob/main/LICENSE.,Piesong,texto a voz | TTS | lectura en voz alta | accesibilidad | lector de Portapapeles | Windows | productividad,Lee en voz alta el texto seleccionado con el atajo global Ctrl+Alt+S (configurable).,"Cambia el idioma de lectura con Ctrl+Alt+L; cada idioma conserva su propia voz, velocidad, tono y volumen.","Usa cualquier voz SAPI de Windows instalada, incluidas las voces sin conexión.",Lee el texto del Portapapeles desde el área de notificación cuando una aplicación no expone una selección.,"Diez idiomas de interfaz, incluido el árabe con diseño de derecha a izquierda.","Temas claro, oscuro y de alto contraste con compatibilidad de DPI por monitor.","Sin telemetría, sin cuenta y sin historial de lectura; el texto seleccionado nunca se registra ni se envía.",ZIP portátil e instalador por usuario sin UAC; sin derechos de administrador.
+• Menor consumo de memoria en reposo: recorte automático del conjunto de trabajo cuando la ventana está oculta o minimizada, omitido mientras se está leyendo.
+• Animaciones nativas de minimizar, restaurar y cerrar para la barra de título personalizada.
+• La compilación de Microsoft Store ahora usa la tarea de inicio empaquetada y aparece en el Administrador de tareas → Aplicaciones de inicio después de activarla.
+• El inicio de la versión de Store y del instalador ahora usa el mecanismo correcto para cada modelo de empaquetado.
+• La privacidad no cambia: sin telemetría, sin cuenta, sin historial de lectura y sin ejecución automática de actualizaciones.",© 2026 Piesong. VoxSelect no está afiliado a Microsoft.,Licencia MIT. El texto completo de la licencia está disponible en https://github.com/Piesong/voxselect/blob/main/LICENSE.,Piesong,texto a voz | TTS | lectura en voz alta | accesibilidad | lector de Portapapeles | Windows | productividad,Lee en voz alta el texto seleccionado con el atajo global Ctrl+Alt+S (configurable).,"Cambia el idioma de lectura con Ctrl+Alt+L; cada idioma conserva su propia voz, velocidad, tono y volumen.","Usa cualquier voz SAPI de Windows instalada, incluidas las voces sin conexión.",Lee el texto del Portapapeles desde el área de notificación cuando una aplicación no expone una selección.,"Diez idiomas de interfaz, incluido el árabe con diseño de derecha a izquierda.","Temas claro, oscuro y de alto contraste con compatibilidad de DPI por monitor.","Sin telemetría, sin cuenta y sin historial de lectura; el texto seleccionado nunca se registra ni se envía.",ZIP portátil e instalador por usuario sin UAC; sin derechos de administrador.
 fr-FR,Français,VoxSelect,VoxSelect,VoxSelect,"VoxSelect est un lecteur de synthèse vocale léger et open source pour Windows 10 et 11. Sélectionnez du texte dans n’importe quelle application, appuyez sur un raccourci global et écoutez-le avec une voix Windows locale. Dix langues d’interface, des réglages de voix par langue, sans télémétrie ni compte.","VoxSelect fait lire à Windows le texte que vous sélectionnez.
 
 Sélectionnez du texte dans un navigateur, un PDF, Word, une conversation ou toute application qui expose sa sélection, puis appuyez sur Ctrl+Alt+S. VoxSelect le lit à voix haute avec une voix installée dans Windows. Appuyez sur Ctrl+Alt+X pour arrêter, ou sur Ctrl+Alt+L pour passer à la langue de lecture suivante. Chaque langue mémorise sa propre voix, sa vitesse, sa tonalité et son volume.
@@ -167,13 +167,13 @@ Conçu pour la confidentialité :
 • Suivez le thème clair/sombre de Windows ou utilisez le mode contraste élevé.
 • Démarrez avec Windows, fermez vers la zone de notification ou utilisez l’archive ZIP portable.
 
-Les mises à jour sont facultatives et respectueuses de votre vie privée : VoxSelect se contente de consulter GitHub Releases et d’ouvrir la page de la version. Il ne télécharge et n’exécute jamais un programme d’installation automatiquement.","VoxSelect 1.2.0
+Les mises à jour sont facultatives et respectueuses de votre vie privée : VoxSelect se contente de consulter GitHub Releases et d’ouvrir la page de la version. Il ne télécharge et n’exécute jamais un programme d’installation automatiquement.","VoxSelect 1.3.0
 
-• Nouveau réglage Apparence et nouveau menu de la zone de notification : Suivre Windows, Clair ou Sombre.
-• Gérez les voix depuis la page Lecture : ouvrez les paramètres de parole ou de langue de Windows, actualisez les voix installées et ouvrez les paramètres du Narrateur.
-• La liste des voix de lecture affiche désormais uniquement les voix SAPI installées.
-• Les voix naturelles du Narrateur ne sont pas exposées via SAPI ; VoxSelect explique cette limitation.
-• Tous les nouveaux textes sont traduits dans les dix langues de l’interface.",© 2026 Piesong. VoxSelect n’est pas affilié à Microsoft.,Licence MIT. Le texte intégral de la licence est disponible à l’adresse https://github.com/Piesong/voxselect/blob/main/LICENSE.,Piesong,synthèse vocale | TTS | lecture à voix haute | accessibilité | lecteur de presse-papiers | Windows | productivité,Lisez à voix haute le texte sélectionné avec le raccourci global Ctrl+Alt+S (personnalisable).,"Changez de langue de lecture avec Ctrl+Alt+L ; chaque langue conserve sa propre voix, sa vitesse, sa tonalité et son volume.","Utilisez n’importe quelle voix SAPI Windows installée, y compris les voix hors connexion.",Lisez le texte du presse-papiers depuis la zone de notification lorsqu’une application n’expose pas sa sélection.,"Dix langues d’interface, dont l’arabe avec une mise en page de droite à gauche (RTL).","Thèmes clair, sombre et contraste élevé, avec prise en charge du DPI par moniteur.","Aucune télémétrie, aucun compte, aucun historique de lecture ; le texte sélectionné n’est jamais journalisé ni envoyé.",Archive ZIP portable et programme d’installation par utilisateur sans UAC ; aucun droit administrateur.
+• Mémoire inactive réduite : réduction automatique de l’ensemble de travail lorsque la fenêtre est masquée ou réduite, opération ignorée pendant la lecture.
+• Animations natives de réduction, de restauration et de fermeture pour la barre de titre personnalisée.
+• La version Microsoft Store utilise désormais la tâche de démarrage empaquetée et apparaît dans le Gestionnaire des tâches → Applications de démarrage après son activation.
+• Le démarrage de la version Store et celui de l’installateur utilisent désormais le mécanisme adapté à chaque mode de distribution.
+• La confidentialité ne change pas : aucune télémétrie, aucun compte, aucun historique de lecture et aucune exécution automatique des mises à jour.",© 2026 Piesong. VoxSelect n’est pas affilié à Microsoft.,Licence MIT. Le texte intégral de la licence est disponible à l’adresse https://github.com/Piesong/voxselect/blob/main/LICENSE.,Piesong,synthèse vocale | TTS | lecture à voix haute | accessibilité | lecteur de presse-papiers | Windows | productivité,Lisez à voix haute le texte sélectionné avec le raccourci global Ctrl+Alt+S (personnalisable).,"Changez de langue de lecture avec Ctrl+Alt+L ; chaque langue conserve sa propre voix, sa vitesse, sa tonalité et son volume.","Utilisez n’importe quelle voix SAPI Windows installée, y compris les voix hors connexion.",Lisez le texte du presse-papiers depuis la zone de notification lorsqu’une application n’expose pas sa sélection.,"Dix langues d’interface, dont l’arabe avec une mise en page de droite à gauche (RTL).","Thèmes clair, sombre et contraste élevé, avec prise en charge du DPI par moniteur.","Aucune télémétrie, aucun compte, aucun historique de lecture ; le texte sélectionné n’est jamais journalisé ni envoyé.",Archive ZIP portable et programme d’installation par utilisateur sans UAC ; aucun droit administrateur.
 pl-PL,Polski,VoxSelect,VoxSelect,VoxSelect,"VoxSelect to lekkie narzędzie open source do czytania tekstu na głos w systemie Windows 10 i 11. Zaznacz tekst w dowolnej aplikacji, naciśnij globalny skrót i słuchaj, jak czyta go lokalny głos systemu Windows. Dziesięć języków interfejsu, ustawienia głosu dla każdego języka, bez telemetrii i bez konta.","VoxSelect sprawia, że system Windows czyta zaznaczony przez Ciebie tekst.
 
 Zaznacz tekst w przeglądarce, pliku PDF, programie Word, oknie czatu lub dowolnej aplikacji, która udostępnia zaznaczenie, a następnie naciśnij Ctrl+Alt+S. VoxSelect przeczyta go na głos głosem zainstalowanym w systemie Windows. Naciśnij Ctrl+Alt+X, aby zatrzymać czytanie, lub Ctrl+Alt+L, aby przejść do następnego języka czytania. Każdy język pamięta własny głos, szybkość, wysokość i głośność.
@@ -192,13 +192,13 @@ Dostosuj do siebie:
 • Korzystaj z jasnego lub ciemnego motywu systemu Windows albo z trybu wysokiego kontrastu.
 • Uruchamiaj razem z systemem Windows, zamykaj do obszaru powiadomień lub używaj przenośnej paczki ZIP.
 
-Aktualizacje są opcjonalne i dbają o prywatność: VoxSelect tylko sprawdza GitHub Releases i otwiera stronę wydania. Nigdy nie pobiera ani nie uruchamia instalatora automatycznie.","VoxSelect 1.2.0
+Aktualizacje są opcjonalne i dbają o prywatność: VoxSelect tylko sprawdza GitHub Releases i otwiera stronę wydania. Nigdy nie pobiera ani nie uruchamia instalatora automatycznie.","VoxSelect 1.3.0
 
-• Nowe ustawienie Wygląd i nowe menu obszaru powiadomień: System Windows, Jasny lub Ciemny.
-• Zarządzaj głosami na stronie Czytanie: otwieraj ustawienia mowy lub języka systemu Windows, odświeżaj zainstalowane głosy i otwieraj ustawienia Narratora.
-• Lista głosów do czytania pokazuje teraz tylko zainstalowane głosy SAPI.
-• Naturalne głosy Narratora nie są udostępniane przez SAPI; VoxSelect wyjaśnia to ograniczenie.
-• Wszystkie nowe teksty są przetłumaczone na dziesięć języków interfejsu.",© 2026 Piesong. VoxSelect nie jest powiązany z firmą Microsoft.,Licencja MIT. Pełny tekst licencji jest dostępny pod adresem https://github.com/Piesong/voxselect/blob/main/LICENSE.,Piesong,synteza mowy | TTS | czytanie na głos | ułatwienia dostępu | czytnik schowka | Windows | produktywność,Czytaj zaznaczony tekst na głos za pomocą globalnego skrótu Ctrl+Alt+S (można go zmienić).,"Zmieniaj język czytania skrótem Ctrl+Alt+L; każdy język zachowuje własny głos, szybkość, wysokość i głośność.","Używaj dowolnego zainstalowanego głosu SAPI systemu Windows, w tym głosów działających w trybie offline.","Czytaj tekst ze schowka z poziomu obszaru powiadomień, gdy aplikacja nie udostępnia zaznaczenia.","Dziesięć języków interfejsu, w tym arabski z układem od prawej do lewej (RTL).","Jasny, ciemny i wysokokontrastowy motyw oraz obsługa DPI dla każdego monitora.","Bez telemetrii, konta i historii czytania; zaznaczony tekst nigdy nie jest zapisywany w dzienniku ani wysyłany.",Przenośna paczka ZIP i instalator dla użytkownika bez UAC; bez uprawnień administratora.
+• Mniejsze zużycie pamięci w spoczynku: automatyczne przycinanie zestawu roboczego, gdy okno jest ukryte lub zminimalizowane; pomijane podczas czytania.
+• Natywne animacje minimalizowania, przywracania i zamykania dla niestandardowego paska tytułu.
+• Wersja z Microsoft Store korzysta teraz z zadania uruchamiania z pakietu i po jego włączeniu pojawia się w Menedżerze zadań → Aplikacje startowe.
+• Uruchamianie przy logowaniu w wersji Store i w instalatorze korzysta teraz z mechanizmu właściwego dla danego modelu pakowania.
+• Prywatność się nie zmienia: bez telemetrii, konta, historii czytania i automatycznego uruchamiania aktualizacji.",© 2026 Piesong. VoxSelect nie jest powiązany z firmą Microsoft.,Licencja MIT. Pełny tekst licencji jest dostępny pod adresem https://github.com/Piesong/voxselect/blob/main/LICENSE.,Piesong,synteza mowy | TTS | czytanie na głos | ułatwienia dostępu | czytnik schowka | Windows | produktywność,Czytaj zaznaczony tekst na głos za pomocą globalnego skrótu Ctrl+Alt+S (można go zmienić).,"Zmieniaj język czytania skrótem Ctrl+Alt+L; każdy język zachowuje własny głos, szybkość, wysokość i głośność.","Używaj dowolnego zainstalowanego głosu SAPI systemu Windows, w tym głosów działających w trybie offline.","Czytaj tekst ze schowka z poziomu obszaru powiadomień, gdy aplikacja nie udostępnia zaznaczenia.","Dziesięć języków interfejsu, w tym arabski z układem od prawej do lewej (RTL).","Jasny, ciemny i wysokokontrastowy motyw oraz obsługa DPI dla każdego monitora.","Bez telemetrii, konta i historii czytania; zaznaczony tekst nigdy nie jest zapisywany w dzienniku ani wysyłany.",Przenośna paczka ZIP i instalator dla użytkownika bez UAC; bez uprawnień administratora.
 cs-CZ,Čeština,VoxSelect,VoxSelect,VoxSelect,"VoxSelect je nenáročná open-source čtečka textu pro Windows 10 a 11. Vyberte text v libovolné aplikaci, stiskněte globální zkratku a poslouchejte místní hlas Windows. Deset jazyků rozhraní, nastavení hlasu pro každý jazyk, žádná telemetrie ani účet.","VoxSelect přiměje Windows, aby přečetl text, který vyberete.
 
 Vyberte text v prohlížeči, PDF, Wordu, chatu nebo v jakékoli aplikaci, která zpřístupňuje výběr, a stiskněte Ctrl+Alt+S. VoxSelect jej přečte hlasem nainstalovaným ve Windows. Stisknutím Ctrl+Alt+X čtení zastavíte, stisknutím Ctrl+Alt+L přepnete na další jazyk čtení. Každý jazyk si pamatuje vlastní hlas, rychlost, výšku a hlasitost.
@@ -217,13 +217,13 @@ Přizpůsobte si jej:
 • Respektuje světlý a tmavý režim Windows, nebo použijte režim s vysokým kontrastem.
 • Spouštějte s Windows, zavírejte do oznamovací oblasti nebo použijte přenosný ZIP.
 
-Aktualizace jsou volitelné a ohleduplné k soukromí: VoxSelect pouze kontroluje GitHub Releases a otevře stránku vydání. Instalační program nikdy automaticky nestahuje ani nespouští.","VoxSelect 1.2.0
+Aktualizace jsou volitelné a ohleduplné k soukromí: VoxSelect pouze kontroluje GitHub Releases a otevře stránku vydání. Instalační program nikdy automaticky nestahuje ani nespouští.","VoxSelect 1.3.0
 
-• Nové nastavení Vzhled a nabídka v oznamovací oblasti: Podle systému Windows, Světlý nebo Tmavý.
-• Správa hlasů na stránce Čtení: otevřete nastavení řeči nebo jazyka Windows, obnovte nainstalované hlasy a otevřete nastavení Předčítání.
-• Seznam hlasů pro čtení nyní zobrazuje pouze nainstalované hlasy SAPI.
-• Přirozené hlasy Předčítání nejsou zpřístupněny přes SAPI; VoxSelect toto omezení vysvětluje.
-• Všechen nový text je lokalizován do deseti jazyků rozhraní.",© 2026 Piesong. VoxSelect není přidružen ke společnosti Microsoft.,Licence MIT. Úplné znění licence je k dispozici na adrese https://github.com/Piesong/voxselect/blob/main/LICENSE.,Piesong,převod textu na řeč | TTS | čtení nahlas | usnadnění přístupu | čtečka schránky | Windows | produktivita,Přečte vybraný text nahlas pomocí globální zkratky Ctrl+Alt+S (lze změnit).,"Přepínejte jazyky čtení zkratkou Ctrl+Alt+L; každý jazyk si zachovává vlastní hlas, rychlost, výšku a hlasitost.","Používá libovolný nainstalovaný hlas Windows SAPI, včetně offline hlasů.","Přečte text ze schránky z oznamovací oblasti, když aplikace nezpřístupňuje výběr.","Deset jazyků rozhraní, včetně arabštiny s rozložením RTL.","Světlé, tmavé a vysoce kontrastní motivy s podporou DPI pro každý monitor.","Žádná telemetrie, žádný účet, žádná historie čtení; vybraný text se nikdy nezapisuje ani neodesílá.",Přenosný ZIP a instalace pro aktuálního uživatele bez UAC; bez oprávnění správce.
+• Nižší spotřeba paměti v klidu: automatické zmenšování pracovní sady při skrytí nebo minimalizaci; během čtení se neprovádí.
+• Nativní animace minimalizace, obnovení a zavření pro vlastní záhlaví okna.
+• Build pro Microsoft Store nyní používá úlohu spouštění z balíčku a po povolení se zobrazí ve Správci úloh → Aplikace po spuštění.
+• Spouštění ze Storu i z instalátoru nyní používá správný mechanismus pro každý model balení.
+• Soukromí se nemění: žádná telemetrie, žádný účet, žádná historie čtení ani automatické spouštění aktualizací.",© 2026 Piesong. VoxSelect není přidružen ke společnosti Microsoft.,Licence MIT. Úplné znění licence je k dispozici na adrese https://github.com/Piesong/voxselect/blob/main/LICENSE.,Piesong,převod textu na řeč | TTS | čtení nahlas | usnadnění přístupu | čtečka schránky | Windows | produktivita,Přečte vybraný text nahlas pomocí globální zkratky Ctrl+Alt+S (lze změnit).,"Přepínejte jazyky čtení zkratkou Ctrl+Alt+L; každý jazyk si zachovává vlastní hlas, rychlost, výšku a hlasitost.","Používá libovolný nainstalovaný hlas Windows SAPI, včetně offline hlasů.","Přečte text ze schránky z oznamovací oblasti, když aplikace nezpřístupňuje výběr.","Deset jazyků rozhraní, včetně arabštiny s rozložením RTL.","Světlé, tmavé a vysoce kontrastní motivy s podporou DPI pro každý monitor.","Žádná telemetrie, žádný účet, žádná historie čtení; vybraný text se nikdy nezapisuje ani neodesílá.",Přenosný ZIP a instalace pro aktuálního uživatele bez UAC; bez oprávnění správce.
 ar-SA,العربية,VoxSelect,VoxSelect,VoxSelect,VoxSelect قارئ نصوص خفيف ومفتوح المصدر لنظامي Windows 10 و11. حدِّد النص في أي تطبيق، واضغط اختصارًا عامًا، واستمع بصوت Windows المحلي. عشر لغات للواجهة، وإعدادات صوت لكل لغة، دون قياس عن بُعد أو حساب.,"يجعل VoxSelect نظام Windows يقرأ النص الذي تحدده.
 
 حدِّد نصًا في متصفح أو ملف PDF أو Word أو محادثة أو أي تطبيق يعرض التحديد، ثم اضغط Ctrl+Alt+S ليقرأه VoxSelect بصوت مثبَّت في Windows. اضغط Ctrl+Alt+X لإيقاف القراءة، أو Ctrl+Alt+L للتبديل إلى لغة القراءة التالية. وتحتفظ كل لغة بصوتها وسرعتها ونغمتها ومستوى صوتها.
@@ -242,10 +242,10 @@ ar-SA,العربية,VoxSelect,VoxSelect,VoxSelect,VoxSelect قارئ نصوص �
 • يتبع المظهر الفاتح أو الداكن في Windows، أو استخدم الوضع عالي التباين.
 • ابدأ مع Windows، أو أغلق إلى منطقة الإشعارات، أو استخدم ملف ZIP المحمول.
 
-التحديثات اختيارية وتحافظ على الخصوصية: يتحقق VoxSelect من GitHub Releases فقط ويفتح صفحة الإصدار، ولا ينزّل أي مثبِّت أو يشغّله تلقائيًا.","VoxSelect 1.2.0
+التحديثات اختيارية وتحافظ على الخصوصية: يتحقق VoxSelect من GitHub Releases فقط ويفتح صفحة الإصدار، ولا ينزّل أي مثبِّت أو يشغّله تلقائيًا.","VoxSelect 1.3.0
 
-• إعداد جديد للمظهر وقائمة في منطقة الإشعارات: اتباع Windows أو فاتح أو داكن.
-• إدارة الأصوات من صفحة القراءة: افتح إعدادات الكلام أو اللغة في Windows، وحدّث الأصوات المثبَّتة، وافتح إعدادات الراوي.
-• تعرض قائمة صوت القراءة الآن الأصوات المثبَّتة في SAPI فقط.
-• لا تُتاح أصوات الراوي الطبيعية عبر SAPI؛ ويوضح VoxSelect هذا القيد.
-• جميع النصوص الجديدة مترجمة إلى عشر لغات للواجهة.",© 2026 Piesong. VoxSelect غير مرتبط بشركة Microsoft.,ترخيص MIT. النص الكامل للترخيص متاح على https://github.com/Piesong/voxselect/blob/main/LICENSE.,Piesong,تحويل النص إلى كلام | TTS | القراءة بصوت عالٍ | إمكانية الوصول | قارئ الحافظة | Windows | الإنتاجية,يقرأ النص المحدد بصوت عالٍ بالاختصار العام Ctrl+Alt+S (قابل للتغيير).,بدِّل لغات القراءة بالاختصار Ctrl+Alt+L؛ وتحتفظ كل لغة بصوتها وسرعتها ونغمتها ومستوى صوتها.,استخدم أي صوت Windows SAPI مثبَّت، بما في ذلك الأصوات دون اتصال.,اقرأ نص الحافظة من منطقة الإشعارات عندما لا يعرض التطبيق التحديد.,عشر لغات للواجهة، منها العربية بتخطيط RTL.,مظاهر فاتحة وداكنة وعالية التباين مع دعم DPI لكل شاشة.,لا قياس عن بُعد، ولا حساب، ولا سجل قراءة؛ لا يُسجَّل النص المحدد ولا يُرسَل أبدًا.,ملف ZIP محمول ومثبِّت للمستخدم الحالي دون UAC؛ بلا أذونات مسؤول.
+• استهلاك أقل للذاكرة عند الخمول: تقليص تلقائي لمجموعة العمل عند الإخفاء أو التصغير، ويُتخطى أثناء القراءة.
+• حركات أصلية للتصغير والاستعادة والإغلاق لشريط العنوان المخصص.
+• يستخدم إصدار Microsoft Store الآن مهمة بدء التشغيل المعبأة ويظهر في «إدارة المهام» ضمن «تطبيقات بدء التشغيل» بعد تمكينه.
+• يستخدم بدء التشغيل من Store ومن المثبِّت الآن الآلية الصحيحة لكل نموذج تغليف.
+• الخصوصية دون تغيير: لا قياس عن بُعد، ولا حساب، ولا سجل قراءة، ولا تنفيذ تلقائي للتحديثات.",© 2026 Piesong. VoxSelect غير مرتبط بشركة Microsoft.,ترخيص MIT. النص الكامل للترخيص متاح على https://github.com/Piesong/voxselect/blob/main/LICENSE.,Piesong,تحويل النص إلى كلام | TTS | القراءة بصوت عالٍ | إمكانية الوصول | قارئ الحافظة | Windows | الإنتاجية,يقرأ النص المحدد بصوت عالٍ بالاختصار العام Ctrl+Alt+S (قابل للتغيير).,بدِّل لغات القراءة بالاختصار Ctrl+Alt+L؛ وتحتفظ كل لغة بصوتها وسرعتها ونغمتها ومستوى صوتها.,استخدم أي صوت Windows SAPI مثبَّت، بما في ذلك الأصوات دون اتصال.,اقرأ نص الحافظة من منطقة الإشعارات عندما لا يعرض التطبيق التحديد.,عشر لغات للواجهة، منها العربية بتخطيط RTL.,مظاهر فاتحة وداكنة وعالية التباين مع دعم DPI لكل شاشة.,لا قياس عن بُعد، ولا حساب، ولا سجل قراءة؛ لا يُسجَّل النص المحدد ولا يُرسَل أبدًا.,ملف ZIP محمول ومثبِّت للمستخدم الحالي دون UAC؛ بلا أذونات مسؤول.

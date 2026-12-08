@@ -107,6 +107,12 @@ public sealed class ThemeService : IDisposable
 
             var rounded = 2; // DWMWCP_ROUND
             NativeMethods.DwmSetWindowAttribute(handle, 33, ref rounded, sizeof(int));
+
+            // WindowStyle=None disables DWM transitions for custom chrome.
+            // Re-enable the native minimize/restore/close transitions; 0 means
+            // "transitions allowed" for DWMWA_TRANSITIONS_FORCEDISABLED.
+            var transitionsDisabled = 0;
+            NativeMethods.DwmSetWindowAttribute(handle, 3, ref transitionsDisabled, sizeof(int));
         }
         catch (Exception ex)
         {

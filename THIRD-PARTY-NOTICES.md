@@ -22,6 +22,7 @@ Microsoft .NET Framework.
 | Inno Setup 6.7+ | Jordan Russell / Martijn Laan | Inno Setup License (free for open-source and commercial use in v6) | Compiles the optional Windows installer. Inno Setup 7 is optional but its compiler may require a commercial license for commercial use. |
 | Inno Setup Chinese translations | Inno Setup contributors | Inno Setup License | Build-time `.isl` message files in `installer/languages/`. |
 | Microsoft Windows SDK BuildTools | Microsoft | Microsoft SDK license | Optional build-time `MakeAppx.exe` / `SignTool.exe` for MSIX; not shipped. |
+| Microsoft.Windows.SDK.Contracts | Microsoft | Microsoft SDK license | Build-time WinRT metadata for the packaged StartupTask API; no runtime DLL is shipped. |
 | GitHub Actions runners | GitHub / Microsoft | GitHub terms | CI and release automation. |
 | Pillow (optional) | Python Pillow contributors | HPND | Only regenerates the icon; not used by the app. |
 

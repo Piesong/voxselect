@@ -3,8 +3,9 @@
   xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   xmlns:uap10="http://schemas.microsoft.com/appx/manifest/uap/windows10/10"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
-  IgnorableNamespaces="uap uap10 rescap">
+  IgnorableNamespaces="uap uap10 desktop rescap">
 
   <Identity Name="{{IDENTITY_NAME}}"
             Publisher="{{PUBLISHER}}"
@@ -54,6 +55,18 @@
                          ShortName="VoxSelect" />
         <uap:SplashScreen Image="Assets/SplashScreen.png" />
       </uap:VisualElements>
+      <Extensions>
+        <!-- MSIX cannot use HKCU\Run; declare the packaged startup task instead.
+             The startup copy applies the autostart argument and starts minimized
+             when the user has enabled "Start with Windows". -->
+        <desktop:Extension Category="windows.startupTask"
+                           Executable="VoxSelectStartup.exe"
+                           EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask TaskId="VoxSelectStartup"
+                               Enabled="false"
+                               DisplayName="VoxSelect" />
+        </desktop:Extension>
+      </Extensions>
     </Application>
   </Applications>
 

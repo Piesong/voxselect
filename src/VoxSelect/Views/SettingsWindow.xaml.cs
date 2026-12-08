@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Markup;
+using System.Windows.Media.Animation;
 using VoxSelect.Core;
 using VoxSelect.Services;
 using VoxSelect.ViewModels;
@@ -19,6 +20,7 @@ public partial class SettingsWindow : Window
     private readonly Action _showTrayHint;
     private readonly Func<bool> _isExiting;
     private bool _themeSubscribed;
+    private bool _hiding;
 
     public SettingsWindow(
         MainViewModel viewModel,
@@ -83,20 +85,35 @@ public partial class SettingsWindow : Window
 
     public void ShowFromTray()
     {
-        if (!IsVisible)
+        var wasHidden = !IsVisible;
+        if (wasHidden)
         {
+            Opacity = 0;
             Show();
         }
 
         if (WindowState == WindowState.Minimized)
         {
+            // Let DWM/WPF run the native restore transition.
             WindowState = WindowState.Normal;
         }
 
+        var handle = new System.Windows.Interop.WindowInteropHelper(this).Handle;
+        if (handle != IntPtr.Zero)
+        {
+            NativeMethods.SetForegroundWindow(handle);
+        }
+
         Activate();
-        Topmost = true;
-        Topmost = false;
         Focus();
+
+        if (wasHidden)
+        {
+            BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(120))
+            {
+                EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut }
+            });
+        }
     }
 
     private void OnThemeChanged(object? sender, EventArgs e) => _theme.ApplyWindowTheme(this);
@@ -138,7 +155,14 @@ public partial class SettingsWindow : Window
     {
         if (e.ClickCount == 2)
         {
-            WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
+            if (WindowState == WindowState.Maximized)
+            {
+                SystemCommands.RestoreWindow(this);
+            }
+            else
+            {
+                SystemCommands.MaximizeWindow(this);
+            }
             return;
         }
 
@@ -153,16 +177,38 @@ public partial class SettingsWindow : Window
     }
 
     private void MinimizeButton_Click(object sender, RoutedEventArgs e) =>
-        WindowState = WindowState.Minimized;
+        SystemCommands.MinimizeWindow(this);
 
     private void CloseButton_Click(object sender, RoutedEventArgs e) => Close();
+
+    private void FadeOutAndHide()
+    {
+        if (_hiding || !IsVisible)
+        {
+            Hide();
+            return;
+        }
+
+        _hiding = true;
+        var animation = new DoubleAnimation(Opacity, 0, TimeSpan.FromMilliseconds(100))
+        {
+            EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseIn }
+        };
+        animation.Completed += (_, _) =>
+        {
+            Hide();
+            Opacity = 1;
+            _hiding = false;
+        };
+        BeginAnimation(OpacityProperty, animation);
+    }
 
     protected override void OnClosing(CancelEventArgs e)
     {
         if (!_isExiting() && _viewModel.CloseToTray)
         {
             e.Cancel = true;
-            Hide();
+            FadeOutAndHide();
             _showTrayHint();
             return;
         }

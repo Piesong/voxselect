@@ -1,7 +1,7 @@
-VoxSelect 1.2.0
+VoxSelect 1.3.0
 
-• Nové nastavení Vzhled a nabídka v oznamovací oblasti: Podle systému Windows, Světlý nebo Tmavý.
-• Správa hlasů na stránce Čtení: otevřete nastavení řeči nebo jazyka Windows, obnovte nainstalované hlasy a otevřete nastavení Předčítání.
-• Seznam hlasů pro čtení nyní zobrazuje pouze nainstalované hlasy SAPI.
-• Přirozené hlasy Předčítání nejsou zpřístupněny přes SAPI; VoxSelect toto omezení vysvětluje.
-• Všechen nový text je lokalizován do deseti jazyků rozhraní.
+• Nižší spotřeba paměti v klidu: automatické zmenšování pracovní sady při skrytí nebo minimalizaci; během čtení se neprovádí.
+• Nativní animace minimalizace, obnovení a zavření pro vlastní záhlaví okna.
+• Build pro Microsoft Store nyní používá úlohu spouštění z balíčku a po povolení se zobrazí ve Správci úloh → Aplikace po spuštění.
+• Spouštění ze Storu i z instalátoru nyní používá správný mechanismus pro každý model balení.
+• Soukromí se nemění: žádná telemetrie, žádný účet, žádná historie čtení ani automatické spouštění aktualizací.

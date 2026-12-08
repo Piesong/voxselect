@@ -1,5 +1,6 @@
 using System;
 using System.Runtime.InteropServices;
+using System.Text;
 
 namespace VoxSelect.Core;
 
@@ -24,6 +25,12 @@ internal static class NativeMethods
 
     [DllImport("user32.dll")]
     internal static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    internal static extern int GetCurrentPackageFullName(ref int packageFullNameLength, StringBuilder? packageFullName);
+
+    [DllImport("psapi.dll", SetLastError = true)]
+    internal static extern bool EmptyWorkingSet(IntPtr hProcess);
 
     [DllImport("user32.dll")]
     internal static extern bool IsIconic(IntPtr hWnd);

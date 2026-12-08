@@ -1,5 +1,7 @@
 using System;
 using System.ComponentModel;
+using System.IO;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Threading;
@@ -22,10 +24,11 @@ public partial class App : Application
     private SapiTtsService? _tts;
     private SelectionService? _selection;
     private HotkeyService? _hotkeys;
-    private StartupService? _startup;
+    private IStartupService? _startup;
     private ShellService? _shell;
     private UpdateService? _updates;
     private DiagnosticsService? _diagnostics;
+    private MemoryTrimService? _memoryTrim;
     private TrayService? _tray;
     private MainViewModel? _viewModel;
     private SettingsWindow? _window;
@@ -49,14 +52,27 @@ public partial class App : Application
             return;
         }
 
-        AppPaths.Initialize(e.Args);
+        // MSIX startupTask cannot pass arguments. The package uses a second copy
+        // named VoxSelectStartup.exe; detect it and apply --autostart.
+        var processPath = System.Diagnostics.Process.GetCurrentProcess().MainModule?.FileName
+            ?? System.Reflection.Assembly.GetEntryAssembly()?.Location
+            ?? string.Empty;
+        var isStartupCopy = string.Equals(
+            Path.GetFileNameWithoutExtension(processPath),
+            "VoxSelectStartup",
+            StringComparison.OrdinalIgnoreCase);
+        var args = isStartupCopy
+            ? e.Args.Concat(new[] { "--autostart" }).ToArray()
+            : e.Args;
+
+        AppPaths.Initialize(args);
         _log = new LogService(AppPaths.LogDirectory);
         _log.WriteStartupBanner(AppPaths.IsPortable);
         InstallCrashHandlers();
 
         try
         {
-            StartApplication(e.Args);
+            StartApplication(args);
         }
         catch (Exception ex)
         {
@@ -114,7 +130,9 @@ public partial class App : Application
         _hotkeys.ReadPressed += (_, _) => _ = SafeReadSelectionAsync();
         _hotkeys.StopPressed += (_, _) => _tts?.Stop();
         _hotkeys.NextVoicePressed += (_, _) => _viewModel?.NextVoice();
-        _startup = new StartupService();
+        _startup = PackagedStartupService.IsPackaged
+            ? new PackagedStartupService(_log!)
+            : new StartupService();
         _shell = new ShellService(_log!);
         _updates = new UpdateService(_log!);
         _diagnostics = new DiagnosticsService(_log!, AppPaths.SettingsFile);
@@ -165,6 +183,11 @@ public partial class App : Application
         _tray.ExitRequested += (_, _) => ExitApplication();
         _tray.UpdateState(_viewModel.IsReadingEnabled, false);
         _tray.UpdateTheme(_viewModel.ThemeMode);
+
+        _memoryTrim = new MemoryTrimService(_log!, () =>
+            !_isExiting && _viewModel != null && !_viewModel.IsSpeaking &&
+            (_window == null || !_window.IsVisible || _window.WindowState == WindowState.Minimized));
+        _memoryTrim.Start();
 
         _singleInstance!.ActivationRequested += (_, _) => Dispatcher.BeginInvoke(new Action(ShowSettings));
         _singleInstance.Listen();
@@ -372,6 +395,21 @@ public partial class App : Application
                 ExitApplication,
                 ShowTrayHintOnce,
                 () => _isExiting);
+
+            _window.IsVisibleChanged += (_, visibility) =>
+            {
+                if (visibility.NewValue is false)
+                {
+                    _memoryTrim?.TrimNow("hidden");
+                }
+            };
+            _window.StateChanged += (_, _) =>
+            {
+                if (_window.WindowState == WindowState.Minimized)
+                {
+                    _memoryTrim?.TrimNow("minimized");
+                }
+            };
         }
 
         _window?.ShowFromTray();
@@ -447,6 +485,7 @@ public partial class App : Application
 
         try
         {
+            _memoryTrim?.Dispose();
             _hotkeys?.Dispose();
             _tray?.Dispose();
             _tts?.Stop();

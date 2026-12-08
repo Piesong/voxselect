@@ -69,6 +69,11 @@ restricted CI process.
 | Theme manual | Choose Light, then Dark | Theme changes immediately; changing Windows theme does not override the manual choice |
 | Theme tray | Right-click tray → Theme → Light/Dark/Follow Windows | Same setting as General; checkmark follows the choice |
 | Theme persisted | Restart after choosing Dark | Dark is restored |
+| Idle memory | Start minimized, wait 45 seconds | Log shows memory trim; working set drops |
+| Memory guard | Speak while hidden | No memory trim runs during speech |
+| Window animation | Minimize/restore/close normally | Windows transitions are visible; close-to-tray fades |
+| Store startup | Install MSIX, enable Start with Windows | Startup apps lists VoxSelect; reboot starts it |
+| Installer startup | Enable Start with Windows in EXE build | HKCU Run entry exists; no startup copy needed |
 | Narrator note | Open Manage voices | Explains that Narrator natural voices are not exposed to SAPI; no claim that VoxSelect can use/delete them |
 | UI language | Switch all ten languages | All pages, tray, and status update immediately; no raw keys |
 | English leak check | Switch to English, inspect every page | No Chinese text in labels, dates, or culture names |

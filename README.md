@@ -32,6 +32,21 @@ Arabic RTL: ![Arabic UI](docs/assets/v11-ar.png)
 
 </details>
 
+## What's new in 1.3
+
+- **Lower idle memory**: automatic working-set trimming after startup, when
+  minimized/hidden, and every ten minutes while idle. Speech and an active
+  settings window are excluded; the tradeoff is documented in
+  [Memory use](docs/MEMORY.md).
+- **Native window transitions**: custom chrome no longer suppresses Windows
+  minimize/restore/close transitions; close-to-tray uses a short fade.
+- **Working Store startup**: packaged builds now use a `windows.startupTask`;
+  the Store version no longer relies on `HKCU\Run` and appears in Task Manager →
+  Startup apps after the user enables it.
+- **Migration cleanup**: repository moved to
+  `I:\deepseek-harness\windows_app_dev`; see
+  [Migration notes](docs/MIGRATION_I_DRIVE.md).
+
 ## What's new in 1.2
 
 - **Nine UI languages** plus Arabic RTL: English, Simplified and Traditional
@@ -68,6 +83,10 @@ portable build that runs without installation or administrator rights.
 - **Global read/stop shortcuts** with click-to-capture fields.
 - **Language-switch shortcut** that cycles installed voice languages and restores
   each language's last voice.
+- **Background memory trim** — idle/minimized working set is trimmed without
+  touching speech or user data.
+- **Native minimize/restore** — custom chrome keeps DWM transitions.
+- **Packaged startup** — Store builds use a startup task, not HKCU Run.
 - **Voice manager** — install/remove voices through the official Windows settings;
   only installed SAPI voices are listed. Narrator natural voices are not exposed
   to SAPI (see [the voice note](docs/NARRATOR_AND_VOICES.md)).
@@ -224,13 +243,17 @@ tests\VoxSelect.Tests\bin\Release\net48\VoxSelect.Tests.exe
 - [Maintenance and dependency policy](docs/MAINTENANCE.md)
 - [Compatibility](docs/COMPATIBILITY.md)
 - [Roadmap](docs/ROADMAP.md)
+- [Memory use and idle trimming](docs/MEMORY.md)
+- [Packaged Store startup](docs/PACKAGED_STARTUP.md)
+- [I: drive migration notes](docs/MIGRATION_I_DRIVE.md)
 - [Troubleshooting](docs/TROUBLESHOOTING.md)
 - [Third-party notices](THIRD-PARTY-NOTICES.md)
 - [Contributors](CONTRIBUTORS.md) and [sponsors](SPONSORS.md)
 - [AI agent / token-saving guide](AGENTS.md)
 - [GitHub publishing guide (Chinese)](docs/GITHUB_UPLOAD_GUIDE.md)
 - [Microsoft Store listing kit](store/README.md) (ten languages, screenshots, images)
-- [VoxSelect 1.2 release and improvement guide (Chinese)](docs/V1.2_RELEASE_AND_IMPROVEMENT_GUIDE.md)
+- [VoxSelect 1.3 release and improvement guide (Chinese)](docs/V1.3_RELEASE_AND_IMPROVEMENT_GUIDE.md)
+- [VoxSelect 1.2 release guide (historical)](docs/V1.2_RELEASE_AND_IMPROVEMENT_GUIDE.md)
 - [VoxSelect 1.1 release guide (historical)](docs/V1.1_RELEASE_AND_IMPROVEMENT_GUIDE.md)
 
 ## Design goals
